@@ -239,16 +239,16 @@ export default function PowerBiShowcase() {
   return (
     <section
       id="dashboards"
-      className="bg-[#0B1528] border-t border-slate-800/90 py-20 lg:py-24"
+      className="bg-[#EEF5FC] border-b border-[#D2E2F3] py-20 lg:py-24"
     >
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
-        {/* Full-width section header */}
-        <div className="w-full mb-10">
-          <p className="text-xs font-medium text-cyan-400 mb-3">Power BI dashboards</p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-white leading-[1.08] text-[clamp(1.6rem,2.85vw,3.35rem)] lg:whitespace-nowrap w-full">
+        {/* Full-width unified section header */}
+        <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Power BI dashboards</p>
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.85vw,3.35rem)] lg:whitespace-nowrap w-full">
             Sample Power BI dashboards built for real business decisions
           </h2>
-          <p className="mt-4 text-[16px] leading-relaxed text-slate-300 w-full">
+          <p className="mt-4 text-[16px] leading-relaxed text-slate-600 w-full">
             Preview three interactive example dashboards illustrating the KPI packs, visual hierarchies, and live slicers delegates learn to design and publish. Figures use illustrative sample data.
           </p>
         </div>
@@ -271,25 +271,33 @@ export default function PowerBiShowcase() {
                 onClick={() => setActiveDashboard(item.id)}
                 className={`text-left px-4 py-3.5 rounded-lg border transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#0F1D36] border-cyan-400 text-white'
-                    : 'bg-[#060D1A] border-slate-800 text-slate-300 hover:border-slate-600 hover:text-white'
+                    ? 'bg-[#0F2942] border-[#0F2942] text-white shadow-sm'
+                    : 'bg-white border-[#C5D8EC] text-slate-700 hover:border-sky-600 hover:text-[#0F2942]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2 text-sm font-semibold">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
-                        isSelected ? 'text-cyan-400' : 'text-slate-400'
+                        isSelected ? 'text-cyan-300' : 'text-slate-400'
                       }`}
                       aria-hidden="true"
                     />
                     <span className="whitespace-nowrap">{item.tabLabel}</span>
                   </span>
-                  <span className="font-mono text-[11px] text-cyan-300 tabular-nums whitespace-nowrap">
+                  <span
+                    className={`font-mono text-[11px] font-medium tabular-nums whitespace-nowrap ${
+                      isSelected ? 'text-cyan-300' : 'text-sky-700'
+                    }`}
+                  >
                     {item.metricsPreview}
                   </span>
                 </div>
-                <span className="block text-xs text-slate-400 mt-1 line-clamp-1">
+                <span
+                  className={`block text-xs mt-1 line-clamp-1 ${
+                    isSelected ? 'text-slate-300' : 'text-slate-500'
+                  }`}
+                >
                   {item.moduleTag}
                 </span>
               </button>
@@ -297,10 +305,10 @@ export default function PowerBiShowcase() {
           })}
         </div>
 
-        {/* Power BI style report canvas */}
-        <div className="bg-[#060D1A] border border-slate-800/90 rounded-xl overflow-hidden">
+        {/* Dark Power BI report canvas */}
+        <div className="bg-[#060D1A] border border-slate-800 rounded-xl overflow-hidden shadow-xl">
           {/* Top report toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-6 py-4 bg-[#0F1D36]/80 border-b border-slate-800/90">
+          <div className="flex flex-wrap items-center justify-between gap-4 px-5 sm:px-6 py-4 bg-[#0F1D36] border-b border-slate-800">
             <div className="flex items-center gap-3 min-w-0">
               <div
                 className="w-8 h-8 rounded-md bg-amber-400/15 border border-amber-400/40 flex items-center justify-center shrink-0"
@@ -388,7 +396,7 @@ export default function PowerBiShowcase() {
           </div>
 
           {/* Canvas body */}
-          <div className="p-5 sm:p-6 space-y-6">
+          <div className="p-5 sm:p-6 space-y-6 bg-[#060D1A]">
             <p className="text-sm text-slate-300 leading-relaxed">{activeMeta.description}</p>
 
             {/* SALES DASHBOARD */}
@@ -817,7 +825,7 @@ export default function PowerBiShowcase() {
           </div>
 
           {/* Power BI bottom page tabs bar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 bg-[#0F1D36]/60 border-t border-slate-800/90">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 bg-[#0F1D36] border-t border-slate-800">
             <div className="flex items-center gap-1 overflow-x-auto">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-400 pr-2 mr-1 border-r border-slate-700/80 whitespace-nowrap">
                 <Layers className="w-3.5 h-3.5" aria-hidden="true" />
@@ -830,9 +838,9 @@ export default function PowerBiShowcase() {
                     key={item.id}
                     type="button"
                     onClick={() => setActiveDashboard(item.id)}
-                    className={`px-3 py-1.5 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
+                    className={`px-3 py-1.5 text-xs font-medium rounded-t transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
                       active
-                        ? 'text-white bg-[#0B1528] border-cyan-400'
+                        ? 'text-white font-semibold bg-[#0B1528] border-cyan-400'
                         : 'text-slate-400 hover:text-white border-transparent'
                     }`}
                   >

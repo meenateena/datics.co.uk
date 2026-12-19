@@ -131,11 +131,11 @@ export default function EnquiryForm({
   };
 
   return (
-    <section id="enquire" className="bg-[#0B1528] border-t border-slate-800/90 py-20 lg:py-24">
+    <section id="enquire" className="bg-[#EFF6FD] border-b border-[#D2E2F3] py-20 lg:py-24">
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
-        <div className="w-full mb-10">
-          <p className="text-xs font-medium text-cyan-400 mb-3">Booking &amp; consultation</p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-white leading-[1.06] text-[clamp(1.75rem,3.3vw,3.8rem)] lg:whitespace-nowrap w-full">
+        <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Booking &amp; consultation</p>
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.06] text-[clamp(1.75rem,3.3vw,3.8rem)] lg:whitespace-nowrap w-full">
             Speak directly with an instructor
           </h2>
         </div>
@@ -143,57 +143,57 @@ export default function EnquiryForm({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left column: direct details */}
           <div className="lg:col-span-5">
-            <p className="text-[16px] leading-relaxed text-slate-300">
+            <p className="text-[16px] leading-relaxed text-slate-600">
               Reserve a place on an upcoming public cohort, request a VAT invoice or purchase order quote, or arrange a 20-minute scoping call for your team.
             </p>
 
-            <div className="mt-10 space-y-5 pt-8 border-t border-slate-800/90">
+            <div className="mt-10 space-y-5 pt-8 border-t border-slate-200">
               <div className="flex items-start gap-3.5">
-                <Mail className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0" strokeWidth={1.75} />
+                <Mail className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} />
                 <div>
-                  <p className="text-xs font-medium text-slate-400">Email</p>
-                  <a href="mailto:info@datics.co.uk" className="text-sm font-medium text-white hover:text-cyan-300">
+                  <p className="text-xs font-semibold text-slate-500">Email</p>
+                  <a href="mailto:info@datics.co.uk" className="text-sm font-medium text-[#0F2942] hover:text-sky-700">
                     info@datics.co.uk
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
-                <Phone className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0" strokeWidth={1.75} />
+                <Phone className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} />
                 <div>
-                  <p className="text-xs font-medium text-slate-400">UK Training Desk</p>
-                  <a href="tel:07519084587" className="text-sm font-medium text-white font-mono tabular-nums hover:text-cyan-300">
+                  <p className="text-xs font-semibold text-slate-500">UK Training Desk</p>
+                  <a href="tel:07519084587" className="text-sm font-medium text-[#0F2942] font-mono tabular-nums hover:text-sky-700">
                     07519084587
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0" strokeWidth={1.75} />
+                <MapPin className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} />
                 <div>
-                  <p className="text-xs font-medium text-slate-400">Mode of training</p>
-                  <p className="text-sm text-slate-300">On-Site and Live Online Training (Microsoft Teams or Zoom).</p>
+                  <p className="text-xs font-semibold text-slate-500">Mode of training</p>
+                  <p className="text-sm text-slate-700">On-Site and Live Online Training (Microsoft Teams or Zoom).</p>
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
-                <Clock className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0" strokeWidth={1.75} />
+                <Clock className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} />
                 <div>
-                  <p className="text-xs font-medium text-slate-400">Response time</p>
-                  <p className="text-sm text-slate-300">Proposals and joining instructions sent within 1 business day.</p>
+                  <p className="text-xs font-semibold text-slate-500">Response time</p>
+                  <p className="text-sm text-slate-700">Proposals and joining instructions sent within 1 business day.</p>
                 </div>
               </div>
             </div>
 
             {recentEnquiries.length > 0 && (
-              <div className="mt-10 pt-8 border-t border-slate-800/90">
-                <p className="text-xs font-medium text-slate-400 mb-3">Saved enquiries on this device</p>
+              <div className="mt-10 pt-8 border-t border-slate-200">
+                <p className="text-xs font-semibold text-slate-500 mb-3">Saved enquiries on this device</p>
                 <ul className="space-y-2.5">
                   {recentEnquiries.map((item) => (
-                    <li key={item.reference} className="text-xs text-slate-300 flex items-center justify-between gap-3">
+                    <li key={item.reference} className="text-xs text-slate-700 flex items-center justify-between gap-3">
                       <span className="truncate">
-                        <span className="font-mono text-cyan-300">{item.reference}</span>
-                        <span aria-hidden="true" className="mx-1.5 text-slate-600">·</span>
+                        <span className="font-mono font-semibold text-sky-700">{item.reference}</span>
+                        <span aria-hidden="true" className="mx-1.5 text-slate-300">·</span>
                         {item.courseTitle}
                       </span>
-                      <span className="font-mono text-slate-400 shrink-0 tabular-nums">{item.submittedAt}</span>
+                      <span className="font-mono text-slate-500 shrink-0 tabular-nums">{item.submittedAt}</span>
                     </li>
                   ))}
                 </ul>
@@ -203,46 +203,46 @@ export default function EnquiryForm({
 
           {/* Right column: validated form */}
           <div className="lg:col-span-7">
-            <div className="bg-[#060D1A] border border-slate-800/90 rounded-xl p-6 sm:p-8">
+            <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
               {submittedEnquiry ? (
                 <div className="space-y-6">
                   <div className="flex items-start gap-3.5">
-                    <CheckCircle2 className="w-6 h-6 text-cyan-400 mt-0.5 shrink-0" />
+                    <CheckCircle2 className="w-6 h-6 text-emerald-600 mt-0.5 shrink-0" />
                     <div>
-                      <h3 className="font-display text-2xl font-bold text-white">
+                      <h3 className="font-display text-2xl font-bold text-[#0F2942]">
                         Enquiry received
                       </h3>
-                      <p className="text-sm text-slate-300 mt-1">
-                        Reference <span className="font-mono font-medium text-cyan-300">{submittedEnquiry.reference}</span> · Saved on this device and queued for instructor follow-up within 1 business day.
+                      <p className="text-sm text-slate-600 mt-1">
+                        Reference <span className="font-mono font-semibold text-sky-700">{submittedEnquiry.reference}</span> · Saved on this device and queued for instructor follow-up within 1 business day.
                       </p>
                     </div>
                   </div>
 
-                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 border-y border-slate-800/90 text-sm">
+                  <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 border-y border-slate-200 text-sm">
                     <div>
-                      <dt className="text-xs text-slate-400">Programme</dt>
-                      <dd className="font-medium text-white mt-0.5">{submittedEnquiry.courseTitle}</dd>
+                      <dt className="text-xs text-slate-500">Programme</dt>
+                      <dd className="font-medium text-slate-900 mt-0.5">{submittedEnquiry.courseTitle}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-slate-400">Booking type</dt>
-                      <dd className="font-medium text-white mt-0.5">
+                      <dt className="text-xs text-slate-500">Booking type</dt>
+                      <dd className="font-medium text-slate-900 mt-0.5">
                         {submittedEnquiry.mode === 'team' ? `Private team (${submittedEnquiry.delegates} delegates)` : 'Individual public seat'}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-slate-400">Preferred date</dt>
-                      <dd className="font-medium text-white mt-0.5">{submittedEnquiry.cohortDate}</dd>
+                      <dt className="text-xs text-slate-500">Preferred date</dt>
+                      <dd className="font-medium text-slate-900 mt-0.5">{submittedEnquiry.cohortDate}</dd>
                     </div>
                     <div>
-                      <dt className="text-xs text-slate-400">Delivery</dt>
-                      <dd className="font-medium text-white mt-0.5">{submittedEnquiry.deliveryFormat}</dd>
+                      <dt className="text-xs text-slate-500">Delivery</dt>
+                      <dd className="font-medium text-slate-900 mt-0.5">{submittedEnquiry.deliveryFormat}</dd>
                     </div>
                   </dl>
 
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="px-5 py-2.5 text-sm font-medium text-slate-200 bg-[#0F1D36] border border-slate-700/90 rounded-lg hover:border-cyan-400/60 hover:text-white transition-colors cursor-pointer"
+                    className="px-5 py-2.5 text-sm font-medium text-slate-700 bg-slate-50 border border-slate-300 rounded-lg hover:border-sky-600 hover:text-[#0F2942] transition-colors cursor-pointer"
                   >
                     Submit another enquiry
                   </button>
@@ -251,8 +251,8 @@ export default function EnquiryForm({
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   {/* Booking mode toggle */}
                   <div>
-                    <p className="text-xs font-medium text-slate-400 mb-2">Enquiry type</p>
-                    <div className="inline-flex p-1 bg-[#0F1D36] border border-slate-800/90 rounded-lg" role="group" aria-label="Booking type">
+                    <p className="text-xs font-semibold text-slate-500 mb-2">Enquiry type</p>
+                    <div className="inline-flex p-1 bg-slate-100 border border-slate-200 rounded-lg" role="group" aria-label="Booking type">
                       <button
                         type="button"
                         onClick={() => {
@@ -261,8 +261,8 @@ export default function EnquiryForm({
                         }}
                         className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           mode === 'individual'
-                            ? 'bg-cyan-400 text-[#060D1A] font-semibold shadow-sm'
-                            : 'text-slate-300 hover:text-white'
+                            ? 'bg-[#0F2942] text-white font-semibold shadow-xs'
+                            : 'text-slate-600 hover:text-[#0F2942]'
                         }`}
                       >
                         Individual Place
@@ -275,8 +275,8 @@ export default function EnquiryForm({
                         }}
                         className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           mode === 'team'
-                            ? 'bg-cyan-400 text-[#060D1A] font-semibold shadow-sm'
-                            : 'text-slate-300 hover:text-white'
+                            ? 'bg-[#0F2942] text-white font-semibold shadow-xs'
+                            : 'text-slate-600 hover:text-[#0F2942]'
                         }`}
                       >
                         Corporate Team Training
@@ -286,7 +286,7 @@ export default function EnquiryForm({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="enq-name" className="block text-sm font-medium text-slate-200 mb-1.5">
+                      <label htmlFor="enq-name" className="block text-sm font-medium text-slate-700 mb-1.5">
                         Full name
                       </label>
                       <input
@@ -299,15 +299,15 @@ export default function EnquiryForm({
                           if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: '' }));
                         }}
                         placeholder="Claire Bennett"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#0F1D36] border border-slate-700/90 rounded-lg text-white placeholder:text-slate-500"
+                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400"
                       />
                       {errors.fullName && (
-                        <p className="text-xs text-rose-400 mt-1.5">{errors.fullName}</p>
+                        <p className="text-xs text-rose-600 mt-1.5">{errors.fullName}</p>
                       )}
                     </div>
 
                     <div>
-                      <label htmlFor="enq-email" className="block text-sm font-medium text-slate-200 mb-1.5">
+                      <label htmlFor="enq-email" className="block text-sm font-medium text-slate-700 mb-1.5">
                         Email address
                       </label>
                       <input
@@ -320,17 +320,17 @@ export default function EnquiryForm({
                           if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
                         }}
                         placeholder="c.bennett@company.co.uk"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#0F1D36] border border-slate-700/90 rounded-lg text-white placeholder:text-slate-500"
+                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400"
                       />
                       {errors.email && (
-                        <p className="text-xs text-rose-400 mt-1.5">{errors.email}</p>
+                        <p className="text-xs text-rose-600 mt-1.5">{errors.email}</p>
                       )}
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label htmlFor="enq-company" className="block text-sm font-medium text-slate-200 mb-1.5">
+                      <label htmlFor="enq-company" className="block text-sm font-medium text-slate-700 mb-1.5">
                         Organisation {mode === 'individual' && <span className="text-slate-400 font-normal">(optional)</span>}
                       </label>
                       <input
@@ -342,22 +342,22 @@ export default function EnquiryForm({
                           if (errors.company) setErrors((prev) => ({ ...prev, company: '' }));
                         }}
                         placeholder="Northern Logistics Ltd"
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#0F1D36] border border-slate-700/90 rounded-lg text-white placeholder:text-slate-500"
+                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400"
                       />
                       {errors.company && (
-                        <p className="text-xs text-rose-400 mt-1.5">{errors.company}</p>
+                        <p className="text-xs text-rose-600 mt-1.5">{errors.company}</p>
                       )}
                     </div>
 
                     <div>
-                      <label htmlFor="enq-format" className="block text-sm font-medium text-slate-200 mb-1.5">
+                      <label htmlFor="enq-format" className="block text-sm font-medium text-slate-700 mb-1.5">
                         Preferred delivery
                       </label>
                       <select
                         id="enq-format"
                         value={deliveryFormat}
                         onChange={(e) => setDeliveryFormat(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#0F1D36] border border-slate-700/90 rounded-lg text-white"
+                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900"
                       >
                         {DELIVERY_OPTIONS.map((option) => (
                           <option key={option} value={option}>
@@ -370,14 +370,14 @@ export default function EnquiryForm({
 
                   <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
                     <div className="sm:col-span-8">
-                      <label htmlFor="enq-course" className="block text-sm font-medium text-slate-200 mb-1.5">
+                      <label htmlFor="enq-course" className="block text-sm font-medium text-slate-700 mb-1.5">
                         Course or track
                       </label>
                       <select
                         id="enq-course"
                         value={courseId}
                         onChange={(e) => setCourseId(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm bg-[#0F1D36] border border-slate-700/90 rounded-lg text-white"
+                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900"
                       >
                         {COURSES.map((c) => (
                           <option key={c.id} value={c.id}>
@@ -388,7 +388,7 @@ export default function EnquiryForm({
                     </div>
 
                     <div className="sm:col-span-4">
-                      <label htmlFor="enq-delegates" className="block text-sm font-medium text-slate-200 mb-1.5">
+                      <label htmlFor="enq-delegates" className="block text-sm font-medium text-slate-700 mb-1.5">
                         Delegates
                       </label>
                       <input
@@ -398,20 +398,20 @@ export default function EnquiryForm({
                         max={40}
                         value={delegates}
                         onChange={(e) => setDelegates(Math.max(1, Number(e.target.value) || 1))}
-                        className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums bg-[#0F1D36] border border-slate-700/90 rounded-lg text-white"
+                        className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums bg-white border border-slate-300 rounded-lg text-slate-900"
                       />
                     </div>
                   </div>
 
                   {cohortDate && (
-                    <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[#0F1D36] border border-cyan-400/40 rounded-lg text-sm">
-                      <span className="text-slate-300">
-                        Selected cohort: <span className="font-medium text-white">{cohortDate}</span>
+                    <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-sky-50 border border-sky-200 rounded-lg text-sm">
+                      <span className="text-slate-700">
+                        Selected cohort: <span className="font-semibold text-[#0F2942]">{cohortDate}</span>
                       </span>
                       <button
                         type="button"
                         onClick={() => setCohortDate('')}
-                        className="text-xs font-medium text-cyan-400 hover:underline shrink-0 cursor-pointer"
+                        className="text-xs font-semibold text-sky-700 hover:underline shrink-0 cursor-pointer"
                       >
                         Clear date
                       </button>
@@ -419,7 +419,7 @@ export default function EnquiryForm({
                   )}
 
                   <div>
-                    <label htmlFor="enq-notes" className="block text-sm font-medium text-slate-200 mb-1.5">
+                    <label htmlFor="enq-notes" className="block text-sm font-medium text-slate-700 mb-1.5">
                       Goals or current tools <span className="text-slate-400 font-normal">(optional)</span>
                     </label>
                     <textarea
@@ -428,17 +428,17 @@ export default function EnquiryForm({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Tell us about your team's current experience with Excel, SQL Server, or Power BI..."
-                      className="w-full px-3.5 py-2.5 text-sm bg-[#0F1D36] border border-slate-700/90 rounded-lg text-white placeholder:text-slate-500 resize-y"
+                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 resize-y"
                     />
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-slate-500">
                       All prices ex. VAT. UK purchase orders accepted.
                     </p>
                     <button
                       type="submit"
-                      className="px-6 py-2.5 text-sm font-semibold text-[#060D1A] bg-cyan-400 rounded-lg hover:bg-cyan-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="px-6 py-2.5 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
                     >
                       {mode === 'team' ? 'Request Team Proposal' : 'Request Booking Details'}
                     </button>

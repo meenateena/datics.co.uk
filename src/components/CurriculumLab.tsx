@@ -42,14 +42,14 @@ export default function CurriculumLab() {
   };
 
   return (
-    <section id="curriculum" className="bg-[#060D1A] border-y border-slate-800/90 py-20 lg:py-24">
+    <section id="curriculum" className="bg-[#DCE9F6] border-b border-[#C2D6EB] py-20 lg:py-24">
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
-        <div className="w-full mb-12">
-          <p className="text-xs font-medium text-cyan-400 mb-3">Inside the workshop</p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-white leading-[1.08] text-[clamp(1.65rem,3.3vw,3.9rem)] lg:whitespace-nowrap w-full">
+        <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Inside the workshop</p>
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.65rem,3.3vw,3.9rem)] lg:whitespace-nowrap w-full">
             Every concept is taught on real reporting problems
           </h2>
-          <p className="mt-4 text-[16px] leading-relaxed text-slate-300 w-full">
+          <p className="mt-4 text-[16px] leading-relaxed text-slate-600 w-full">
             Inspect four sample patterns delegates build live during our SQL and Power BI courses. Filter the sample UK commercial dataset to see how each query and measure behaves.
           </p>
         </div>
@@ -58,7 +58,7 @@ export default function CurriculumLab() {
         <div
           role="tablist"
           aria-label="Curriculum code examples"
-          className="flex flex-wrap gap-1.5 p-1 bg-[#0B1528] border border-slate-800/90 rounded-lg w-fit mb-8"
+          className="flex flex-wrap gap-1.5 p-1 bg-white/80 border border-[#C0D4EA] rounded-lg w-fit mb-8"
         >
           {LAB_SCENARIOS.map((item) => {
             const active = item.id === scenario.id;
@@ -71,8 +71,8 @@ export default function CurriculumLab() {
                 onClick={() => setSelectedScenarioId(item.id)}
                 className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
-                    ? 'bg-cyan-400 text-[#060D1A] shadow-sm font-semibold'
-                    : 'text-slate-300 hover:text-white'
+                    ? 'bg-[#0F2942] text-white shadow-xs font-semibold'
+                    : 'text-slate-600 hover:text-[#0F2942]'
                 }`}
               >
                 {item.label}
@@ -82,11 +82,11 @@ export default function CurriculumLab() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Code panel */}
-          <div className="lg:col-span-6 flex flex-col justify-between bg-[#0B1528] rounded-xl overflow-hidden border border-slate-800/90">
+          {/* Code panel — kept rich dark slate-navy for optimal code readability */}
+          <div className="lg:col-span-6 flex flex-col justify-between bg-[#0F172A] rounded-xl overflow-hidden border border-slate-800 shadow-sm">
             <div>
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800/90 bg-[#0F1D36]/55">
-                <span className="font-mono text-xs text-cyan-300">{scenario.codeTitle}</span>
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-[#1E293B]/80">
+                <span className="font-mono text-xs text-sky-300">{scenario.codeTitle}</span>
                 <button
                   type="button"
                   onClick={handleCopy}
@@ -94,7 +94,7 @@ export default function CurriculumLab() {
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-cyan-400" />
+                      <Check className="w-3.5 h-3.5 text-emerald-400" />
                       <span>Copied</span>
                     </>
                   ) : (
@@ -105,33 +105,33 @@ export default function CurriculumLab() {
                   )}
                 </button>
               </div>
-              <pre className="p-5 sm:p-6 overflow-x-auto font-mono text-[13px] leading-relaxed text-slate-200">
+              <pre className="p-5 sm:p-6 overflow-x-auto font-mono text-[13px] leading-relaxed text-slate-100">
                 <code>{scenario.code}</code>
               </pre>
             </div>
-            <div className="px-5 sm:px-6 py-4 bg-[#0F1D36]/75 border-t border-slate-800/90">
+            <div className="px-5 sm:px-6 py-4 bg-[#1E293B]/90 border-t border-slate-800">
               <p className="text-sm text-slate-200 leading-relaxed">{scenario.keyTakeaway}</p>
-              <p className="text-xs text-cyan-400 mt-2">{scenario.formulaNote}</p>
+              <p className="text-xs text-sky-300 mt-2">{scenario.formulaNote}</p>
             </div>
           </div>
 
           {/* Live filtered output table */}
-          <div className="lg:col-span-6 flex flex-col border border-slate-800/90 rounded-xl bg-[#0B1528] p-5 sm:p-6">
+          <div className="lg:col-span-6 flex flex-col border border-[#C6D9EC] rounded-xl bg-white p-5 sm:p-6 shadow-xs">
             <div className="mb-5">
-              <p className="text-xs font-medium text-slate-400 mb-1">Business question</p>
-              <p className="font-display text-base font-semibold text-white">
+              <p className="text-xs font-semibold text-slate-500 mb-1">Business question</p>
+              <p className="font-display text-base font-semibold text-[#0F2942]">
                 {scenario.businessQuestion}
               </p>
             </div>
 
             {/* Interactive filters */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-800/90">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200">
               <label className="sr-only" htmlFor="lab-region-filter">Filter by region</label>
               <select
                 id="lab-region-filter"
                 value={selectedRegion}
                 onChange={(e) => setSelectedRegion(e.target.value)}
-                className="text-sm text-slate-100 bg-[#0F1D36] border border-slate-700/90 rounded-lg px-3 py-2 min-w-[190px] cursor-pointer"
+                className="text-sm text-slate-800 bg-white border border-slate-300 rounded-lg px-3 py-2 min-w-[190px] cursor-pointer"
               >
                 {REGIONS.map((region) => (
                   <option key={region} value={region}>
@@ -140,7 +140,7 @@ export default function CurriculumLab() {
                 ))}
               </select>
 
-              <div className="flex items-center gap-1 p-1 bg-[#0F1D36] border border-slate-800/90 rounded-lg" role="group" aria-label="Filter by quarter">
+              <div className="flex items-center gap-1 p-1 bg-white border border-slate-200 rounded-lg" role="group" aria-label="Filter by quarter">
                 {QUARTERS.map((q) => (
                   <button
                     key={q}
@@ -148,8 +148,8 @@ export default function CurriculumLab() {
                     onClick={() => setSelectedQuarter(q)}
                     className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       selectedQuarter === q
-                        ? 'bg-cyan-400 text-[#060D1A] font-semibold shadow-sm'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'bg-[#0F2942] text-white font-semibold shadow-xs'
+                        : 'text-slate-600 hover:text-[#0F2942]'
                     }`}
                   >
                     {q}
@@ -159,22 +159,22 @@ export default function CurriculumLab() {
             </div>
 
             {/* Recalculated summary row */}
-            <div className="grid grid-cols-3 gap-4 py-5 border-b border-slate-800/90">
+            <div className="grid grid-cols-3 gap-4 py-5 border-b border-slate-200">
               <div>
-                <p className="text-xs text-slate-400">Filtered revenue</p>
-                <p className="font-mono text-lg font-semibold text-white tabular-nums mt-0.5">
+                <p className="text-xs text-slate-500">Filtered revenue</p>
+                <p className="font-mono text-lg font-semibold text-[#0F2942] tabular-nums mt-0.5">
                   £{Math.round(totals.revenue / 1000).toLocaleString('en-GB')}k
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">YoY growth</p>
-                <p className="font-mono text-lg font-semibold text-cyan-400 tabular-nums mt-0.5">
+                <p className="text-xs text-slate-500">YoY growth</p>
+                <p className="font-mono text-lg font-semibold text-emerald-700 tabular-nums mt-0.5">
                   +{totals.yoyPct.toFixed(1)}%
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-400">Weighted margin</p>
-                <p className="font-mono text-lg font-semibold text-white tabular-nums mt-0.5">
+                <p className="text-xs text-slate-500">Weighted margin</p>
+                <p className="font-mono text-lg font-semibold text-[#0F2942] tabular-nums mt-0.5">
                   {totals.weightedMargin.toFixed(1)}%
                 </p>
               </div>
@@ -184,25 +184,25 @@ export default function CurriculumLab() {
             <div className="overflow-x-auto mt-4 flex-1">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800/90 text-xs font-medium text-slate-400">
-                    <th className="py-2 pr-3 font-medium">Region</th>
-                    <th className="py-2 px-2 font-medium">Qtr</th>
-                    <th className="py-2 px-2 font-medium text-right">Revenue</th>
-                    <th className="py-2 px-2 font-medium text-right">YoY</th>
-                    <th className="py-2 pl-2 font-medium text-right">Margin</th>
+                  <tr className="border-b border-slate-200 text-xs font-semibold text-slate-500">
+                    <th className="py-2 pr-3 font-semibold">Region</th>
+                    <th className="py-2 px-2 font-semibold">Qtr</th>
+                    <th className="py-2 px-2 font-semibold text-right">Revenue</th>
+                    <th className="py-2 px-2 font-semibold text-right">YoY</th>
+                    <th className="py-2 pl-2 font-semibold text-right">Margin</th>
                   </tr>
                 </thead>
-                <tbody className="text-sm text-slate-300 divide-y divide-slate-800/70">
+                <tbody className="text-sm text-slate-700 divide-y divide-slate-200/80">
                   {filteredRows.slice(0, 6).map((row) => {
                     const yoy = ((row.revenueGbp - row.priorYearGbp) / row.priorYearGbp) * 100;
                     return (
-                      <tr key={`${row.region}-${row.quarter}`}>
-                        <td className="py-2.5 pr-3 text-white whitespace-nowrap">{row.region}</td>
-                        <td className="py-2.5 px-2 font-mono text-xs text-slate-400 tabular-nums">{row.quarter}</td>
+                      <tr key={`${row.region}-${row.quarter}`} className="hover:bg-white transition-colors">
+                        <td className="py-2.5 pr-3 font-medium text-slate-900 whitespace-nowrap">{row.region}</td>
+                        <td className="py-2.5 px-2 font-mono text-xs text-slate-500 tabular-nums">{row.quarter}</td>
                         <td className="py-2.5 px-2 font-mono text-right tabular-nums whitespace-nowrap">
                           £{row.revenueGbp.toLocaleString('en-GB')}
                         </td>
-                        <td className="py-2.5 px-2 font-mono text-right tabular-nums text-cyan-400 whitespace-nowrap">
+                        <td className="py-2.5 px-2 font-mono text-right tabular-nums text-emerald-700 font-medium whitespace-nowrap">
                           +{yoy.toFixed(1)}%
                         </td>
                         <td className="py-2.5 pl-2 font-mono text-right tabular-nums whitespace-nowrap">
@@ -214,7 +214,7 @@ export default function CurriculumLab() {
                 </tbody>
               </table>
               {filteredRows.length > 6 && (
-                <p className="text-xs text-slate-400 mt-3">
+                <p className="text-xs text-slate-500 mt-3">
                   Showing 6 of {filteredRows.length} rows. Summary totals above reflect all {filteredRows.length} matching records.
                 </p>
               )}

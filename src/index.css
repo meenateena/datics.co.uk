@@ -9,11 +9,11 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #060d1a;
-    color: #f1f5f9;
+    background-color: #ffffff;
+    color: #0f172a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   h1,
@@ -30,7 +30,7 @@
   select,
   textarea {
     &:focus-visible {
-      outline: 2px solid #22d3ee;
+      outline: 2px solid #0284c7;
       outline-offset: 2px;
     }
   }
@@ -38,6 +38,20 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+@keyframes feedback-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-feedback-progress {
+  transform-origin: left center;
+  animation: feedback-progress 6s linear forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
