@@ -81,12 +81,14 @@ function getFormspreeEndpoint(): string {
   return raw.startsWith('https://formspree.io/') ? raw : '';
 }
 
+const DEFAULT_STRIPE_TEST_LINK = 'https://buy.stripe.com/test_eVqaEZgqoe9GbsR06sao800';
+
 function getStripeCheckoutUrl(): string {
   const raw = (import.meta.env.VITE_STRIPE_CHECKOUT_URL as string | undefined)?.trim() || '';
   if (raw.startsWith('https://buy.stripe.com/') || raw.startsWith('https://checkout.stripe.com/')) {
     return raw;
   }
-  return '';
+  return DEFAULT_STRIPE_TEST_LINK;
 }
 
 function formatGbp(amount: number): string {
@@ -247,10 +249,13 @@ export default function BookingCheckoutModal({
 
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isProcessing, setIsProcessing] = useState(false);
+  const [openedStripe, setOpenedStripe] = useState(false);
+  const [stripePaymentConfirmed, setStripePaymentConfirmed] = useState(false);
   const [receipt, setReceipt] = useState<BookingReceipt | null>(null);
 
   const formspreeEndpoint = getFormspreeEndpoint();
   const stripeCheckoutUrl = getStripeCheckoutUrl();
+  const isStripeTestLink = stripeCheckoutUrl.includes('/test_');
 
   const courseCohorts = useMemo(() => {
     if (!course) return [];
@@ -263,6 +268,8 @@ export default function BookingCheckoutModal({
     setErrors({});
     setReceipt(null);
     setIsProcessing(false);
+    setOpenedStripe(false);
+    setStripePaymentConfirmed(false);
     setDelegates(1);
     setPaymentMethod('card');
     setRequestInvoice(false);
@@ -392,6 +399,9 @@ export default function BookingCheckoutModal({
     if (paymentMethod === 'card' && cardholderName.trim().length < 2) {
       next.cardholderName = 'Please enter the name on the card.';
     }
+    if (paymentMethod === 'card' && stripeCheckoutUrl && !stripePaymentConfirmed) {
+      next.stripePayment = 'Please complete your payment in Stripe and tick the confirmation box before generating your receipt.';
+    }
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -410,10 +420,14 @@ export default function BookingCheckoutModal({
     });
 
     let paymentStatusLabel = stripeCheckoutUrl
-      ? 'Booking Confirmed — Paid via Stripe Checkout (subject to verification)'
+      ? isStripeTestLink
+        ? 'Booking Confirmed — Paid via Stripe Test Checkout'
+        : 'Booking Confirmed — Paid via Stripe Checkout (subject to verification)'
       : 'Paid — Card (Demo Preview)';
     let paymentMethodLabel = stripeCheckoutUrl
-      ? `Debit / Credit Card via Stripe Checkout (${cardholderName.trim()})`
+      ? isStripeTestLink
+        ? `Debit / Credit Card via Stripe Test Checkout (${cardholderName.trim()})`
+        : `Debit / Credit Card via Stripe Checkout (${cardholderName.trim()})`
       : `Debit / Credit Card (Demo Preview · ${cardholderName.trim()})`;
     let paymentBadgeTone: BookingReceipt['paymentBadgeTone'] = stripeCheckoutUrl ? 'invoice' : 'paid';
 
@@ -1302,27 +1316,58 @@ export default function BookingCheckoutModal({
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-4">
                     {stripeCheckoutUrl ? (
                       <div className="space-y-3">
+                        {isStripeTestLink && (
+                          <div className="flex items-start gap-2 text-xs text-amber-900 bg-amber-50 border border-amber-300 rounded-lg p-3 leading-relaxed">
+                            <ShieldCheck className="w-4 h-4 text-amber-800 shrink-0 mt-0.5" aria-hidden="true" />
+                            <span>
+                              <strong>Stripe Test Mode:</strong> No real money will be charged. Pay with Stripe&apos;s test card <span className="font-mono font-semibold">4242 4242 4242 4242</span> (any future expiry date and any 3-digit CVC).
+                            </span>
+                          </div>
+                        )}
                         <p className="text-sm text-slate-700 leading-relaxed">
-                          Card payments are processed securely by Stripe in a new tab. Complete your payment there, then return here and click <strong>Confirm Booking</strong> to get your full training schedule receipt.
+                          Card payments are processed securely by Stripe in a new tab. Complete your payment there, then return here and tick the box below to unlock your booking receipt and full training schedule.
                         </p>
-                        <a
-                          href={(() => {
-                            try {
-                              const url = new URL(stripeCheckoutUrl);
-                              if (email.trim()) url.searchParams.set('prefilled_email', email.trim());
-                              return url.toString();
-                            } catch {
-                              return stripeCheckoutUrl;
-                            }
-                          })()}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors"
-                        >
-                          <Lock className="w-4 h-4" aria-hidden="true" />
-                          <span>Open Secure Stripe Checkout</span>
-                          <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                        </a>
+                        <div className="space-y-3">
+                          <a
+                            href={(() => {
+                              try {
+                                const url = new URL(stripeCheckoutUrl);
+                                if (email.trim()) url.searchParams.set('prefilled_email', email.trim());
+                                return url.toString();
+                              } catch {
+                                return stripeCheckoutUrl;
+                              }
+                            })()}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setOpenedStripe(true)}
+                            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors"
+                          >
+                            <Lock className="w-4 h-4" aria-hidden="true" />
+                            <span>{openedStripe ? 'Re-open Stripe Checkout' : 'Open Secure Stripe Checkout'}</span>
+                            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                          </a>
+                          <label className="flex items-start gap-2.5 text-xs font-medium text-slate-800 cursor-pointer pt-1">
+                            <input
+                              type="checkbox"
+                              checked={stripePaymentConfirmed}
+                              onChange={(e) => {
+                                setStripePaymentConfirmed(e.target.checked);
+                                if (errors.stripePayment) {
+                                  setErrors((prev) => ({ ...prev, stripePayment: '' }));
+                                }
+                              }}
+                              className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#0F2942] cursor-pointer"
+                            />
+                            <span>I have completed my payment in Stripe</span>
+                          </label>
+                          {errors.stripePayment && (
+                            <p role="alert" className="flex items-center gap-1.5 text-xs font-medium text-rose-700">
+                              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>{errors.stripePayment}</span>
+                            </p>
+                          )}
+                        </div>
                       </div>
                     ) : (
                       <div className="flex items-start gap-2.5 text-xs text-slate-700 bg-white border border-sky-200 rounded-lg p-3.5 leading-relaxed">
@@ -1434,31 +1479,60 @@ export default function BookingCheckoutModal({
                 </div>
 
                 <div className="mt-6 space-y-2.5">
-                  <button
-                    type="submit"
-                    disabled={isProcessing}
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] disabled:opacity-70 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-xs"
-                  >
-                    {isProcessing ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                        <span>Confirming booking…</span>
-                      </>
-                    ) : paymentMethod === 'card' ? (
-                      <>
-                        <Lock className="w-4 h-4" aria-hidden="true" />
-                        <span>
-                          {stripeCheckoutUrl
-                            ? `Confirm Booking (${formatGbp(totalGbp)})`
-                            : `Complete Demo Payment (${formatGbp(totalGbp)})`}
-                        </span>
-                      </>
-                    ) : paymentMethod === 'bacs' ? (
-                      <span>Confirm Seat &amp; Get Transfer Receipt</span>
-                    ) : (
-                      <span>Complete Demo PayPal Payment ({formatGbp(totalGbp)})</span>
-                    )}
-                  </button>
+                  {paymentMethod === 'card' && stripeCheckoutUrl && !openedStripe && !stripePaymentConfirmed ? (
+                    <a
+                      href={(() => {
+                        try {
+                          const url = new URL(stripeCheckoutUrl);
+                          if (email.trim()) url.searchParams.set('prefilled_email', email.trim());
+                          return url.toString();
+                        } catch {
+                          return stripeCheckoutUrl;
+                        }
+                      })()}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setOpenedStripe(true)}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors cursor-pointer shadow-xs"
+                    >
+                      <Lock className="w-4 h-4" aria-hidden="true" />
+                      <span>Open Secure Stripe Checkout ({formatGbp(totalGbp)})</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <button
+                      type="submit"
+                      disabled={isProcessing || (paymentMethod === 'card' && Boolean(stripeCheckoutUrl) && !stripePaymentConfirmed)}
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-xs"
+                    >
+                      {isProcessing ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                          <span>Confirming booking…</span>
+                        </>
+                      ) : paymentMethod === 'card' ? (
+                        <>
+                          <Lock className="w-4 h-4" aria-hidden="true" />
+                          <span>
+                            {stripeCheckoutUrl
+                              ? stripePaymentConfirmed
+                                ? `Confirm Booking & Get Receipt (${formatGbp(totalGbp)})`
+                                : 'Complete Stripe Payment First'
+                              : `Complete Demo Payment (${formatGbp(totalGbp)})`}
+                          </span>
+                        </>
+                      ) : paymentMethod === 'bacs' ? (
+                        <span>Confirm Seat &amp; Get Transfer Receipt</span>
+                      ) : (
+                        <span>Complete Demo PayPal Payment ({formatGbp(totalGbp)})</span>
+                      )}
+                    </button>
+                  )}
+                  {paymentMethod === 'card' && stripeCheckoutUrl && openedStripe && !stripePaymentConfirmed && (
+                    <p className="text-[11px] text-center text-amber-900 font-medium">
+                      Finish paying in Stripe, then tick &ldquo;I have completed my payment in Stripe&rdquo; to unlock your receipt.
+                    </p>
+                  )}
                   <p className="text-[11px] text-center text-slate-600 flex items-center justify-center gap-1.5">
                     <FileText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>Includes printable receipt &amp; full training schedule</span>
