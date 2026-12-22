@@ -19,23 +19,15 @@ import {
 } from './data/trainingData';
 
 const COURSE_FILTERS: { id: TrackCategory; label: string }[] = [
-  { id: 'all', label: 'All Programmes' },
-  { id: 'power-bi', label: 'Power BI' },
-  { id: 'sql', label: 'SQL Server' },
-  { id: 'team', label: 'Team Tracks' },
+  { id: 'all', label: 'All Power BI' },
+  { id: 'power-bi', label: 'Courses & DAX' },
+  { id: 'team', label: 'Bespoke & Teams' },
 ];
-
-const SCHEDULE_TRACKS = [
-  { id: 'all', label: 'All Tracks' },
-  { id: 'power-bi', label: 'Power BI' },
-  { id: 'sql', label: 'SQL Server' },
-] as const;
 
 const SCHEDULE_FORMATS = ['All Formats', 'Live Online (Teams)', 'Live Online (Zoom)'] as const;
 
 export default function App() {
   const [courseFilter, setCourseFilter] = useState<TrackCategory>('all');
-  const [scheduleTrack, setScheduleTrack] = useState<'all' | 'power-bi' | 'sql'>('all');
   const [scheduleFormat, setScheduleFormat] = useState<(typeof SCHEDULE_FORMATS)[number]>('All Formats');
   const [activeCourse, setActiveCourse] = useState<Course | null>(null);
 
@@ -51,11 +43,9 @@ export default function App() {
 
   const filteredCohorts = useMemo(() => {
     return COHORT_DATES.filter((cohort) => {
-      const trackMatch = scheduleTrack === 'all' || cohort.track === scheduleTrack;
-      const formatMatch = scheduleFormat === 'All Formats' || cohort.format === scheduleFormat;
-      return trackMatch && formatMatch;
+      return scheduleFormat === 'All Formats' || cohort.format === scheduleFormat;
     });
-  }, [scheduleTrack, scheduleFormat]);
+  }, [scheduleFormat]);
 
   const scrollToEnquiry = (
     courseId: string,
@@ -260,7 +250,7 @@ export default function App() {
               </h2>
               <div className="mt-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <p className="text-[16px] leading-relaxed text-slate-700">
-                  Practical, instructor-led programmes covering Power BI, SQL Server, and team BI delivery.
+                  Practical, instructor-led Power BI, DAX, certification, and bespoke team programmes.
                 </p>
                 <div
                   role="tablist"
@@ -439,7 +429,7 @@ export default function App() {
                 <div className="mt-8">
                   <button
                     type="button"
-                    onClick={() => scrollToEnquiry('end-to-end-bi-team', 'team')}
+                    onClick={() => scrollToEnquiry('pbi-bespoke', 'team')}
                     className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
                   >
                     <span>Request Team Proposal</span>
@@ -461,27 +451,10 @@ export default function App() {
               </h2>
               <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <p className="text-[16px] text-slate-700">
-                  All courses run 09:30–16:30 GMT/BST with regular lab breaks. Seats are capped at 10 delegates.
+                  Upcoming Power BI &amp; DAX cohorts run 09:30–16:30 GMT/BST with regular lab breaks. Seats are capped at 10 delegates.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="inline-flex p-1 bg-white/80 border border-[#C5D8EC] rounded-lg" role="group" aria-label="Filter schedule by track">
-                    {SCHEDULE_TRACKS.map((t) => (
-                      <button
-                        key={t.id}
-                        type="button"
-                        onClick={() => setScheduleTrack(t.id)}
-                        className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                          scheduleTrack === t.id
-                            ? 'bg-[#0F2942] text-white font-semibold shadow-xs'
-                            : 'text-slate-600 hover:text-[#0F2942]'
-                        }`}
-                      >
-                        {t.label}
-                      </button>
-                    ))}
-                  </div>
-
                   <label htmlFor="schedule-format-select" className="sr-only">Filter by delivery format</label>
                   <select
                     id="schedule-format-select"
@@ -594,9 +567,9 @@ export default function App() {
               <p className="text-xs font-semibold text-white mb-3">Programmes</p>
               <ul className="space-y-2 text-sm text-slate-300">
                 <li><a href="#courses" className="hover:text-sky-300 transition-colors">Power BI Courses</a></li>
-                <li><a href="#courses" className="hover:text-sky-300 transition-colors">SQL Server Courses</a></li>
+                <li><a href="#courses" className="hover:text-sky-300 transition-colors">DAX Courses</a></li>
                 <li><a href="#dashboards" className="hover:text-sky-300 transition-colors">Sample Dashboards</a></li>
-                <li><a href="#teams" className="hover:text-sky-300 transition-colors">Corporate Team Tracks</a></li>
+                <li><a href="#teams" className="hover:text-sky-300 transition-colors">Bespoke Power BI Training</a></li>
                 <li><a href="#schedule" className="hover:text-sky-300 transition-colors">Public Cohort Dates</a></li>
                 <li><a href="#feedback" className="hover:text-sky-300 transition-colors">Client Testimonial</a></li>
                 <li><a href="#blogs" className="hover:text-sky-300 transition-colors">Blogs &amp; Guides</a></li>
