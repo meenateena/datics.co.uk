@@ -67,11 +67,13 @@ interface BookingCheckoutModalProps {
   course: Course | null;
   initialCohort?: CohortDate | null;
   initialDelivery?: string;
+  initialReceipt?: BookingReceipt | null;
   onClose: () => void;
   onRequestBespoke: (courseId: string) => void;
 }
 
-const BOOKINGS_STORAGE_KEY = 'datics_bookings_v1';
+export const BOOKINGS_STORAGE_KEY = 'datics_bookings_v1';
+export const PENDING_STRIPE_STORAGE_KEY = 'datics_pending_stripe_booking_v1';
 const RECIPIENT_EMAIL = 'info@datics.co.uk';
 const VAT_RATE = 0.2;
 const SESSION_HOURS = '09:30–16:30 GMT/BST (with regular lab breaks)';
@@ -223,6 +225,7 @@ export default function BookingCheckoutModal({
   course,
   initialCohort,
   initialDelivery,
+  initialReceipt,
   onClose,
   onRequestBespoke,
 }: BookingCheckoutModalProps) {
@@ -264,6 +267,13 @@ export default function BookingCheckoutModal({
 
   useEffect(() => {
     if (!course) return;
+    if (initialReceipt && initialReceipt.courseId === course.id) {
+      setReceipt(initialReceipt);
+      setStep('receipt');
+      setErrors({});
+      setIsProcessing(false);
+      return;
+    }
     setStep('details');
     setErrors({});
     setReceipt(null);
@@ -299,7 +309,7 @@ export default function BookingCheckoutModal({
       setSelectedCohortId('flexible');
       setDeliveryFormat(initialDelivery || DELIVERY_OPTIONS[0]);
     }
-  }, [course, initialCohort, initialDelivery, courseCohorts]);
+  }, [course, initialCohort, initialDelivery, initialReceipt, courseCohorts]);
 
   useEffect(() => {
     if (!course) return;
@@ -404,6 +414,71 @@ export default function BookingCheckoutModal({
     }
     setErrors(next);
     return Object.keys(next).length === 0;
+  };
+
+  const savePendingStripeBooking = () => {
+    const reference = generateBookingRef();
+    const issuedAt = new Date().toLocaleDateString('en-GB', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
+    const extraCount = Math.max(0, safeDelegates - 1);
+    const cleanedAdditionalDelegates: DelegateEntry[] =
+      extraCount > 0 && !confirmDelegatesLater
+        ? Array.from({ length: extraCount }, (_, i) => ({
+            name: (additionalDelegates[i]?.name ?? '').trim(),
+            email: (additionalDelegates[i]?.email ?? '').trim(),
+          }))
+        : [];
+    const safeCardholder = (cardholderName.trim() || fullName.trim());
+    let paymentMethodLabel = isStripeTestLink
+      ? `Debit / Credit Card via Stripe Test Checkout (${safeCardholder})`
+      : `Debit / Credit Card via Stripe Checkout (${safeCardholder})`;
+    if (requestInvoice && poNumber.trim()) {
+      paymentMethodLabel += ` · PO: ${poNumber.trim()}`;
+    }
+
+    const pendingReceipt: BookingReceipt = {
+      reference,
+      issuedAt,
+      courseId: course.id,
+      courseTitle: course.title,
+      trackLabel: course.trackLabel,
+      duration: course.duration,
+      level: course.level,
+      cohortDate: cohortLabel,
+      format: deliveryFormat,
+      sessionHours: SESSION_HOURS,
+      delegates: safeDelegates,
+      additionalDelegates: cleanedAdditionalDelegates,
+      delegatesConfirmedLater: extraCount > 0 && confirmDelegatesLater,
+      unitPriceGbp,
+      subtotalGbp,
+      vatGbp,
+      totalGbp,
+      fullName: fullName.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      company: company.trim(),
+      poNumber: poNumber.trim(),
+      billingEmail: billingEmail.trim() || email.trim(),
+      notes: notes.trim(),
+      paymentMethod: 'card',
+      paymentStatusLabel: isStripeTestLink
+        ? 'Booking Confirmed — Paid via Stripe Test Checkout'
+        : 'Booking Confirmed — Paid via Stripe Checkout (subject to verification)',
+      paymentMethodLabel,
+      paymentBadgeTone: 'invoice',
+      notifiedViaFormspree: false,
+    };
+
+    try {
+      window.localStorage.setItem(PENDING_STRIPE_STORAGE_KEY, JSON.stringify(pendingReceipt));
+    } catch {
+      // Ignore storage quota issues
+    }
+    setOpenedStripe(true);
   };
 
   const handleCompleteBooking = async (e: FormEvent) => {
@@ -1340,7 +1415,7 @@ export default function BookingCheckoutModal({
                             })()}
                             target="_blank"
                             rel="noopener noreferrer"
-                            onClick={() => setOpenedStripe(true)}
+                            onClick={savePendingStripeBooking}
                             className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors"
                           >
                             <Lock className="w-4 h-4" aria-hidden="true" />
@@ -1492,7 +1567,7 @@ export default function BookingCheckoutModal({
                       })()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      onClick={() => setOpenedStripe(true)}
+                      onClick={savePendingStripeBooking}
                       className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors cursor-pointer shadow-xs"
                     >
                       <Lock className="w-4 h-4" aria-hidden="true" />

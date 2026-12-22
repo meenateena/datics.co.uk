@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Building2, CalendarDays, Laptop, Mail, Monitor, Users } from 'lucide-react';
 import Navbar from './components/Navbar';
 import SafeImage from './components/SafeImage';
@@ -9,7 +9,11 @@ import CustomerFeedback from './components/CustomerFeedback';
 import BlogSection from './components/BlogSection';
 import ForumSection from './components/ForumSection';
 import EnquiryForm from './components/EnquiryForm';
-import BookingCheckoutModal from './components/BookingCheckoutModal';
+import BookingCheckoutModal, {
+  BOOKINGS_STORAGE_KEY,
+  BookingReceipt,
+  PENDING_STRIPE_STORAGE_KEY,
+} from './components/BookingCheckoutModal';
 import {
   COHORT_DATES,
   COURSES,
@@ -33,11 +37,89 @@ export default function App() {
   const [activeCourse, setActiveCourse] = useState<Course | null>(null);
   const [bookingCourse, setBookingCourse] = useState<Course | null>(null);
   const [bookingCohort, setBookingCohort] = useState<CohortDate | null>(null);
+  const [bookingReceipt, setBookingReceipt] = useState<BookingReceipt | null>(null);
 
   const [enquiryMode, setEnquiryMode] = useState<'individual' | 'team'>('individual');
   const [enquiryCourseId, setEnquiryCourseId] = useState<string>(COURSES[0].id);
   const [enquiryCohortLabel, setEnquiryCohortLabel] = useState<string>('');
   const [trainingMode, setTrainingMode] = useState<'live-online' | 'on-site'>('live-online');
+
+  // Auto-open the booking receipt when Stripe redirects back with ?payment=success
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('payment') !== 'success') return;
+
+    window.history.replaceState({}, '', window.location.pathname + window.location.hash);
+
+    try {
+      const raw = window.localStorage.getItem(PENDING_STRIPE_STORAGE_KEY);
+      if (!raw) return;
+      const pending = JSON.parse(raw) as BookingReceipt;
+      window.localStorage.removeItem(PENDING_STRIPE_STORAGE_KEY);
+
+      const matchedCourse = COURSES.find((c) => c.id === pending.courseId);
+      if (!matchedCourse) return;
+
+      const existingRaw = window.localStorage.getItem(BOOKINGS_STORAGE_KEY);
+      const existing = existingRaw ? (JSON.parse(existingRaw) as BookingReceipt[]) : [];
+      window.localStorage.setItem(
+        BOOKINGS_STORAGE_KEY,
+        JSON.stringify([pending, ...existing].slice(0, 10))
+      );
+
+      setBookingCourse(matchedCourse);
+      setBookingCohort(null);
+      setBookingReceipt(pending);
+
+      const endpoint = (import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined)?.trim() || '';
+      if (endpoint.startsWith('https://formspree.io/')) {
+        void fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: `[${pending.reference}] Stripe Booking Confirmed — ${pending.courseTitle}`,
+            _replyto: pending.email,
+            reference: pending.reference,
+            paymentStatus: pending.paymentStatusLabel,
+            paymentMethod: pending.paymentMethodLabel,
+            fullName: pending.fullName,
+            email: pending.email,
+            phone: pending.phone || 'Not provided',
+            company: pending.company || 'Not provided',
+            poNumber: pending.poNumber || 'None',
+            course: pending.courseTitle,
+            cohortDate: pending.cohortDate,
+            deliveryFormat: pending.format,
+            delegates: pending.delegates,
+            additionalDelegates:
+              pending.delegates > 1
+                ? pending.delegatesConfirmedLater
+                  ? `To be confirmed (${pending.delegates - 1})`
+                  : pending.additionalDelegates.map((d, idx) => `${idx + 2}. ${d.name} <${d.email}>`).join('; ')
+                : 'None',
+            subtotalExVat: `£${pending.subtotalGbp.toLocaleString('en-GB')}`,
+            vat20: `£${pending.vatGbp.toLocaleString('en-GB')}`,
+            totalIncVat: `£${pending.totalGbp.toLocaleString('en-GB')}`,
+            notes: pending.notes || 'None',
+          }),
+        })
+          .then((res) => {
+            if (res.ok) {
+              setBookingReceipt((prev) =>
+                prev && prev.reference === pending.reference
+                  ? { ...prev, notifiedViaFormspree: true }
+                  : prev
+              );
+            }
+          })
+          .catch(() => {
+            // Keep receipt open even if webhook call fails
+          });
+      }
+    } catch {
+      // Ignore malformed stored booking payload
+    }
+  }, []);
 
   const filteredCourses = useMemo(() => {
     if (courseFilter === 'all') return COURSES;
@@ -65,6 +147,7 @@ export default function App() {
 
   const openBooking = (course: Course, cohort: CohortDate | null = null) => {
     setActiveCourse(null);
+    setBookingReceipt(null);
     setBookingCourse(course);
     setBookingCohort(cohort);
   };
@@ -626,6 +709,7 @@ export default function App() {
       <BookingCheckoutModal
         course={bookingCourse}
         initialCohort={bookingCohort}
+        initialReceipt={bookingReceipt}
         initialDelivery={
           trainingMode === 'on-site'
             ? 'On-Site Training (At your office)'
@@ -634,10 +718,12 @@ export default function App() {
         onClose={() => {
           setBookingCourse(null);
           setBookingCohort(null);
+          setBookingReceipt(null);
         }}
         onRequestBespoke={(courseId) => {
           setBookingCourse(null);
           setBookingCohort(null);
+          setBookingReceipt(null);
           scrollToEnquiry(courseId, 'team');
         }}
       />
