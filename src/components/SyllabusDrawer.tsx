@@ -5,10 +5,11 @@ import { Course } from '../data/trainingData';
 interface SyllabusDrawerProps {
   course: Course | null;
   onClose: () => void;
+  onBook: (course: Course) => void;
   onEnquire: (course: Course, mode: 'individual' | 'team') => void;
 }
 
-export default function SyllabusDrawer({ course, onClose, onEnquire }: SyllabusDrawerProps) {
+export default function SyllabusDrawer({ course, onClose, onBook, onEnquire }: SyllabusDrawerProps) {
   useEffect(() => {
     if (!course) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -121,10 +122,16 @@ export default function SyllabusDrawer({ course, onClose, onEnquire }: SyllabusD
         <div className="sticky bottom-0 bg-slate-50 border-t border-slate-200 px-6 sm:px-8 py-4 flex flex-col sm:flex-row gap-3">
           <button
             type="button"
-            onClick={() => onEnquire(course, course.track === 'team' ? 'team' : 'individual')}
+            onClick={() => {
+              if (course.priceGbp > 0 && course.track !== 'team') {
+                onBook(course);
+              } else {
+                onEnquire(course, 'team');
+              }
+            }}
             className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors whitespace-nowrap cursor-pointer"
           >
-            <span>{course.ctaLabel || (course.track === 'team' ? 'Request Team Quote' : 'Reserve a Place')}</span>
+            <span>{course.ctaLabel || (course.track === 'team' ? 'Request Team Quote' : 'Book This Course')}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
           <button

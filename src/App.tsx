@@ -9,6 +9,7 @@ import CustomerFeedback from './components/CustomerFeedback';
 import BlogSection from './components/BlogSection';
 import ForumSection from './components/ForumSection';
 import EnquiryForm from './components/EnquiryForm';
+import BookingCheckoutModal from './components/BookingCheckoutModal';
 import {
   COHORT_DATES,
   COURSES,
@@ -30,6 +31,8 @@ export default function App() {
   const [courseFilter, setCourseFilter] = useState<TrackCategory>('all');
   const [scheduleFormat, setScheduleFormat] = useState<(typeof SCHEDULE_FORMATS)[number]>('All Formats');
   const [activeCourse, setActiveCourse] = useState<Course | null>(null);
+  const [bookingCourse, setBookingCourse] = useState<Course | null>(null);
+  const [bookingCohort, setBookingCohort] = useState<CohortDate | null>(null);
 
   const [enquiryMode, setEnquiryMode] = useState<'individual' | 'team'>('individual');
   const [enquiryCourseId, setEnquiryCourseId] = useState<string>(COURSES[0].id);
@@ -60,16 +63,28 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const openBooking = (course: Course, cohort: CohortDate | null = null) => {
+    setActiveCourse(null);
+    setBookingCourse(course);
+    setBookingCohort(cohort);
+  };
+
   const handleReserveCohort = (cohort: CohortDate) => {
-    scrollToEnquiry(
-      cohort.courseId,
-      'individual',
-      `${cohort.dateRange} · ${cohort.format}`
-    );
+    const matchedCourse = COURSES.find((c) => c.id === cohort.courseId);
+    if (matchedCourse) {
+      openBooking(matchedCourse, cohort);
+    } else {
+      scrollToEnquiry(
+        cohort.courseId,
+        'individual',
+        `${cohort.dateRange} · ${cohort.format}`
+      );
+    }
   };
 
   return (
     <div id="top" className="min-h-screen flex flex-col bg-white text-slate-900">
+      <div className={bookingCourse ? 'print:hidden flex flex-col min-h-screen' : 'flex flex-col min-h-screen'}>
       <Navbar
         onBookConsultation={() => scrollToEnquiry(COURSES[0].id, 'team', '')}
       />
@@ -355,9 +370,13 @@ export default function App() {
                         </button>
                         <button
                           type="button"
-                          onClick={() =>
-                            scrollToEnquiry(course.id, course.track === 'team' ? 'team' : 'individual')
-                          }
+                          onClick={() => {
+                            if (course.priceGbp > 0 && course.track !== 'team') {
+                              openBooking(course, null);
+                            } else {
+                              scrollToEnquiry(course.id, 'team');
+                            }
+                          }}
                           className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           <span>{course.ctaLabel || (course.track === 'team' ? 'Enquire' : 'Book')}</span>
@@ -593,12 +612,34 @@ export default function App() {
           </div>
         </div>
       </footer>
+      </div>
 
       {/* Slide-over syllabus drawer */}
       <SyllabusDrawer
         course={activeCourse}
         onClose={() => setActiveCourse(null)}
+        onBook={(course) => openBooking(course, null)}
         onEnquire={(course, mode) => scrollToEnquiry(course.id, mode)}
+      />
+
+      {/* Booking, payment & printable training schedule receipt modal */}
+      <BookingCheckoutModal
+        course={bookingCourse}
+        initialCohort={bookingCohort}
+        initialDelivery={
+          trainingMode === 'on-site'
+            ? 'On-Site Training (At your office)'
+            : 'Live Online Training (Microsoft Teams)'
+        }
+        onClose={() => {
+          setBookingCourse(null);
+          setBookingCohort(null);
+        }}
+        onRequestBespoke={(courseId) => {
+          setBookingCourse(null);
+          setBookingCohort(null);
+          scrollToEnquiry(courseId, 'team');
+        }}
       />
     </div>
   );
