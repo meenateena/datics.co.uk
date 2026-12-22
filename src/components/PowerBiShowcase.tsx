@@ -57,10 +57,10 @@ const SALES_BY_PRODUCT = [
 ];
 
 const SALES_CHANNELS = [
-  { name: 'Direct Sales', value: 48, color: '#22D3EE' },
-  { name: 'Partner Channel', value: 29, color: '#60A5FA' },
-  { name: 'Inbound Web', value: 16, color: '#34D399' },
-  { name: 'Renewals', value: 7, color: '#FBBF24' },
+  { name: 'Direct Sales', value: 48, color: '#38BDF8' },
+  { name: 'Partner Channel', value: 29, color: '#FBBF24' },
+  { name: 'Inbound Web', value: 16, color: '#C084FC' },
+  { name: 'Renewals', value: 7, color: '#FB923C' },
 ];
 
 const FINANCE_DEPTS: Record<string, SlicerOption> = {
@@ -87,10 +87,10 @@ const FINANCE_MONTHLY_BASE = [
 ];
 
 const FINANCE_EXPENSE_SPLIT = [
-  { name: 'Payroll & Benefits', value: 52, color: '#22D3EE' },
-  { name: 'Cloud & Infra', value: 19, color: '#60A5FA' },
-  { name: 'Marketing', value: 15, color: '#34D399' },
-  { name: 'Facilities & Admin', value: 14, color: '#FBBF24' },
+  { name: 'Payroll & Benefits', value: 52, color: '#38BDF8' },
+  { name: 'Cloud & Infra', value: 19, color: '#FBBF24' },
+  { name: 'Marketing', value: 15, color: '#C084FC' },
+  { name: 'Facilities & Admin', value: 14, color: '#FB923C' },
 ];
 
 const OPS_TEAMS: Record<string, SlicerOption> = {
@@ -120,10 +120,10 @@ const OPS_RESOLUTION_BASE = [
 ];
 
 const OPS_PRIORITY_SPLIT = [
-  { name: 'Low', value: 42, color: '#34D399' },
-  { name: 'Medium', value: 36, color: '#60A5FA' },
+  { name: 'Low', value: 42, color: '#94A3B8' },
+  { name: 'Medium', value: 36, color: '#38BDF8' },
   { name: 'High', value: 16, color: '#FBBF24' },
-  { name: 'Critical', value: 6, color: '#F87171' },
+  { name: 'Critical', value: 6, color: '#FB923C' },
 ];
 
 const DASHBOARD_META: {
@@ -245,10 +245,10 @@ export default function PowerBiShowcase() {
         {/* Full-width unified section header */}
         <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Power BI dashboards</p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.85vw,3.35rem)] lg:whitespace-nowrap w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.85vw,3.35rem)] w-full">
             Sample Power BI dashboards built for real business decisions
           </h2>
-          <p className="mt-4 text-[16px] leading-relaxed text-slate-600 w-full">
+          <p className="mt-4 text-[16px] leading-relaxed text-slate-700 w-full">
             Preview three interactive example dashboards illustrating the KPI packs, visual hierarchies, and live slicers delegates learn to design and publish. Figures use illustrative sample data.
           </p>
         </div>
@@ -279,15 +279,15 @@ export default function PowerBiShowcase() {
                   <span className="flex items-center gap-2 text-sm font-semibold">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
-                        isSelected ? 'text-cyan-300' : 'text-slate-400'
+                        isSelected ? 'text-cyan-300' : 'text-slate-600'
                       }`}
                       aria-hidden="true"
                     />
-                    <span className="whitespace-nowrap">{item.tabLabel}</span>
+                    <span>{item.tabLabel}</span>
                   </span>
                   <span
-                    className={`font-mono text-[11px] font-medium tabular-nums whitespace-nowrap ${
-                      isSelected ? 'text-cyan-300' : 'text-sky-700'
+                    className={`font-mono text-xs font-medium tabular-nums whitespace-nowrap ${
+                      isSelected ? 'text-cyan-300' : 'text-sky-800'
                     }`}
                   >
                     {item.metricsPreview}
@@ -295,7 +295,7 @@ export default function PowerBiShowcase() {
                 </div>
                 <span
                   className={`block text-xs mt-1 line-clamp-1 ${
-                    isSelected ? 'text-slate-300' : 'text-slate-500'
+                    isSelected ? 'text-slate-200' : 'text-slate-600'
                   }`}
                 >
                   {item.moduleTag}
@@ -320,7 +320,7 @@ export default function PowerBiShowcase() {
                 <h3 className="font-display text-base sm:text-lg font-bold text-white truncate">
                   {activeMeta.pageTitle}
                 </h3>
-                <p className="text-xs text-slate-400 truncate">
+                <p className="text-xs text-slate-300 truncate">
                   {activeMeta.moduleTag} · Sample report preview
                 </p>
               </div>
@@ -328,7 +328,7 @@ export default function PowerBiShowcase() {
 
             {/* Interactive slicer control */}
             <div className="flex items-center gap-2.5 shrink-0">
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300">
                 <Filter className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Slicer</span>
               </span>
@@ -404,55 +404,55 @@ export default function PowerBiShowcase() {
               <>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">Total Revenue (YTD)</p>
+                    <p className="text-xs text-slate-300">Total Revenue (YTD)</p>
                     <p className="font-mono text-2xl font-bold text-white tabular-nums mt-1">
                       £{(salesData.totalRev / 1000).toFixed(2)}m
                     </p>
-                    <p className="text-xs font-medium text-emerald-400 mt-1 tabular-nums">
+                    <p className="text-xs font-medium text-sky-300 mt-1 tabular-nums">
                       +{salesData.yoy.toFixed(1)}% vs prior year
                     </p>
                   </div>
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">Target Attainment</p>
-                    <p className="font-mono text-2xl font-bold text-cyan-400 tabular-nums mt-1">
+                    <p className="text-xs text-slate-300">Target Attainment</p>
+                    <p className="font-mono text-2xl font-bold text-sky-300 tabular-nums mt-1">
                       {salesData.attainment.toFixed(1)}%
                     </p>
-                    <p className="text-xs text-slate-400 mt-1">Ahead of annual plan</p>
+                    <p className="text-xs text-slate-300 mt-1">Ahead of annual plan</p>
                   </div>
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">Closed Deals</p>
+                    <p className="text-xs text-slate-300">Closed Deals</p>
                     <p className="font-mono text-2xl font-bold text-white tabular-nums mt-1">
                       {salesData.totalDeals.toLocaleString('en-GB')}
                     </p>
-                    <p className="text-xs font-medium text-emerald-400 mt-1">+9.4% conversion</p>
+                    <p className="text-xs font-medium text-sky-300 mt-1">+9.4% conversion</p>
                   </div>
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">Average Deal Size</p>
+                    <p className="text-xs text-slate-300">Average Deal Size</p>
                     <p className="font-mono text-2xl font-bold text-white tabular-nums mt-1">
                       £{Math.round(salesData.avgDeal).toLocaleString('en-GB')}
                     </p>
-                    <p className="text-xs text-slate-400 mt-1">Rolling 12 months</p>
+                    <p className="text-xs text-slate-300 mt-1">Rolling 12 months</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                   <div className="lg:col-span-7 bg-[#0B1528] border border-slate-800/90 rounded-lg p-5">
-                    <div className="flex items-center justify-between gap-4 mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
                       <div>
                         <p className="text-sm font-semibold text-white">
                           Monthly Revenue vs Target (£k)
                         </p>
-                        <p className="text-xs text-slate-400 mt-0.5">
+                        <p className="text-xs text-slate-300 mt-0.5">
                           Actuals (bars) against monthly budget (line)
                         </p>
                       </div>
-                      <div className="flex items-center gap-4 text-[11px] text-slate-400">
+                      <div className="flex items-center gap-4 text-xs text-slate-200">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-sm bg-cyan-400" />
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#38BDF8]" aria-hidden="true" />
                           Revenue
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="w-3 h-0.5 bg-amber-400" />
+                          <span className="w-3 h-0.5 bg-[#FBBF24]" aria-hidden="true" />
                           Target
                         </span>
                       </div>
@@ -461,8 +461,8 @@ export default function PowerBiShowcase() {
                       <ResponsiveContainer width="100%" height="100%">
                         <ComposedChart data={salesData.monthly} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                           <CartesianGrid strokeDasharray="3 3" stroke="#1E355C" vertical={false} />
-                          <XAxis dataKey="month" stroke="#64748B" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <YAxis stroke="#64748B" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
+                          <XAxis dataKey="month" stroke="#64748B" tick={{ fill: '#CBD5E1', fontSize: 12 }} axisLine={false} tickLine={false} />
+                          <YAxis stroke="#64748B" tick={{ fill: '#CBD5E1', fontSize: 12 }} axisLine={false} tickLine={false} />
                           <Tooltip
                             contentStyle={tooltipStyle}
                             formatter={(val: unknown, name: unknown) => [
@@ -470,7 +470,7 @@ export default function PowerBiShowcase() {
                               name === 'revenue' ? 'Revenue' : 'Target',
                             ]}
                           />
-                          <Bar dataKey="revenue" fill="#22D3EE" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                          <Bar dataKey="revenue" fill="#38BDF8" radius={[4, 4, 0, 0]} maxBarSize={28} />
                           <Line type="monotone" dataKey="target" stroke="#FBBF24" strokeWidth={2.5} dot={{ r: 2.5, fill: '#FBBF24' }} />
                         </ComposedChart>
                       </ResponsiveContainer>
@@ -480,12 +480,12 @@ export default function PowerBiShowcase() {
                   <div className="lg:col-span-5 grid grid-cols-1 gap-4">
                     <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-5">
                       <p className="text-sm font-semibold text-white mb-1">Revenue by Product Line (£k)</p>
-                      <p className="text-xs text-slate-400 mb-3">Sorted descending contribution</p>
+                      <p className="text-xs text-slate-300 mb-3">Sorted descending contribution</p>
                       <div className="h-[130px] w-full">
                         <ResponsiveContainer width="100%" height="100%">
                           <BarChart data={salesData.products} layout="vertical" margin={{ top: 0, right: 16, left: 0, bottom: 0 }}>
                             <XAxis type="number" hide />
-                            <YAxis type="category" dataKey="name" width={118} tick={{ fill: '#CBD5E1', fontSize: 11 }} axisLine={false} tickLine={false} />
+                            <YAxis type="category" dataKey="name" width={128} tick={{ fill: '#E2E8F0', fontSize: 12 }} axisLine={false} tickLine={false} />
                             <Tooltip
                               contentStyle={tooltipStyle}
                               formatter={(val: unknown) => [`£${Number(val).toLocaleString('en-GB')}k`, 'Revenue']}
@@ -507,7 +507,8 @@ export default function PowerBiShowcase() {
                               innerRadius={32}
                               outerRadius={48}
                               paddingAngle={3}
-                              stroke="none"
+                              stroke="#0B1528"
+                              strokeWidth={1.5}
                             >
                               {SALES_CHANNELS.map((entry) => (
                                 <Cell key={entry.name} fill={entry.color} />
@@ -525,8 +526,8 @@ export default function PowerBiShowcase() {
                         <ul className="space-y-1.5">
                           {SALES_CHANNELS.map((c) => (
                             <li key={c.name} className="flex items-center justify-between text-xs gap-2">
-                              <span className="flex items-center gap-2 text-slate-300 truncate">
-                                <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
+                              <span className="flex items-center gap-2 text-slate-200 truncate">
+                                <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: c.color }} aria-hidden="true" />
                                 {c.name}
                               </span>
                               <span className="font-mono text-white tabular-nums">{c.value}%</span>
@@ -545,49 +546,51 @@ export default function PowerBiShowcase() {
               <>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">Net Revenue (FY)</p>
+                    <p className="text-xs text-slate-300">Net Revenue (FY)</p>
                     <p className="font-mono text-2xl font-bold text-white tabular-nums mt-1">
                       £{(financeData.totalRev / 1000).toFixed(2)}m
                     </p>
-                    <p className="text-xs text-slate-400 mt-1">Recognised ledger total</p>
+                    <p className="text-xs text-slate-300 mt-1">Recognised ledger total</p>
                   </div>
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">Gross Profit</p>
-                    <p className="font-mono text-2xl font-bold text-emerald-400 tabular-nums mt-1">
+                    <p className="text-xs text-slate-300">Gross Profit</p>
+                    <p className="font-mono text-2xl font-bold text-sky-300 tabular-nums mt-1">
                       £{(financeData.grossProfit / 1000).toFixed(2)}m
                     </p>
-                    <p className="text-xs text-slate-400 mt-1">Revenue less opex</p>
+                    <p className="text-xs text-slate-300 mt-1">Revenue less opex</p>
                   </div>
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">Operating Margin</p>
-                    <p className="font-mono text-2xl font-bold text-cyan-400 tabular-nums mt-1">
+                    <p className="text-xs text-slate-300">Operating Margin</p>
+                    <p className="font-mono text-2xl font-bold text-white tabular-nums mt-1">
                       {financeData.marginPct.toFixed(1)}%
                     </p>
-                    <p className="text-xs font-medium text-emerald-400 mt-1">+2.1 pts YoY</p>
+                    <p className="text-xs font-medium text-sky-300 mt-1">+2.1 pts YoY</p>
                   </div>
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">Variance to Budget</p>
-                    <p className={`font-mono text-2xl font-bold tabular-nums mt-1 ${financeData.totalVar >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                    <p className="text-xs text-slate-300">Variance to Budget</p>
+                    <p className={`font-mono text-2xl font-bold tabular-nums mt-1 ${financeData.totalVar >= 0 ? 'text-sky-300' : 'text-orange-300'}`}>
                       {financeData.totalVar >= 0 ? '+' : ''}£{financeData.totalVar.toLocaleString('en-GB')}k
                     </p>
-                    <p className="text-xs text-slate-400 mt-1">Favourable cumulative</p>
+                    <p className="text-xs text-slate-300 mt-1">
+                      {financeData.totalVar >= 0 ? 'Favourable cumulative' : 'Adverse cumulative'}
+                    </p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                   <div className="lg:col-span-7 bg-[#0B1528] border border-slate-800/90 rounded-lg p-5">
-                    <div className="flex items-center justify-between gap-4 mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
                       <div>
                         <p className="text-sm font-semibold text-white">Revenue vs Operating Cost (£k)</p>
-                        <p className="text-xs text-slate-400 mt-0.5">12-month margin spread trend</p>
+                        <p className="text-xs text-slate-300 mt-0.5">12-month margin spread trend</p>
                       </div>
-                      <div className="flex items-center gap-4 text-[11px] text-slate-400">
+                      <div className="flex items-center gap-4 text-xs text-slate-200">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-sm bg-cyan-400" />
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#38BDF8]" aria-hidden="true" />
                           Revenue
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-sm bg-amber-400" />
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#FBBF24]" aria-hidden="true" />
                           Opex
                         </span>
                       </div>
@@ -597,8 +600,8 @@ export default function PowerBiShowcase() {
                         <AreaChart data={financeData.monthly} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                           <defs>
                             <linearGradient id="finRevGrad" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#22D3EE" stopOpacity={0.32} />
-                              <stop offset="95%" stopColor="#22D3EE" stopOpacity={0.02} />
+                              <stop offset="5%" stopColor="#38BDF8" stopOpacity={0.32} />
+                              <stop offset="95%" stopColor="#38BDF8" stopOpacity={0.02} />
                             </linearGradient>
                             <linearGradient id="finCostGrad" x1="0" y1="0" x2="0" y2="1">
                               <stop offset="5%" stopColor="#FBBF24" stopOpacity={0.22} />
@@ -606,8 +609,8 @@ export default function PowerBiShowcase() {
                             </linearGradient>
                           </defs>
                           <CartesianGrid strokeDasharray="3 3" stroke="#1E355C" vertical={false} />
-                          <XAxis dataKey="month" stroke="#64748B" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <YAxis stroke="#64748B" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
+                          <XAxis dataKey="month" stroke="#64748B" tick={{ fill: '#CBD5E1', fontSize: 12 }} axisLine={false} tickLine={false} />
+                          <YAxis stroke="#64748B" tick={{ fill: '#CBD5E1', fontSize: 12 }} axisLine={false} tickLine={false} />
                           <Tooltip
                             contentStyle={tooltipStyle}
                             formatter={(val: unknown, name: unknown) => [
@@ -615,7 +618,7 @@ export default function PowerBiShowcase() {
                               name === 'revenue' ? 'Revenue' : 'Operating Cost',
                             ]}
                           />
-                          <Area type="monotone" dataKey="revenue" stroke="#22D3EE" strokeWidth={2.2} fill="url(#finRevGrad)" />
+                          <Area type="monotone" dataKey="revenue" stroke="#38BDF8" strokeWidth={2.2} fill="url(#finRevGrad)" />
                           <Area type="monotone" dataKey="cost" stroke="#FBBF24" strokeWidth={2} fill="url(#finCostGrad)" />
                         </AreaChart>
                       </ResponsiveContainer>
@@ -625,23 +628,35 @@ export default function PowerBiShowcase() {
                   <div className="lg:col-span-5 grid grid-cols-1 gap-4">
                     <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-5">
                       <p className="text-sm font-semibold text-white mb-1">Monthly Variance to Budget (£k)</p>
-                      <p className="text-xs text-slate-400 mb-3">Green = favourable · Red = adverse</p>
+                      <p className="text-xs text-slate-200 mb-3 flex flex-wrap items-center gap-3">
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#38BDF8]" aria-hidden="true" />
+                          Blue above 0 = favourable
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#FB923C]" aria-hidden="true" />
+                          Orange below 0 = adverse
+                        </span>
+                      </p>
                       <div className="h-[130px] w-full">
                         <ResponsiveContainer width="100%" height="100%">
-                          <BarChart data={financeData.monthly} margin={{ top: 4, right: 4, left: -24, bottom: 0 }}>
-                            <XAxis dataKey="month" tick={{ fill: '#94A3B8', fontSize: 10 }} axisLine={false} tickLine={false} />
-                            <YAxis tick={{ fill: '#94A3B8', fontSize: 10 }} axisLine={false} tickLine={false} />
-                            <ReferenceLine y={0} stroke="#334155" />
+                          <BarChart data={financeData.monthly} margin={{ top: 4, right: 4, left: -20, bottom: 0 }}>
+                            <XAxis dataKey="month" tick={{ fill: '#CBD5E1', fontSize: 11 }} axisLine={false} tickLine={false} />
+                            <YAxis tick={{ fill: '#CBD5E1', fontSize: 11 }} axisLine={false} tickLine={false} />
+                            <ReferenceLine y={0} stroke="#475569" />
                             <Tooltip
                               contentStyle={tooltipStyle}
                               formatter={(val: unknown) => {
                                 const num = Number(val);
-                                return [`${num >= 0 ? '+' : ''}£${num}k`, 'Variance'];
+                                return [
+                                  `${num >= 0 ? '+' : ''}£${num}k (${num >= 0 ? 'favourable' : 'adverse'})`,
+                                  'Variance',
+                                ];
                               }}
                             />
                             <Bar dataKey="variance" radius={[2, 2, 0, 0]} maxBarSize={14}>
                               {financeData.monthly.map((entry) => (
-                                <Cell key={entry.month} fill={entry.variance >= 0 ? '#34D399' : '#F87171'} />
+                                <Cell key={entry.month} fill={entry.variance >= 0 ? '#38BDF8' : '#FB923C'} />
                               ))}
                             </Bar>
                           </BarChart>
@@ -660,7 +675,8 @@ export default function PowerBiShowcase() {
                               innerRadius={32}
                               outerRadius={48}
                               paddingAngle={3}
-                              stroke="none"
+                              stroke="#0B1528"
+                              strokeWidth={1.5}
                             >
                               {FINANCE_EXPENSE_SPLIT.map((entry) => (
                                 <Cell key={entry.name} fill={entry.color} />
@@ -678,8 +694,8 @@ export default function PowerBiShowcase() {
                         <ul className="space-y-1.5">
                           {FINANCE_EXPENSE_SPLIT.map((c) => (
                             <li key={c.name} className="flex items-center justify-between text-xs gap-2">
-                              <span className="flex items-center gap-2 text-slate-300 truncate">
-                                <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
+                              <span className="flex items-center gap-2 text-slate-200 truncate">
+                                <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: c.color }} aria-hidden="true" />
                                 {c.name}
                               </span>
                               <span className="font-mono text-white tabular-nums">{c.value}%</span>
@@ -698,49 +714,49 @@ export default function PowerBiShowcase() {
               <>
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">On-Time SLA %</p>
-                    <p className="font-mono text-2xl font-bold text-emerald-400 tabular-nums mt-1">
+                    <p className="text-xs text-slate-300">On-Time SLA %</p>
+                    <p className="font-mono text-2xl font-bold text-sky-300 tabular-nums mt-1">
                       {opsData.avgSla.toFixed(1)}%
                     </p>
-                    <p className="text-xs text-slate-400 mt-1">Target threshold 93.0%</p>
+                    <p className="text-xs text-slate-300 mt-1">Target threshold 93.0%</p>
                   </div>
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">Tickets Resolved (8 wk)</p>
+                    <p className="text-xs text-slate-300">Tickets Resolved (8 wk)</p>
                     <p className="font-mono text-2xl font-bold text-white tabular-nums mt-1">
                       {opsData.totalTickets.toLocaleString('en-GB')}
                     </p>
-                    <p className="text-xs font-medium text-cyan-400 mt-1">91% first-contact rate</p>
+                    <p className="text-xs font-medium text-sky-300 mt-1">91% first-contact rate</p>
                   </div>
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">Open Backlog</p>
+                    <p className="text-xs text-slate-300">Open Backlog</p>
                     <p className="font-mono text-2xl font-bold text-amber-300 tabular-nums mt-1">
                       {opsData.backlog}
                     </p>
-                    <p className="text-xs text-slate-400 mt-1">Active queued items</p>
+                    <p className="text-xs text-slate-300 mt-1">Active queued items</p>
                   </div>
                   <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-4">
-                    <p className="text-xs text-slate-400">Avg Resolution Time</p>
+                    <p className="text-xs text-slate-300">Avg Resolution Time</p>
                     <p className="font-mono text-2xl font-bold text-white tabular-nums mt-1">
                       {opsData.avgHours} hrs
                     </p>
-                    <p className="text-xs font-medium text-emerald-400 mt-1">-0.8 hrs vs prior</p>
+                    <p className="text-xs font-medium text-sky-300 mt-1">-0.8 hrs vs prior</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                   <div className="lg:col-span-7 bg-[#0B1528] border border-slate-800/90 rounded-lg p-5">
-                    <div className="flex items-center justify-between gap-4 mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
                       <div>
                         <p className="text-sm font-semibold text-white">Weekly Ticket Volume &amp; SLA %</p>
-                        <p className="text-xs text-slate-400 mt-0.5">Dual-axis throughput vs service compliance</p>
+                        <p className="text-xs text-slate-300 mt-0.5">Dual-axis throughput vs service compliance</p>
                       </div>
-                      <div className="flex items-center gap-4 text-[11px] text-slate-400">
+                      <div className="flex items-center gap-4 text-xs text-slate-200">
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-sm bg-blue-400" />
+                          <span className="w-2.5 h-2.5 rounded-sm bg-[#60A5FA]" aria-hidden="true" />
                           Tickets
                         </span>
                         <span className="inline-flex items-center gap-1.5">
-                          <span className="w-3 h-0.5 bg-emerald-400" />
+                          <span className="w-3 h-0.5 bg-[#FBBF24]" aria-hidden="true" />
                           SLA %
                         </span>
                       </div>
@@ -749,12 +765,12 @@ export default function PowerBiShowcase() {
                       <ResponsiveContainer width="100%" height="100%">
                         <ComposedChart data={opsData.weekly} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                           <CartesianGrid strokeDasharray="3 3" stroke="#1E355C" vertical={false} />
-                          <XAxis dataKey="week" stroke="#64748B" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <YAxis yAxisId="left" stroke="#64748B" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} />
-                          <YAxis yAxisId="right" orientation="right" domain={[85, 100]} stroke="#64748B" tick={{ fill: '#94A3B8', fontSize: 11 }} axisLine={false} tickLine={false} unit="%" />
+                          <XAxis dataKey="week" stroke="#64748B" tick={{ fill: '#CBD5E1', fontSize: 12 }} axisLine={false} tickLine={false} />
+                          <YAxis yAxisId="left" stroke="#64748B" tick={{ fill: '#CBD5E1', fontSize: 12 }} axisLine={false} tickLine={false} />
+                          <YAxis yAxisId="right" orientation="right" domain={[85, 100]} stroke="#64748B" tick={{ fill: '#CBD5E1', fontSize: 12 }} axisLine={false} tickLine={false} unit="%" />
                           <Tooltip contentStyle={tooltipStyle} />
                           <Bar yAxisId="left" dataKey="tickets" fill="#60A5FA" radius={[4, 4, 0, 0]} maxBarSize={32} name="Tickets" />
-                          <Line yAxisId="right" type="monotone" dataKey="sla" stroke="#34D399" strokeWidth={2.5} dot={{ r: 3, fill: '#34D399' }} name="SLA %" />
+                          <Line yAxisId="right" type="monotone" dataKey="sla" stroke="#FBBF24" strokeWidth={2.5} dot={{ r: 3, fill: '#FBBF24' }} name="SLA %" />
                         </ComposedChart>
                       </ResponsiveContainer>
                     </div>
@@ -763,17 +779,17 @@ export default function PowerBiShowcase() {
                   <div className="lg:col-span-5 grid grid-cols-1 gap-4">
                     <div className="bg-[#0B1528] border border-slate-800/90 rounded-lg p-5">
                       <p className="text-sm font-semibold text-white mb-1">Avg Resolution Time (Hours)</p>
-                      <p className="text-xs text-slate-400 mb-3">Mean business hours to close</p>
+                      <p className="text-xs text-slate-300 mb-3">Mean business hours to close</p>
                       <div className="h-[130px] w-full">
                         <ResponsiveContainer width="100%" height="100%">
                           <BarChart data={opsData.resolution} layout="vertical" margin={{ top: 0, right: 16, left: 0, bottom: 0 }}>
                             <XAxis type="number" hide />
-                            <YAxis type="category" dataKey="name" width={118} tick={{ fill: '#CBD5E1', fontSize: 11 }} axisLine={false} tickLine={false} />
+                            <YAxis type="category" dataKey="name" width={128} tick={{ fill: '#E2E8F0', fontSize: 12 }} axisLine={false} tickLine={false} />
                             <Tooltip
                               contentStyle={tooltipStyle}
                               formatter={(val: unknown) => [`${val} hrs`, 'Avg Resolution']}
                             />
-                            <Bar dataKey="hours" fill="#22D3EE" radius={[0, 4, 4, 0]} barSize={16} />
+                            <Bar dataKey="hours" fill="#38BDF8" radius={[0, 4, 4, 0]} barSize={16} />
                           </BarChart>
                         </ResponsiveContainer>
                       </div>
@@ -790,7 +806,8 @@ export default function PowerBiShowcase() {
                               innerRadius={32}
                               outerRadius={48}
                               paddingAngle={3}
-                              stroke="none"
+                              stroke="#0B1528"
+                              strokeWidth={1.5}
                             >
                               {OPS_PRIORITY_SPLIT.map((entry) => (
                                 <Cell key={entry.name} fill={entry.color} />
@@ -808,8 +825,8 @@ export default function PowerBiShowcase() {
                         <ul className="space-y-1.5">
                           {OPS_PRIORITY_SPLIT.map((c) => (
                             <li key={c.name} className="flex items-center justify-between text-xs gap-2">
-                              <span className="flex items-center gap-2 text-slate-300 truncate">
-                                <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: c.color }} />
+                              <span className="flex items-center gap-2 text-slate-200 truncate">
+                                <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: c.color }} aria-hidden="true" />
                                 {c.name}
                               </span>
                               <span className="font-mono text-white tabular-nums">{c.value}%</span>
@@ -827,7 +844,7 @@ export default function PowerBiShowcase() {
           {/* Power BI bottom page tabs bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2 bg-[#0F1D36] border-t border-slate-800">
             <div className="flex items-center gap-1 overflow-x-auto">
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-400 pr-2 mr-1 border-r border-slate-700/80 whitespace-nowrap">
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 pr-2 mr-1 border-r border-slate-700/80 whitespace-nowrap">
                 <Layers className="w-3.5 h-3.5" aria-hidden="true" />
                 Pages
               </span>
@@ -841,7 +858,7 @@ export default function PowerBiShowcase() {
                     className={`px-3 py-1.5 text-xs font-medium rounded-t transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
                       active
                         ? 'text-white font-semibold bg-[#0B1528] border-cyan-400'
-                        : 'text-slate-400 hover:text-white border-transparent'
+                        : 'text-slate-300 hover:text-white border-transparent'
                     }`}
                   >
                     {item.tabLabel}
@@ -849,7 +866,7 @@ export default function PowerBiShowcase() {
                 );
               })}
             </div>
-            <p className="text-[11px] text-slate-400 whitespace-nowrap">
+            <p className="text-xs text-slate-300">
               Illustrative dummy data · Interactive slicers &amp; tooltips
             </p>
           </div>

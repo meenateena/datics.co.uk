@@ -90,10 +90,10 @@ export default function App() {
           <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 pt-12 pb-14 lg:pt-16 lg:pb-20">
             {/* Full-width hero headline block */}
             <div className="mb-10 lg:mb-12 w-full">
-              <h1 className="font-display font-extrabold tracking-[-0.035em] text-[#0F2942] leading-[1.06] text-[clamp(1.75rem,3.05vw,3.8rem)] lg:whitespace-nowrap w-full">
+              <h1 className="font-display font-extrabold tracking-[-0.035em] text-[#0F2942] leading-[1.06] text-[clamp(1.75rem,3.05vw,3.8rem)] w-full">
                 Industry-led training in Power BI, SQL, and Microsoft Fabric.
               </h1>
-              <p className="mt-4 text-lg sm:text-2xl font-medium text-sky-700 leading-snug w-full">
+              <p className="mt-4 text-lg sm:text-2xl font-medium text-sky-800 leading-snug w-full">
                 Practical data analytics workshops built around real reporting and day-to-day data tasks.
               </p>
             </div>
@@ -101,13 +101,13 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
               <div className="lg:col-span-5 flex flex-col justify-between">
                 <div>
-                  <p className="text-[16.5px] leading-relaxed text-slate-600">
+                  <p className="text-[16.5px] leading-relaxed text-slate-700">
                     Small-group, hands-on workshops taught by working analytics practitioners. Master Power Query, star-schema modelling, DAX, and T-SQL on realistic business datasets—without slide-deck filler.
                   </p>
 
                   {/* Mode of training selector */}
                   <div className="mt-8 pt-6 border-t border-slate-200">
-                    <p className="text-xs font-semibold text-slate-500 mb-3">Mode of training</p>
+                    <p className="text-xs font-semibold text-slate-700 mb-3">Mode of training</p>
                     <div
                       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3"
                       role="radiogroup"
@@ -125,10 +125,10 @@ export default function App() {
                         }`}
                       >
                         <span className="flex items-center gap-2 text-sm font-semibold">
-                          <Building2 className={`w-4 h-4 shrink-0 ${trainingMode === 'on-site' ? 'text-sky-700' : 'text-slate-400'}`} />
-                          <span className="whitespace-nowrap">On-Site</span>
+                          <Building2 className={`w-4 h-4 shrink-0 ${trainingMode === 'on-site' ? 'text-sky-700' : 'text-slate-600'}`} aria-hidden="true" />
+                          <span>On-Site</span>
                         </span>
-                        <span className="block text-xs text-slate-500 mt-1">
+                        <span className="block text-xs text-slate-600 mt-1">
                           Delivered in person at your workplace
                         </span>
                       </button>
@@ -145,10 +145,10 @@ export default function App() {
                         }`}
                       >
                         <span className="flex items-center gap-2 text-sm font-semibold">
-                          <Monitor className={`w-4 h-4 shrink-0 ${trainingMode === 'live-online' ? 'text-sky-700' : 'text-slate-400'}`} />
-                          <span className="whitespace-nowrap">Live Online Training</span>
+                          <Monitor className={`w-4 h-4 shrink-0 ${trainingMode === 'live-online' ? 'text-sky-700' : 'text-slate-600'}`} aria-hidden="true" />
+                          <span>Live Online Training</span>
                         </span>
-                        <span className="block text-xs text-slate-500 mt-1">
+                        <span className="block text-xs text-slate-600 mt-1">
                           Interactive remote labs on Teams or Zoom
                         </span>
                       </button>
@@ -209,40 +209,40 @@ export default function App() {
             <div className="mt-10 lg:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
               <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-sky-50 hover:border-sky-600 transition-colors shadow-2xs">
                 <span className="flex items-center gap-2 text-sm font-semibold text-[#0F2942]">
-                  <Users className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
-                  <span className="whitespace-nowrap">Delegates per cohort</span>
+                  <Users className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
+                  <span>Delegates per cohort</span>
                 </span>
-                <span className="block text-xs text-slate-500 mt-1 tabular-nums">
+                <span className="block text-xs text-slate-600 mt-1 tabular-nums">
                   10 max
                 </span>
               </div>
 
               <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-sky-50 hover:border-sky-600 transition-colors shadow-2xs">
                 <span className="flex items-center gap-2 text-sm font-semibold text-[#0F2942]">
-                  <CalendarDays className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
-                  <span className="tabular-nums whitespace-nowrap">2–3 Days</span>
+                  <CalendarDays className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
+                  <span className="tabular-nums">2–3 Days</span>
                 </span>
-                <span className="block text-xs text-slate-500 mt-1">
+                <span className="block text-xs text-slate-600 mt-1">
                   Structured hands-on lab formats
                 </span>
               </div>
 
               <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-sky-50 hover:border-sky-600 transition-colors shadow-2xs">
                 <span className="flex items-center gap-2 text-sm font-semibold text-[#0F2942]">
-                  <Laptop className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
-                  <span className="tabular-nums whitespace-nowrap">2 Modes</span>
+                  <Laptop className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
+                  <span className="tabular-nums">2 Modes</span>
                 </span>
-                <span className="block text-xs text-slate-500 mt-1">
+                <span className="block text-xs text-slate-600 mt-1">
                   On-Site &amp; Live Online Training
                 </span>
               </div>
 
               <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-sky-50 hover:border-sky-600 transition-colors shadow-2xs">
                 <span className="flex items-center gap-2 text-sm font-semibold text-[#0F2942]">
-                  <Mail className="w-4 h-4 shrink-0 text-slate-400 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
-                  <span className="tabular-nums whitespace-nowrap">30 Days</span>
+                  <Mail className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
+                  <span className="tabular-nums">30 Days</span>
                 </span>
-                <span className="block text-xs text-slate-500 mt-1">
+                <span className="block text-xs text-slate-600 mt-1">
                   Direct post-course email Q&amp;A
                 </span>
               </div>
@@ -255,11 +255,11 @@ export default function App() {
           <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
             <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Training catalogue</p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] lg:whitespace-nowrap w-full">
-                Focused courses for analysts, finance teams, and BI leads
+              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] w-full">
+                Focused courses for analysts, finance/operations teams, and BI leads
               </h2>
               <div className="mt-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <p className="text-[16px] leading-relaxed text-slate-600">
+                <p className="text-[16px] leading-relaxed text-slate-700">
                   Practical, instructor-led programmes covering Power BI, SQL Server, and team BI delivery.
                 </p>
                 <div
@@ -291,7 +291,13 @@ export default function App() {
             </div>
 
             {/* Catalogue grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div
+              className={`grid grid-cols-1 gap-6 ${
+                filteredCourses.length >= 3
+                  ? 'md:grid-cols-2 lg:grid-cols-3'
+                  : 'lg:grid-cols-2'
+              }`}
+            >
               {filteredCourses.map((course) => {
                 const isFeatured = course.featured && courseFilter === 'all';
                 return (
@@ -314,12 +320,12 @@ export default function App() {
                       )}
 
                       <div className="p-6 sm:p-8">
-                        <p className="text-xs font-semibold text-sky-700">
+                        <p className="text-xs font-semibold text-sky-800">
                           <span>{course.index}. {course.trackLabel}</span>
-                          <span aria-hidden="true" className="mx-2 text-slate-300">·</span>
-                          <span className="text-slate-500 font-medium">{course.duration}</span>
-                          <span aria-hidden="true" className="mx-2 text-slate-300">·</span>
-                          <span className="text-slate-500 font-medium">{course.level}</span>
+                          <span aria-hidden="true" className="mx-2 text-slate-500">·</span>
+                          <span className="text-slate-600 font-medium">{course.duration}</span>
+                          <span aria-hidden="true" className="mx-2 text-slate-500">·</span>
+                          <span className="text-slate-600 font-medium">{course.level}</span>
                         </p>
 
                         <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0F2942] tracking-tight mt-2">
@@ -344,9 +350,9 @@ export default function App() {
                     <div className="px-6 sm:px-8 py-5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
                       <div>
                         <span className="font-mono text-lg font-semibold text-[#0F2942] tabular-nums">
-                          £{course.priceGbp.toLocaleString('en-GB')}
+                          {course.priceLabel || `£${course.priceGbp.toLocaleString('en-GB')}`}
                         </span>
-                        <span className="text-xs text-slate-500 ml-2">{course.priceUnit}</span>
+                        <span className="text-xs text-slate-600 ml-2">{course.priceUnit}</span>
                       </div>
 
                       <div className="flex items-center gap-4">
@@ -364,7 +370,7 @@ export default function App() {
                           }
                           className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
-                          <span>{course.track === 'team' ? 'Enquire' : 'Book'}</span>
+                          <span>{course.ctaLabel || (course.track === 'team' ? 'Enquire' : 'Book')}</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </button>
                       </div>
@@ -387,7 +393,7 @@ export default function App() {
           <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
             <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Private team delivery</p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.55rem,2.7vw,3.2rem)] lg:whitespace-nowrap w-full">
+              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.55rem,2.7vw,3.2rem)] w-full">
                 Training tailored to your schema, KPIs, and month-end workflow
               </h2>
             </div>
@@ -450,11 +456,11 @@ export default function App() {
           <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
             <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Public schedule</p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.06] text-[clamp(1.85rem,3.2vw,3.75rem)] lg:whitespace-nowrap w-full">
+              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.06] text-[clamp(1.85rem,3.2vw,3.75rem)] w-full">
                 Upcoming cohort dates
               </h2>
               <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <p className="text-[16px] text-slate-600">
+                <p className="text-[16px] text-slate-700">
                   All courses run 09:30–16:30 GMT/BST with regular lab breaks. Seats are capped at 10 delegates.
                 </p>
 
@@ -509,19 +515,19 @@ export default function App() {
                   <tbody className="divide-y divide-slate-200 text-sm">
                     {filteredCohorts.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className="py-10 px-6 text-center text-slate-500">
+                        <td colSpan={6} className="py-10 px-6 text-center text-slate-600">
                           No cohorts match that combination. Reset filters or request a private team date below.
                         </td>
                       </tr>
                     ) : (
                       filteredCohorts.map((cohort) => (
                         <tr key={cohort.id} className="hover:bg-slate-50/80 transition-colors">
-                          <td className="py-4 px-6 font-mono text-xs sm:text-sm font-medium text-sky-700 tabular-nums whitespace-nowrap">
+                          <td className="py-4 px-6 font-mono text-xs sm:text-sm font-medium text-sky-800 tabular-nums whitespace-nowrap">
                             {cohort.dateRange}
                           </td>
                           <td className="py-4 px-4">
                             <p className="font-semibold text-[#0F2942]">{cohort.courseTitle}</p>
-                            <p className="text-xs text-slate-500 mt-0.5">{cohort.trackLabel}</p>
+                            <p className="text-xs text-slate-600 mt-0.5">{cohort.trackLabel}</p>
                           </td>
                           <td className="py-4 px-4 text-slate-600 whitespace-nowrap">{cohort.format}</td>
                           <td className="py-4 px-4 font-mono text-right tabular-nums text-slate-600 whitespace-nowrap">

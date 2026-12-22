@@ -46,10 +46,10 @@ export default function CurriculumLab() {
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
         <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Inside the workshop</p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.65rem,3.3vw,3.9rem)] lg:whitespace-nowrap w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.65rem,3.3vw,3.9rem)] w-full">
             Every concept is taught on real reporting problems
           </h2>
-          <p className="mt-4 text-[16px] leading-relaxed text-slate-600 w-full">
+          <p className="mt-4 text-[16px] leading-relaxed text-slate-700 w-full">
             Inspect four sample patterns delegates build live during our SQL and Power BI courses. Filter the sample UK commercial dataset to see how each query and measure behaves.
           </p>
         </div>
@@ -118,7 +118,7 @@ export default function CurriculumLab() {
           {/* Live filtered output table */}
           <div className="lg:col-span-6 flex flex-col border border-[#C6D9EC] rounded-xl bg-white p-5 sm:p-6 shadow-xs">
             <div className="mb-5">
-              <p className="text-xs font-semibold text-slate-500 mb-1">Business question</p>
+              <p className="text-xs font-semibold text-slate-600 mb-1">Business question</p>
               <p className="font-display text-base font-semibold text-[#0F2942]">
                 {scenario.businessQuestion}
               </p>
@@ -161,19 +161,19 @@ export default function CurriculumLab() {
             {/* Recalculated summary row */}
             <div className="grid grid-cols-3 gap-4 py-5 border-b border-slate-200">
               <div>
-                <p className="text-xs text-slate-500">Filtered revenue</p>
+                <p className="text-xs text-slate-600">Filtered revenue</p>
                 <p className="font-mono text-lg font-semibold text-[#0F2942] tabular-nums mt-0.5">
                   £{Math.round(totals.revenue / 1000).toLocaleString('en-GB')}k
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">YoY growth</p>
-                <p className="font-mono text-lg font-semibold text-emerald-700 tabular-nums mt-0.5">
+                <p className="text-xs text-slate-600">YoY growth</p>
+                <p className="font-mono text-lg font-semibold text-sky-800 tabular-nums mt-0.5">
                   +{totals.yoyPct.toFixed(1)}%
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Weighted margin</p>
+                <p className="text-xs text-slate-600">Weighted margin</p>
                 <p className="font-mono text-lg font-semibold text-[#0F2942] tabular-nums mt-0.5">
                   {totals.weightedMargin.toFixed(1)}%
                 </p>
@@ -184,7 +184,7 @@ export default function CurriculumLab() {
             <div className="overflow-x-auto mt-4 flex-1">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 text-xs font-semibold text-slate-500">
+                  <tr className="border-b border-slate-200 text-xs font-semibold text-slate-600">
                     <th className="py-2 pr-3 font-semibold">Region</th>
                     <th className="py-2 px-2 font-semibold">Qtr</th>
                     <th className="py-2 px-2 font-semibold text-right">Revenue</th>
@@ -198,11 +198,11 @@ export default function CurriculumLab() {
                     return (
                       <tr key={`${row.region}-${row.quarter}`} className="hover:bg-white transition-colors">
                         <td className="py-2.5 pr-3 font-medium text-slate-900 whitespace-nowrap">{row.region}</td>
-                        <td className="py-2.5 px-2 font-mono text-xs text-slate-500 tabular-nums">{row.quarter}</td>
+                        <td className="py-2.5 px-2 font-mono text-xs text-slate-600 tabular-nums">{row.quarter}</td>
                         <td className="py-2.5 px-2 font-mono text-right tabular-nums whitespace-nowrap">
                           £{row.revenueGbp.toLocaleString('en-GB')}
                         </td>
-                        <td className="py-2.5 px-2 font-mono text-right tabular-nums text-emerald-700 font-medium whitespace-nowrap">
+                        <td className="py-2.5 px-2 font-mono text-right tabular-nums text-sky-800 font-medium whitespace-nowrap">
                           +{yoy.toFixed(1)}%
                         </td>
                         <td className="py-2.5 pl-2 font-mono text-right tabular-nums whitespace-nowrap">
@@ -214,7 +214,7 @@ export default function CurriculumLab() {
                 </tbody>
               </table>
               {filteredRows.length > 6 && (
-                <p className="text-xs text-slate-500 mt-3">
+                <p className="text-xs text-slate-600 mt-3">
                   Showing 6 of {filteredRows.length} rows. Summary totals above reflect all {filteredRows.length} matching records.
                 </p>
               )}

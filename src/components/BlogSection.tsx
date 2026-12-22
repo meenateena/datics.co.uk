@@ -259,11 +259,11 @@ export default function BlogSection() {
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2">
             Articles &amp; guides
           </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] lg:whitespace-nowrap w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] w-full">
             Practical guides on Power BI, DAX, and SQL
           </h2>
           <div className="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <p className="text-[16px] leading-relaxed text-slate-600">
+            <p className="text-[16px] leading-relaxed text-slate-700">
               Step-by-step tutorials published by Teena Meena on Power BI visuals, DAX, and SQL joins.
             </p>
             <div
@@ -312,7 +312,7 @@ export default function BlogSection() {
                   />
                 </div>
                 <div className="p-6">
-                  <p className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <p className="text-xs font-medium text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span className="font-semibold text-[#0369A1]">{leadArticle.category}</span>
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{leadArticle.published}</span>
@@ -329,10 +329,10 @@ export default function BlogSection() {
                   </p>
 
                   <div className="mt-5 rounded-xl overflow-hidden bg-[#0F172A] border border-slate-800">
-                    <div className="px-4 py-1.5 border-b border-white/10 text-[11px] font-mono text-sky-300">
+                    <div className="px-4 py-1.5 border-b border-white/10 text-xs font-mono text-sky-300">
                       {leadArticle.codeLabel}
                     </div>
-                    <pre className="p-3.5 text-[11.5px] leading-relaxed font-mono text-slate-200 overflow-x-auto">
+                    <pre className="p-3.5 text-xs leading-relaxed font-mono text-slate-100 overflow-x-auto">
                       <code>{leadArticle.codeSnippet?.split('\n').slice(0, 10).join('\n')}</code>
                     </pre>
                   </div>
@@ -372,7 +372,7 @@ export default function BlogSection() {
                       />
                     </div>
                     <div className="p-5">
-                      <p className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <p className="text-xs font-medium text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <span className="font-semibold text-[#0369A1]">{article.category}</span>
                         <span aria-hidden="true">·</span>
                         <span className="tabular-nums">{article.published}</span>
@@ -389,7 +389,7 @@ export default function BlogSection() {
                   </div>
 
                   <div className="px-5 py-3.5 bg-[#F4F8FD] border-t border-[#DFECF7] flex items-center justify-between gap-4">
-                    <span className="text-xs text-slate-500">{article.author}</span>
+                    <span className="text-xs text-slate-600">{article.author}</span>
                     <button
                       type="button"
                       onClick={() => setActiveArticle(article)}
@@ -423,7 +423,7 @@ export default function BlogSection() {
                     />
                   </div>
                   <div className="p-6">
-                    <p className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <p className="text-xs font-medium text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span className="font-semibold text-[#0369A1]">{article.category}</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{article.published}</span>
@@ -440,7 +440,7 @@ export default function BlogSection() {
                 </div>
 
                 <div className="px-6 py-4 bg-[#F4F8FD] border-t border-[#DFECF7] flex items-center justify-between gap-4">
-                  <span className="text-xs text-slate-500">{article.author}</span>
+                  <span className="text-xs text-slate-600">{article.author}</span>
                   <button
                     type="button"
                     onClick={() => setActiveArticle(article)}
@@ -530,7 +530,7 @@ export default function BlogSection() {
                   <div className="px-4 py-2 border-b border-white/10 text-xs font-mono text-sky-300">
                     {activeArticle.codeLabel}
                   </div>
-                  <pre className="p-4 text-[12.5px] leading-relaxed font-mono text-slate-100 overflow-x-auto">
+                  <pre className="p-4 text-[13px] leading-relaxed font-mono text-slate-100 overflow-x-auto">
                     <code>{activeArticle.codeSnippet}</code>
                   </pre>
                 </div>
@@ -553,7 +553,7 @@ export default function BlogSection() {
             </div>
 
             <div className="px-6 sm:px-8 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-4">
-              <span className="text-xs font-medium text-slate-500">
+              <span className="text-xs font-medium text-slate-600">
                 Written by {activeArticle.author}
               </span>
               <button

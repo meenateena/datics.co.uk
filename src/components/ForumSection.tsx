@@ -1,5 +1,6 @@
 import { FormEvent, useMemo, useState } from 'react';
 import {
+  AlertCircle,
   ChevronDown,
   ChevronUp,
   MessageSquare,
@@ -191,11 +192,11 @@ export default function ForumSection() {
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2">
             Q&amp;A &amp; discussions
           </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] lg:whitespace-nowrap w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] w-full">
             Community forum
           </h2>
           <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <p className="text-[16px] leading-relaxed text-slate-600">
+            <p className="text-[16px] leading-relaxed text-slate-700">
               Share real Power BI, DAX, SQL, and Fabric questions and read practical answers from peers.
             </p>
             <button
@@ -245,7 +246,9 @@ export default function ForumSection() {
                     value={newAuthor}
                     onChange={(e) => setNewAuthor(e.target.value)}
                     placeholder="Alex Morgan"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0369A1]"
+                    aria-invalid={Boolean(newError && !newAuthor.trim())}
+                    aria-describedby={newError ? 'forum-new-error' : undefined}
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1]"
                   />
                 </div>
                 <div>
@@ -276,7 +279,9 @@ export default function ForumSection() {
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder="e.g. How to filter a measure by the previous completed week in DAX?"
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0369A1]"
+                  aria-invalid={Boolean(newError && !newTitle.trim())}
+                  aria-describedby={newError ? 'forum-new-error' : undefined}
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1]"
                 />
               </div>
 
@@ -290,11 +295,18 @@ export default function ForumSection() {
                   value={newBody}
                   onChange={(e) => setNewBody(e.target.value)}
                   placeholder="Describe your table setup, formula, or error message..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-400 resize-y focus:bg-white focus:border-[#0369A1]"
+                  aria-invalid={Boolean(newError && !newBody.trim())}
+                  aria-describedby={newError ? 'forum-new-error' : undefined}
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 resize-y focus:bg-white focus:border-[#0369A1]"
                 />
               </div>
 
-              {newError && <p className="text-xs font-semibold text-rose-600">{newError}</p>}
+              {newError && (
+                <p id="forum-new-error" role="alert" className="flex items-center gap-1.5 text-xs font-semibold text-rose-700">
+                  <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{newError}</span>
+                </p>
+              )}
 
               <div className="flex justify-end gap-3 pt-1">
                 <button
@@ -349,7 +361,7 @@ export default function ForumSection() {
 
             <div className="relative w-full lg:w-72">
               <Search
-                className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-slate-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <label htmlFor="forum-search" className="sr-only">
@@ -361,7 +373,7 @@ export default function ForumSection() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search questions..."
-                className="w-full pl-10 pr-3.5 py-2 text-sm bg-white border border-[#C5D8EC] rounded-lg text-slate-900 placeholder:text-slate-400 focus:border-[#0369A1]"
+                className="w-full pl-10 pr-3.5 py-2 text-sm bg-white border border-[#C5D8EC] rounded-lg text-slate-900 placeholder:text-slate-500 focus:border-[#0369A1]"
               />
             </div>
           </div>
@@ -395,7 +407,7 @@ export default function ForumSection() {
               )}
             </div>
           ) : filteredThreads.length === 0 ? (
-            <div className="py-12 px-6 text-center text-sm text-slate-500">
+            <div className="py-12 px-6 text-center text-sm text-slate-600">
               No discussions match your filter. Try another topic or start a new discussion.
             </div>
           ) : (
@@ -433,7 +445,7 @@ export default function ForumSection() {
                       onClick={() => setExpandedId(isExpanded ? null : thread.id)}
                       className="flex-1 text-left min-w-0 cursor-pointer"
                     >
-                      <p className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <p className="text-xs font-medium text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                         <span className="font-semibold text-[#0369A1]">{thread.topic}</span>
                         <span aria-hidden="true">·</span>
                         <span>{thread.author}</span>
@@ -455,7 +467,7 @@ export default function ForumSection() {
                       type="button"
                       onClick={() => setExpandedId(isExpanded ? null : thread.id)}
                       aria-label={isExpanded ? 'Collapse discussion' : 'Expand discussion'}
-                      className="w-9 h-9 rounded-lg text-slate-500 hover:bg-[#EBF3FB] hover:text-[#0F2942] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                      className="w-9 h-9 rounded-lg text-slate-600 hover:bg-[#EBF3FB] hover:text-[#0F2942] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
                     >
                       {isExpanded ? (
                         <ChevronUp className="w-5 h-5" />
@@ -476,7 +488,7 @@ export default function ForumSection() {
                         <div className="space-y-3 pt-3 border-t border-[#DDE8F3]">
                           {thread.replies.map((reply) => (
                             <div key={reply.id} className="pb-3 border-b border-[#E5EEF7] last:border-b-0 last:pb-0">
-                              <p className="text-xs font-medium text-slate-500 flex items-center gap-2">
+                              <p className="text-xs font-medium text-slate-600 flex items-center gap-2">
                                 <span className="font-semibold text-[#0F2942]">{reply.author}</span>
                                 <span aria-hidden="true">·</span>
                                 <span>{reply.postedAt}</span>
@@ -506,7 +518,9 @@ export default function ForumSection() {
                             }
                             placeholder="Your name"
                             aria-label="Your name"
-                            className="px-3 py-2 text-sm bg-white border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-400 focus:border-[#0369A1]"
+                            aria-invalid={Boolean(err && !draft.author.trim())}
+                            aria-describedby={err ? `reply-err-${thread.id}` : undefined}
+                            className="px-3 py-2 text-sm bg-white border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-500 focus:border-[#0369A1]"
                           />
                           <input
                             type="text"
@@ -519,10 +533,17 @@ export default function ForumSection() {
                             }
                             placeholder="Add a helpful answer or follow-up..."
                             aria-label="Reply message"
-                            className="sm:col-span-2 px-3 py-2 text-sm bg-white border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-400 focus:border-[#0369A1]"
+                            aria-invalid={Boolean(err && !draft.body.trim())}
+                            aria-describedby={err ? `reply-err-${thread.id}` : undefined}
+                            className="sm:col-span-2 px-3 py-2 text-sm bg-white border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-500 focus:border-[#0369A1]"
                           />
                         </div>
-                        {err && <p className="text-xs font-semibold text-rose-600">{err}</p>}
+                        {err && (
+                          <p id={`reply-err-${thread.id}`} role="alert" className="flex items-center gap-1.5 text-xs font-semibold text-rose-700">
+                            <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>{err}</span>
+                          </p>
+                        )}
                         <button
                           type="submit"
                           className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#0369A1] transition-colors cursor-pointer"

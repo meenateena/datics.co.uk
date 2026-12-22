@@ -1,5 +1,5 @@
 import { FormEvent, KeyboardEvent, useCallback, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
+import { AlertCircle, ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
 
 interface FeedbackItem {
   id: string;
@@ -127,7 +127,7 @@ function CompanyLogo({ item }: { item: FeedbackItem }) {
         <p className="font-display text-base font-extrabold tracking-tight text-[#0F2942] truncate">
           {item.company}
         </p>
-        <p className="text-[11px] font-medium text-slate-500 truncate">
+        <p className="text-xs font-medium text-slate-700 truncate">
           Client Organisation
         </p>
       </div>
@@ -258,11 +258,11 @@ export default function CustomerFeedback() {
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-1.5">
             Customer feedback
           </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.06] text-[clamp(1.65rem,3vw,3.55rem)] lg:whitespace-nowrap w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.06] text-[clamp(1.65rem,3vw,3.55rem)] w-full">
             Client testimonial
           </h2>
           <div className="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-[15px] leading-snug text-slate-600">
+            <p className="text-[15px] leading-snug text-slate-700">
               Verified feedback from professionals and teams trained in Power BI, DAX, and SQL.
             </p>
             <button
@@ -312,7 +312,9 @@ export default function CustomerFeedback() {
                     value={author}
                     onChange={(e) => setAuthor(e.target.value)}
                     placeholder="Alex Morgan"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0369A1] transition-colors"
+                    aria-invalid={Boolean(error && !author.trim())}
+                    aria-describedby={error ? 'fb-form-error' : undefined}
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1] transition-colors"
                   />
                 </div>
                 <div>
@@ -325,7 +327,7 @@ export default function CustomerFeedback() {
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     placeholder="BI Manager"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0369A1] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1] transition-colors"
                   />
                 </div>
                 <div>
@@ -338,7 +340,9 @@ export default function CustomerFeedback() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Acme Logistics Ltd"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0369A1] transition-colors"
+                    aria-invalid={Boolean(error && !company.trim())}
+                    aria-describedby={error ? 'fb-form-error' : undefined}
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1] transition-colors"
                   />
                 </div>
                 <div>
@@ -351,7 +355,7 @@ export default function CustomerFeedback() {
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="Birmingham"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0369A1] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1] transition-colors"
                   />
                 </div>
               </div>
@@ -383,7 +387,7 @@ export default function CustomerFeedback() {
                     value={customLogoUrl}
                     onChange={(e) => setCustomLogoUrl(e.target.value)}
                     placeholder="https://example.co.uk/logo.png"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#0369A1] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1] transition-colors"
                   />
                 </div>
               </div>
@@ -398,11 +402,18 @@ export default function CustomerFeedback() {
                   value={quote}
                   onChange={(e) => setQuote(e.target.value)}
                   placeholder="Share what improved for your team after the workshop..."
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-400 resize-y focus:bg-white focus:border-[#0369A1] transition-colors"
+                  aria-invalid={Boolean(error && !quote.trim())}
+                  aria-describedby={error ? 'fb-form-error' : undefined}
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 resize-y focus:bg-white focus:border-[#0369A1] transition-colors"
                 />
               </div>
 
-              {error && <p className="text-xs font-semibold text-rose-600">{error}</p>}
+              {error && (
+                <p id="fb-form-error" role="alert" className="flex items-center gap-1.5 text-xs font-semibold text-rose-700">
+                  <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{error}</span>
+                </p>
+              )}
 
               <div className="flex justify-end gap-3 pt-1">
                 <button
@@ -480,7 +491,7 @@ export default function CustomerFeedback() {
                             <p className="font-display text-base font-bold tracking-[-0.02em] text-[#0F2942] leading-tight">
                               {item.author}
                             </p>
-                            <p className="text-xs font-medium text-slate-600 mt-1 leading-snug">
+                            <p className="text-xs font-medium text-slate-700 mt-1 leading-snug">
                               {item.role}
                             </p>
                             <p className="text-xs font-semibold text-[#0369A1] mt-0.5">
@@ -488,11 +499,11 @@ export default function CustomerFeedback() {
                             </p>
                           </div>
 
-                          <div className="w-full mt-3 pt-2 border-t border-[#D2E2F3] flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-[11px] font-medium text-slate-500">
+                          <div className="w-full mt-3 pt-2 border-t border-[#D2E2F3] flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-xs font-medium text-slate-700">
                             <span>{item.course}</span>
                             {item.date && (
                               <>
-                                <span aria-hidden="true" className="text-slate-400">
+                                <span aria-hidden="true" className="text-slate-600">
                                   ·
                                 </span>
                                 <span className="tabular-nums">{item.date}</span>

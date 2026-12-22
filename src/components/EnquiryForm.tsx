@@ -1,5 +1,5 @@
 import { useEffect, useState, FormEvent } from 'react';
-import { CheckCircle2, Mail, MapPin, Phone, Clock } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Mail, MapPin, Phone, Clock } from 'lucide-react';
 import { COURSES, DELIVERY_OPTIONS } from '../data/trainingData';
 
 export interface EnquiryPayload {
@@ -135,7 +135,7 @@ export default function EnquiryForm({
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
         <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Booking &amp; consultation</p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.06] text-[clamp(1.75rem,3.3vw,3.8rem)] lg:whitespace-nowrap w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.06] text-[clamp(1.75rem,3.3vw,3.8rem)] w-full">
             Speak directly with an instructor
           </h2>
         </div>
@@ -143,40 +143,40 @@ export default function EnquiryForm({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left column: direct details */}
           <div className="lg:col-span-5">
-            <p className="text-[16px] leading-relaxed text-slate-600">
+            <p className="text-[16px] leading-relaxed text-slate-700">
               Reserve a place on an upcoming public cohort, request a VAT invoice or purchase order quote, or arrange a 20-minute scoping call for your team.
             </p>
 
             <div className="mt-10 space-y-5 pt-8 border-t border-slate-200">
               <div className="flex items-start gap-3.5">
-                <Mail className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} />
+                <Mail className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-500">Email</p>
+                  <p className="text-xs font-semibold text-slate-700">Email</p>
                   <a href="mailto:info@datics.co.uk" className="text-sm font-medium text-[#0F2942] hover:text-sky-700">
                     info@datics.co.uk
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
-                <Phone className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} />
+                <Phone className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-500">UK Training Desk</p>
+                  <p className="text-xs font-semibold text-slate-700">UK Training Desk</p>
                   <a href="tel:07519084587" className="text-sm font-medium text-[#0F2942] font-mono tabular-nums hover:text-sky-700">
                     07519084587
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
-                <MapPin className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} />
+                <MapPin className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-500">Mode of training</p>
+                  <p className="text-xs font-semibold text-slate-700">Mode of training</p>
                   <p className="text-sm text-slate-700">On-Site and Live Online Training (Microsoft Teams or Zoom).</p>
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
-                <Clock className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} />
+                <Clock className="w-5 h-5 text-sky-700 mt-0.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-500">Response time</p>
+                  <p className="text-xs font-semibold text-slate-700">Response time</p>
                   <p className="text-sm text-slate-700">Proposals and joining instructions sent within 1 business day.</p>
                 </div>
               </div>
@@ -184,16 +184,16 @@ export default function EnquiryForm({
 
             {recentEnquiries.length > 0 && (
               <div className="mt-10 pt-8 border-t border-slate-200">
-                <p className="text-xs font-semibold text-slate-500 mb-3">Saved enquiries on this device</p>
+                <p className="text-xs font-semibold text-slate-700 mb-3">Saved enquiries on this device</p>
                 <ul className="space-y-2.5">
                   {recentEnquiries.map((item) => (
                     <li key={item.reference} className="text-xs text-slate-700 flex items-center justify-between gap-3">
                       <span className="truncate">
-                        <span className="font-mono font-semibold text-sky-700">{item.reference}</span>
-                        <span aria-hidden="true" className="mx-1.5 text-slate-300">·</span>
+                        <span className="font-mono font-semibold text-sky-800">{item.reference}</span>
+                        <span aria-hidden="true" className="mx-1.5 text-slate-500">·</span>
                         {item.courseTitle}
                       </span>
-                      <span className="font-mono text-slate-500 shrink-0 tabular-nums">{item.submittedAt}</span>
+                      <span className="font-mono text-slate-600 shrink-0 tabular-nums">{item.submittedAt}</span>
                     </li>
                   ))}
                 </ul>
@@ -207,7 +207,7 @@ export default function EnquiryForm({
               {submittedEnquiry ? (
                 <div className="space-y-6">
                   <div className="flex items-start gap-3.5">
-                    <CheckCircle2 className="w-6 h-6 text-emerald-600 mt-0.5 shrink-0" />
+                    <CheckCircle2 className="w-6 h-6 text-emerald-700 mt-0.5 shrink-0" aria-hidden="true" />
                     <div>
                       <h3 className="font-display text-2xl font-bold text-[#0F2942]">
                         Enquiry received
@@ -251,7 +251,7 @@ export default function EnquiryForm({
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   {/* Booking mode toggle */}
                   <div>
-                    <p className="text-xs font-semibold text-slate-500 mb-2">Enquiry type</p>
+                    <p className="text-xs font-semibold text-slate-600 mb-2">Enquiry type</p>
                     <div className="inline-flex p-1 bg-slate-100 border border-slate-200 rounded-lg" role="group" aria-label="Booking type">
                       <button
                         type="button"
@@ -299,10 +299,17 @@ export default function EnquiryForm({
                           if (errors.fullName) setErrors((prev) => ({ ...prev, fullName: '' }));
                         }}
                         placeholder="Claire Bennett"
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400"
+                        aria-invalid={Boolean(errors.fullName)}
+                        aria-describedby={errors.fullName ? 'enq-name-error' : undefined}
+                        className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-500 ${
+                          errors.fullName ? 'border-rose-600' : 'border-slate-300'
+                        }`}
                       />
                       {errors.fullName && (
-                        <p className="text-xs text-rose-600 mt-1.5">{errors.fullName}</p>
+                        <p id="enq-name-error" role="alert" className="flex items-center gap-1.5 text-xs font-medium text-rose-700 mt-1.5">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{errors.fullName}</span>
+                        </p>
                       )}
                     </div>
 
@@ -320,10 +327,17 @@ export default function EnquiryForm({
                           if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
                         }}
                         placeholder="c.bennett@company.co.uk"
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400"
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? 'enq-email-error' : undefined}
+                        className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-500 ${
+                          errors.email ? 'border-rose-600' : 'border-slate-300'
+                        }`}
                       />
                       {errors.email && (
-                        <p className="text-xs text-rose-600 mt-1.5">{errors.email}</p>
+                        <p id="enq-email-error" role="alert" className="flex items-center gap-1.5 text-xs font-medium text-rose-700 mt-1.5">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{errors.email}</span>
+                        </p>
                       )}
                     </div>
                   </div>
@@ -331,7 +345,7 @@ export default function EnquiryForm({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
                       <label htmlFor="enq-company" className="block text-sm font-medium text-slate-700 mb-1.5">
-                        Organisation {mode === 'individual' && <span className="text-slate-400 font-normal">(optional)</span>}
+                        Organisation {mode === 'individual' && <span className="text-slate-600 font-normal">(optional)</span>}
                       </label>
                       <input
                         id="enq-company"
@@ -342,10 +356,17 @@ export default function EnquiryForm({
                           if (errors.company) setErrors((prev) => ({ ...prev, company: '' }));
                         }}
                         placeholder="Northern Logistics Ltd"
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400"
+                        aria-invalid={Boolean(errors.company)}
+                        aria-describedby={errors.company ? 'enq-company-error' : undefined}
+                        className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-500 ${
+                          errors.company ? 'border-rose-600' : 'border-slate-300'
+                        }`}
                       />
                       {errors.company && (
-                        <p className="text-xs text-rose-600 mt-1.5">{errors.company}</p>
+                        <p id="enq-company-error" role="alert" className="flex items-center gap-1.5 text-xs font-medium text-rose-700 mt-1.5">
+                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          <span>{errors.company}</span>
+                        </p>
                       )}
                     </div>
 
@@ -420,7 +441,7 @@ export default function EnquiryForm({
 
                   <div>
                     <label htmlFor="enq-notes" className="block text-sm font-medium text-slate-700 mb-1.5">
-                      Goals or current tools <span className="text-slate-400 font-normal">(optional)</span>
+                      Goals or current tools <span className="text-slate-600 font-normal">(optional)</span>
                     </label>
                     <textarea
                       id="enq-notes"
@@ -428,12 +449,12 @@ export default function EnquiryForm({
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Tell us about your team's current experience with Excel, SQL Server, or Power BI..."
-                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-400 resize-y"
+                      className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-500 resize-y"
                     />
                   </div>
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                    <p className="text-xs text-slate-500">
+                    <p className="text-xs text-slate-600">
                       All prices ex. VAT. UK purchase orders accepted.
                     </p>
                     <button

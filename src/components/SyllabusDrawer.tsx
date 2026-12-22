@@ -43,10 +43,10 @@ export default function SyllabusDrawer({ course, onClose, onEnquire }: SyllabusD
           <div>
             <p className="text-xs font-semibold text-sky-700">
               <span>{course.trackLabel}</span>
-              <span aria-hidden="true" className="mx-2 text-slate-300">·</span>
-              <span className="text-slate-500">{course.duration}</span>
-              <span aria-hidden="true" className="mx-2 text-slate-300">·</span>
-              <span className="text-slate-500">{course.level}</span>
+              <span aria-hidden="true" className="mx-2 text-slate-500">·</span>
+              <span className="text-slate-600">{course.duration}</span>
+              <span aria-hidden="true" className="mx-2 text-slate-500">·</span>
+              <span className="text-slate-600">{course.level}</span>
             </p>
             <h2
               id="syllabus-title"
@@ -59,7 +59,7 @@ export default function SyllabusDrawer({ course, onClose, onEnquire }: SyllabusD
             type="button"
             onClick={onClose}
             aria-label="Close syllabus"
-            className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -69,9 +69,9 @@ export default function SyllabusDrawer({ course, onClose, onEnquire }: SyllabusD
           <div className="flex flex-wrap items-baseline justify-between gap-4 pb-6 border-b border-slate-200">
             <div>
               <span className="font-mono text-2xl font-semibold text-[#0F2942] tabular-nums">
-                £{course.priceGbp.toLocaleString('en-GB')}
+                {course.priceLabel || `£${course.priceGbp.toLocaleString('en-GB')}`}
               </span>
-              <span className="text-sm text-slate-500 ml-2">{course.priceUnit}</span>
+              <span className="text-sm text-slate-600 ml-2">{course.priceUnit}</span>
             </div>
             <p className="text-sm text-slate-600">{course.deliverySummary}</p>
           </div>
@@ -124,7 +124,7 @@ export default function SyllabusDrawer({ course, onClose, onEnquire }: SyllabusD
             onClick={() => onEnquire(course, course.track === 'team' ? 'team' : 'individual')}
             className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors whitespace-nowrap cursor-pointer"
           >
-            <span>{course.track === 'team' ? 'Request Team Quote' : 'Reserve a Place'}</span>
+            <span>{course.ctaLabel || (course.track === 'team' ? 'Request Team Quote' : 'Reserve a Place')}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
           <button
