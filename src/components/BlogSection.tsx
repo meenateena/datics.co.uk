@@ -251,15 +251,15 @@ export default function BlogSection() {
   return (
     <section
       id="blogs"
-      className="py-16 lg:py-20 bg-[#EDF5FD] border-b border-[#D0E0F0]"
+      className="py-16 lg:py-20 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]"
     >
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
         {/* Full-width unified section header */}
-        <div className="w-full mb-9 pb-5 border-b border-[#B8CFE6]">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2">
+        <div className="w-full mb-9 pb-5 border-b border-[#BAC4EB]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2">
             Articles &amp; guides
           </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] w-full">
             Practical guides on Power BI, DAX, and SQL
           </h2>
           <div className="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -269,7 +269,7 @@ export default function BlogSection() {
             <div
               role="tablist"
               aria-label="Filter articles by topic"
-              className="flex flex-wrap items-center gap-1 p-1 bg-white/85 border border-[#C5D8EC] rounded-lg w-fit shrink-0"
+              className="flex flex-wrap items-center gap-1 p-1 bg-white/85 border border-[#C5CEF0] rounded-lg w-fit shrink-0"
             >
               {BLOG_CATEGORIES.map((item) => {
                 const active = category === item;
@@ -282,8 +282,8 @@ export default function BlogSection() {
                     onClick={() => setCategory(item)}
                     className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-[#0F2942] text-white font-semibold shadow-xs'
-                        : 'text-slate-600 hover:text-[#0F2942]'
+                        ? 'bg-[#09124f] text-white font-semibold shadow-xs'
+                        : 'text-slate-600 hover:text-[#09124f]'
                     }`}
                   >
                     {item}
@@ -298,10 +298,10 @@ export default function BlogSection() {
         {leadArticle ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             {/* Lead featured article */}
-            <article className="lg:col-span-5 bg-white rounded-2xl overflow-hidden shadow-[0_14px_34px_-14px_rgba(15,41,66,0.18)] flex flex-col justify-between">
+            <article className="lg:col-span-5 bg-white rounded-2xl overflow-hidden shadow-[0_14px_34px_-14px_rgba(9,18,79,0.18)] flex flex-col justify-between">
               <div>
                 <div
-                  className="h-1 w-full bg-gradient-to-r from-[#0F2942] via-[#0369A1] to-[#38BDF8]"
+                  className="h-1 w-full bg-gradient-to-r from-[#09124f] via-[#283eb0] to-[#6366f1]"
                   aria-hidden="true"
                 />
                 <div className="bg-white border-b border-slate-100 p-4 sm:p-5">
@@ -313,14 +313,14 @@ export default function BlogSection() {
                 </div>
                 <div className="p-6">
                   <p className="text-xs font-medium text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                    <span className="font-semibold text-[#0369A1]">{leadArticle.category}</span>
+                    <span className="font-semibold text-[#24389c]">{leadArticle.category}</span>
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{leadArticle.published}</span>
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{leadArticle.readTime}</span>
                   </p>
 
-                  <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#0F2942] leading-snug mt-2.5">
+                  <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#09124f] leading-snug mt-2.5">
                     {leadArticle.title}
                   </h3>
 
@@ -328,8 +328,8 @@ export default function BlogSection() {
                     {leadArticle.excerpt}
                   </p>
 
-                  <div className="mt-5 rounded-xl overflow-hidden bg-[#0F172A] border border-slate-800">
-                    <div className="px-4 py-1.5 border-b border-white/10 text-xs font-mono text-sky-300">
+                  <div className="mt-5 rounded-xl overflow-hidden bg-[#09124f] border border-[#1a2778]">
+                    <div className="px-4 py-1.5 border-b border-white/10 text-xs font-mono text-indigo-200">
                       {leadArticle.codeLabel}
                     </div>
                     <pre className="p-3.5 text-xs leading-relaxed font-mono text-slate-100 overflow-x-auto">
@@ -339,12 +339,12 @@ export default function BlogSection() {
                 </div>
               </div>
 
-              <div className="px-6 py-4 bg-[#F4F8FD] border-t border-[#DFECF7] flex items-center justify-between gap-4">
+              <div className="px-6 py-4 bg-[#F4F6FE] border-t border-[#DFE4F7] flex items-center justify-between gap-4">
                 <span className="text-xs font-medium text-slate-600">{leadArticle.author}</span>
                 <button
                   type="button"
                   onClick={() => setActiveArticle(leadArticle)}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F2942] hover:text-[#0369A1] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#09124f] hover:text-[#24389c] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <span>Read post</span>
                   <ArrowRight className="w-4 h-4" />
@@ -357,7 +357,7 @@ export default function BlogSection() {
               {secondaryArticles.map((article) => (
                 <article
                   key={article.id}
-                  className="bg-white rounded-2xl overflow-hidden shadow-[0_10px_26px_-12px_rgba(15,41,66,0.16)] hover:shadow-[0_16px_34px_-12px_rgba(15,41,66,0.22)] transition-shadow flex flex-col justify-between"
+                  className="bg-white rounded-2xl overflow-hidden shadow-[0_10px_26px_-12px_rgba(9,18,79,0.16)] hover:shadow-[0_16px_34px_-12px_rgba(9,18,79,0.22)] transition-shadow flex flex-col justify-between"
                 >
                   <div>
                     <div
@@ -373,13 +373,13 @@ export default function BlogSection() {
                     </div>
                     <div className="p-5">
                       <p className="text-xs font-medium text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <span className="font-semibold text-[#0369A1]">{article.category}</span>
+                        <span className="font-semibold text-[#24389c]">{article.category}</span>
                         <span aria-hidden="true">·</span>
                         <span className="tabular-nums">{article.published}</span>
                         <span aria-hidden="true">·</span>
                         <span className="tabular-nums">{article.readTime}</span>
                       </p>
-                      <h3 className="font-display text-base sm:text-[17px] font-bold tracking-[-0.015em] text-[#0F2942] leading-snug mt-2">
+                      <h3 className="font-display text-base sm:text-[17px] font-bold tracking-[-0.015em] text-[#09124f] leading-snug mt-2">
                         {article.title}
                       </h3>
                       <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 line-clamp-3">
@@ -388,12 +388,12 @@ export default function BlogSection() {
                     </div>
                   </div>
 
-                  <div className="px-5 py-3.5 bg-[#F4F8FD] border-t border-[#DFECF7] flex items-center justify-between gap-4">
+                  <div className="px-5 py-3.5 bg-[#F4F6FE] border-t border-[#DFE4F7] flex items-center justify-between gap-4">
                     <span className="text-xs text-slate-600">{article.author}</span>
                     <button
                       type="button"
                       onClick={() => setActiveArticle(article)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0369A1] hover:text-[#0F2942] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#24389c] hover:text-[#09124f] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <span>Read post</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -408,7 +408,7 @@ export default function BlogSection() {
             {secondaryArticles.map((article) => (
               <article
                 key={article.id}
-                className="bg-white rounded-2xl overflow-hidden shadow-[0_10px_26px_-12px_rgba(15,41,66,0.16)] flex flex-col justify-between"
+                className="bg-white rounded-2xl overflow-hidden shadow-[0_10px_26px_-12px_rgba(9,18,79,0.16)] flex flex-col justify-between"
               >
                 <div>
                   <div
@@ -424,13 +424,13 @@ export default function BlogSection() {
                   </div>
                   <div className="p-6">
                     <p className="text-xs font-medium text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <span className="font-semibold text-[#0369A1]">{article.category}</span>
+                      <span className="font-semibold text-[#24389c]">{article.category}</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{article.published}</span>
                       <span aria-hidden="true">·</span>
                       <span className="tabular-nums">{article.readTime}</span>
                     </p>
-                    <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-[#0F2942] leading-snug mt-2">
+                    <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-[#09124f] leading-snug mt-2">
                       {article.title}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-slate-600">
@@ -439,12 +439,12 @@ export default function BlogSection() {
                   </div>
                 </div>
 
-                <div className="px-6 py-4 bg-[#F4F8FD] border-t border-[#DFECF7] flex items-center justify-between gap-4">
+                <div className="px-6 py-4 bg-[#F4F6FE] border-t border-[#DFE4F7] flex items-center justify-between gap-4">
                   <span className="text-xs text-slate-600">{article.author}</span>
                   <button
                     type="button"
                     onClick={() => setActiveArticle(article)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0369A1] hover:text-[#0F2942] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#24389c] hover:text-[#09124f] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <span>Read post</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -470,9 +470,9 @@ export default function BlogSection() {
             aria-hidden="true"
           />
           <aside className="relative z-10 w-full max-w-2xl bg-white h-full overflow-y-auto shadow-2xl flex flex-col">
-            <div className="sticky top-0 z-10 bg-[#0F2942] px-6 sm:px-8 py-5 flex items-start justify-between gap-4">
+            <div className="sticky top-0 z-10 bg-[#09124f] px-6 sm:px-8 py-5 flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-sky-200 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <p className="text-xs font-medium text-indigo-200 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{activeArticle.category}</span>
                   <span aria-hidden="true">·</span>
@@ -514,7 +514,7 @@ export default function BlogSection() {
                 {activeArticle.sections.map((section, idx) => (
                   <div key={idx}>
                     {section.heading && (
-                      <h4 className="font-display text-base font-bold text-[#0F2942] mb-1.5">
+                      <h4 className="font-display text-base font-bold text-[#09124f] mb-1.5">
                         {section.heading}
                       </h4>
                     )}
@@ -526,8 +526,8 @@ export default function BlogSection() {
               </div>
 
               {activeArticle.codeSnippet && (
-                <div className="rounded-xl overflow-hidden bg-[#0F172A] border border-slate-800">
-                  <div className="px-4 py-2 border-b border-white/10 text-xs font-mono text-sky-300">
+                <div className="rounded-xl overflow-hidden bg-[#09124f] border border-[#1a2778]">
+                  <div className="px-4 py-2 border-b border-white/10 text-xs font-mono text-indigo-200">
                     {activeArticle.codeLabel}
                   </div>
                   <pre className="p-4 text-[13px] leading-relaxed font-mono text-slate-100 overflow-x-auto">
@@ -538,7 +538,7 @@ export default function BlogSection() {
 
               {activeArticle.steps && activeArticle.steps.length > 0 && (
                 <div className="pt-5 border-t border-slate-200">
-                  <h4 className="font-display text-sm font-bold text-[#0F2942] mb-3">
+                  <h4 className="font-display text-sm font-bold text-[#09124f] mb-3">
                     Step-by-step walkthrough
                   </h4>
                   <ol className="space-y-2.5 list-decimal list-inside">
@@ -559,7 +559,7 @@ export default function BlogSection() {
               <button
                 type="button"
                 onClick={() => setActiveArticle(null)}
-                className="px-4 py-2 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#0369A1] transition-colors cursor-pointer"
+                className="px-4 py-2 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors cursor-pointer"
               >
                 Close Post
               </button>

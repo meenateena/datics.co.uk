@@ -239,13 +239,13 @@ export default function PowerBiShowcase() {
   return (
     <section
       id="dashboards"
-      className="bg-[#EEF5FC] border-b border-[#D2E2F3] py-20 lg:py-24"
+      className="bg-[#E4E8FA] border-b border-[#C7CFF0] py-20 lg:py-24"
     >
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
         {/* Full-width unified section header */}
-        <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Power BI dashboards</p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.85vw,3.35rem)] w-full">
+        <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Power BI dashboards</p>
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.6rem,2.85vw,3.35rem)] w-full">
             Sample Power BI dashboards built for real business decisions
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-slate-700 w-full">
@@ -271,15 +271,15 @@ export default function PowerBiShowcase() {
                 onClick={() => setActiveDashboard(item.id)}
                 className={`text-left px-4 py-3.5 rounded-lg border transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[#0F2942] border-[#0F2942] text-white shadow-sm'
-                    : 'bg-white border-[#C5D8EC] text-slate-700 hover:border-sky-600 hover:text-[#0F2942]'
+                    ? 'bg-[#09124f] border-[#09124f] text-white shadow-sm'
+                    : 'bg-white border-[#C5CEF0] text-slate-700 hover:border-[#283eb0] hover:text-[#09124f]'
                 }`}
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2 text-sm font-semibold">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
-                        isSelected ? 'text-cyan-300' : 'text-slate-600'
+                        isSelected ? 'text-indigo-200' : 'text-slate-600'
                       }`}
                       aria-hidden="true"
                     />
@@ -287,7 +287,7 @@ export default function PowerBiShowcase() {
                   </span>
                   <span
                     className={`font-mono text-xs font-medium tabular-nums whitespace-nowrap ${
-                      isSelected ? 'text-cyan-300' : 'text-sky-800'
+                      isSelected ? 'text-indigo-200' : 'text-[#24389c]'
                     }`}
                   >
                     {item.metricsPreview}

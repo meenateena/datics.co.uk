@@ -22,7 +22,7 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
-import { COHORT_DATES, CohortDate, Course, DELIVERY_OPTIONS } from '../data/trainingData';
+import { COHORT_DATES, CohortDate, Course, DELIVERY_OPTIONS, getFormspreeEndpoint } from '../data/trainingData';
 
 export type PaymentMethod = 'card' | 'bacs' | 'paypal';
 
@@ -77,11 +77,6 @@ export const PENDING_STRIPE_STORAGE_KEY = 'datics_pending_stripe_booking_v1';
 const RECIPIENT_EMAIL = 'info@datics.co.uk';
 const VAT_RATE = 0.2;
 const SESSION_HOURS = '09:30–16:30 GMT/BST (with regular lab breaks)';
-
-function getFormspreeEndpoint(): string {
-  const raw = (import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined)?.trim() || '';
-  return raw.startsWith('https://formspree.io/') ? raw : '';
-}
 
 const DEFAULT_STRIPE_TEST_LINK = 'https://buy.stripe.com/test_eVqaEZgqoe9GbsR06sao800';
 
@@ -652,7 +647,7 @@ export default function BookingCheckoutModal({
   const badgeStyles: Record<BookingReceipt['paymentBadgeTone'], string> = {
     paid: 'bg-emerald-50 text-emerald-800 border-emerald-300',
     pending: 'bg-amber-50 text-amber-900 border-amber-300',
-    invoice: 'bg-sky-50 text-sky-900 border-sky-300',
+    invoice: 'bg-indigo-50 text-indigo-900 border-indigo-300',
   };
 
   return (
@@ -664,7 +659,7 @@ export default function BookingCheckoutModal({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-[#0F2942]/55 backdrop-blur-xs print:hidden"
+        className="fixed inset-0 bg-[#09124f]/55 backdrop-blur-xs print:hidden"
         onClick={() => {
           if (!isProcessing) onClose();
         }}
@@ -674,13 +669,13 @@ export default function BookingCheckoutModal({
       {/* Modal panel */}
       <div className="relative z-10 w-full max-w-4xl max-h-screen sm:max-h-[92vh] bg-white sm:rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden print:max-w-none print:max-h-none print:rounded-none print:shadow-none print:border-0">
         {/* Top bar */}
-        <div className="bg-[#0F2942] text-white px-5 sm:px-8 py-5 flex items-start justify-between gap-4 shrink-0 print:bg-white print:text-[#0F2942] print:border-b print:border-slate-300 print:px-0">
+        <div className="bg-[#09124f] text-white px-5 sm:px-8 py-5 flex items-start justify-between gap-4 shrink-0 print:bg-white print:text-[#09124f] print:border-b print:border-slate-300 print:px-0">
           <div>
-            <p className="text-xs font-semibold text-sky-200 print:text-sky-800">
+            <p className="text-xs font-semibold text-indigo-200 print:text-[#24389c]">
               <span>{course.trackLabel}</span>
-              <span aria-hidden="true" className="mx-2 text-sky-400/70">·</span>
+              <span aria-hidden="true" className="mx-2 text-indigo-300/70">·</span>
               <span>{course.duration}</span>
-              <span aria-hidden="true" className="mx-2 text-sky-400/70">·</span>
+              <span aria-hidden="true" className="mx-2 text-indigo-300/70">·</span>
               <span>{course.level}</span>
             </p>
             <h2
@@ -716,18 +711,18 @@ export default function BookingCheckoutModal({
                 key={item.id}
                 className={`flex items-center gap-2 text-xs font-semibold ${
                   isCurrent
-                    ? 'text-[#0F2942]'
+                    ? 'text-[#09124f]'
                     : isDone
-                    ? 'text-sky-800'
+                    ? 'text-[#24389c]'
                     : 'text-slate-500'
                 }`}
               >
                 <span
                   className={`inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-bold border ${
                     isCurrent
-                      ? 'bg-[#0F2942] border-[#0F2942] text-white'
+                      ? 'bg-[#09124f] border-[#09124f] text-white'
                       : isDone
-                      ? 'bg-sky-100 border-sky-600 text-sky-900'
+                      ? 'bg-indigo-100 border-[#283eb0] text-[#09124f]'
                       : 'bg-white border-slate-300 text-slate-500'
                   }`}
                 >
@@ -762,8 +757,8 @@ export default function BookingCheckoutModal({
                         }}
                         className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                           dateMode === 'cohort'
-                            ? 'bg-[#0F2942] text-white font-semibold shadow-xs'
-                            : 'text-slate-700 hover:text-[#0F2942]'
+                            ? 'bg-[#09124f] text-white font-semibold shadow-xs'
+                            : 'text-slate-700 hover:text-[#09124f]'
                         }`}
                       >
                         Cohort date
@@ -777,8 +772,8 @@ export default function BookingCheckoutModal({
                         }}
                         className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                           dateMode === 'calendar'
-                            ? 'bg-[#0F2942] text-white font-semibold shadow-xs'
-                            : 'text-slate-700 hover:text-[#0F2942]'
+                            ? 'bg-[#09124f] text-white font-semibold shadow-xs'
+                            : 'text-slate-700 hover:text-[#09124f]'
                         }`}
                       >
                         Pick from calendar
@@ -1014,11 +1009,11 @@ export default function BookingCheckoutModal({
                           setErrors((prev) => ({ ...prev, company: '', billingEmail: '' }));
                         }
                       }}
-                      className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#0F2942] accent-[#0F2942] cursor-pointer"
+                      className="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#09124f] accent-[#09124f] cursor-pointer"
                     />
                     <span className="text-sm">
-                      <span className="font-semibold text-[#0F2942] flex items-center gap-1.5">
-                        <Building2 className="w-4 h-4 text-sky-700 shrink-0" aria-hidden="true" />
+                      <span className="font-semibold text-[#09124f] flex items-center gap-1.5">
+                        <Building2 className="w-4 h-4 text-[#24389c] shrink-0" aria-hidden="true" />
                         <span>Include Company Invoice / Purchase Order (PO) details</span>
                       </span>
                       <span className="block text-xs text-slate-600 mt-0.5">
@@ -1076,11 +1071,11 @@ export default function BookingCheckoutModal({
 
                 {/* Dynamic additional delegates when booking > 1 delegate */}
                 {safeDelegates > 1 && (
-                  <div className="rounded-xl border border-[#C9DCEF] bg-[#F4F8FD] p-4 space-y-4">
+                  <div className="rounded-xl border border-[#C8D0F0] bg-[#F4F6FE] p-4 space-y-4">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                       <div>
-                        <p className="text-sm font-semibold text-[#0F2942] flex items-center gap-1.5">
-                          <Users className="w-4 h-4 text-sky-700 shrink-0" aria-hidden="true" />
+                        <p className="text-sm font-semibold text-[#09124f] flex items-center gap-1.5">
+                          <Users className="w-4 h-4 text-[#24389c] shrink-0" aria-hidden="true" />
                           <span>Additional delegates (2–{safeDelegates})</span>
                         </p>
                         <p className="text-xs text-slate-600 mt-0.5">
@@ -1106,14 +1101,14 @@ export default function BookingCheckoutModal({
                               });
                             }
                           }}
-                          className="h-4 w-4 rounded border-slate-300 accent-[#0F2942] cursor-pointer"
+                          className="h-4 w-4 rounded border-slate-300 accent-[#09124f] cursor-pointer"
                         />
                         <span>Confirm names later</span>
                       </label>
                     </div>
 
                     {!confirmDelegatesLater && (
-                      <div className="space-y-3 pt-2 border-t border-[#C9DCEF]">
+                      <div className="space-y-3 pt-2 border-t border-[#C8D0F0]">
                         {Array.from({ length: safeDelegates - 1 }, (_, i) => {
                           const entry = additionalDelegates[i] ?? { name: '', email: '' };
                           const nameErrKey = `delegateName_${i}`;
@@ -1123,7 +1118,7 @@ export default function BookingCheckoutModal({
                               key={i}
                               className="bg-white border border-slate-200 rounded-lg p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3"
                             >
-                              <div className="sm:col-span-2 text-xs font-bold uppercase tracking-wider text-sky-800">
+                              <div className="sm:col-span-2 text-xs font-bold uppercase tracking-wider text-[#24389c]">
                                 Delegate {i + 2}
                               </div>
                               <div>
@@ -1232,26 +1227,26 @@ export default function BookingCheckoutModal({
               </div>
 
               {/* Order summary sidebar */}
-              <div className="lg:col-span-5 flex flex-col justify-between bg-[#F4F8FD] border border-[#C9DCEF] rounded-xl p-5 sm:p-6">
+              <div className="lg:col-span-5 flex flex-col justify-between bg-[#F4F6FE] border border-[#C8D0F0] rounded-xl p-5 sm:p-6">
                 <div className="space-y-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#0369A1]">Order summary</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#24389c]">Order summary</p>
                   <div>
-                    <h3 className="font-display text-lg font-bold text-[#0F2942]">{course.title}</h3>
+                    <h3 className="font-display text-lg font-bold text-[#09124f]">{course.title}</h3>
                     <p className="text-xs text-slate-600 mt-1 flex items-center gap-1.5">
-                      <CalendarDays className="w-3.5 h-3.5 text-sky-700 shrink-0" aria-hidden="true" />
+                      <CalendarDays className="w-3.5 h-3.5 text-[#24389c] shrink-0" aria-hidden="true" />
                       <span>{cohortLabel}</span>
                     </p>
                     <p className="text-xs text-slate-600 mt-1 flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-sky-700 shrink-0" aria-hidden="true" />
+                      <Clock className="w-3.5 h-3.5 text-[#24389c] shrink-0" aria-hidden="true" />
                       <span>{course.duration} · {SESSION_HOURS}</span>
                     </p>
                     <p className="text-xs text-slate-600 mt-1 flex items-center gap-1.5">
-                      <Users className="w-3.5 h-3.5 text-sky-700 shrink-0" aria-hidden="true" />
+                      <Users className="w-3.5 h-3.5 text-[#24389c] shrink-0" aria-hidden="true" />
                       <span>{safeDelegates} delegate{safeDelegates === 1 ? '' : 's'}</span>
                     </p>
                   </div>
 
-                  <dl className="pt-4 border-t border-[#C9DCEF] space-y-2 text-sm">
+                  <dl className="pt-4 border-t border-[#C8D0F0] space-y-2 text-sm">
                     <div className="flex justify-between gap-2 text-slate-700">
                       <dt>Course fee ({safeDelegates} × {formatGbp(unitPriceGbp)})</dt>
                       <dd className="font-mono tabular-nums font-medium">{formatGbp(subtotalGbp)}</dd>
@@ -1260,7 +1255,7 @@ export default function BookingCheckoutModal({
                       <dt>UK VAT (20%)</dt>
                       <dd className="font-mono tabular-nums font-medium">{formatGbp(vatGbp)}</dd>
                     </div>
-                    <div className="flex justify-between gap-2 text-[#0F2942] font-bold text-base pt-2 border-t border-[#C9DCEF]">
+                    <div className="flex justify-between gap-2 text-[#09124f] font-bold text-base pt-2 border-t border-[#C8D0F0]">
                       <dt>Total (inc. VAT)</dt>
                       <dd className="font-mono tabular-nums">{formatGbp(totalGbp)}</dd>
                     </div>
@@ -1271,7 +1266,7 @@ export default function BookingCheckoutModal({
                     <button
                       type="button"
                       onClick={() => onRequestBespoke(course.id)}
-                      className="font-semibold text-sky-800 underline underline-offset-2 hover:text-[#0F2942] cursor-pointer"
+                      className="font-semibold text-[#24389c] underline underline-offset-2 hover:text-[#09124f] cursor-pointer"
                     >
                       Request a bespoke quote
                     </button>
@@ -1282,7 +1277,7 @@ export default function BookingCheckoutModal({
                 <div className="mt-6">
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors cursor-pointer shadow-xs"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors cursor-pointer shadow-xs"
                   >
                     <span>Continue to Payment</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -1310,7 +1305,7 @@ export default function BookingCheckoutModal({
 
               <div className="lg:col-span-7 space-y-5">
                 <div>
-                  <p className="text-sm font-semibold text-[#0F2942] mb-3">Choose a payment method</p>
+                  <p className="text-sm font-semibold text-[#09124f] mb-3">Choose a payment method</p>
                   <div className="space-y-3" role="radiogroup" aria-label="Payment method">
                     {/* Option 1: Card */}
                     <button
@@ -1323,12 +1318,12 @@ export default function BookingCheckoutModal({
                       }}
                       className={`w-full text-left p-4 rounded-xl border transition-colors cursor-pointer ${
                         paymentMethod === 'card'
-                          ? 'bg-sky-50 border-sky-600 ring-1 ring-sky-600/20'
+                          ? 'bg-indigo-50 border-[#283eb0] ring-1 ring-[#283eb0]/20'
                           : 'bg-white border-slate-200 hover:border-slate-300'
                       }`}
                     >
-                      <span className="flex items-center gap-2.5 text-sm font-semibold text-[#0F2942]">
-                        <CreditCard className="w-4 h-4 text-sky-700 shrink-0" aria-hidden="true" />
+                      <span className="flex items-center gap-2.5 text-sm font-semibold text-[#09124f]">
+                        <CreditCard className="w-4 h-4 text-[#24389c] shrink-0" aria-hidden="true" />
                         <span>Debit or Credit Card</span>
                       </span>
                       <span className="block text-xs text-slate-600 mt-1 pl-6.5">
@@ -1347,12 +1342,12 @@ export default function BookingCheckoutModal({
                       }}
                       className={`w-full text-left p-4 rounded-xl border transition-colors cursor-pointer ${
                         paymentMethod === 'bacs'
-                          ? 'bg-sky-50 border-sky-600 ring-1 ring-sky-600/20'
+                          ? 'bg-indigo-50 border-[#283eb0] ring-1 ring-[#283eb0]/20'
                           : 'bg-white border-slate-200 hover:border-slate-300'
                       }`}
                     >
-                      <span className="flex items-center gap-2.5 text-sm font-semibold text-[#0F2942]">
-                        <Landmark className="w-4 h-4 text-sky-700 shrink-0" aria-hidden="true" />
+                      <span className="flex items-center gap-2.5 text-sm font-semibold text-[#09124f]">
+                        <Landmark className="w-4 h-4 text-[#24389c] shrink-0" aria-hidden="true" />
                         <span>UK Bank Transfer (BACS / Faster Payments)</span>
                       </span>
                       <span className="block text-xs text-slate-600 mt-1 pl-6.5">
@@ -1371,12 +1366,12 @@ export default function BookingCheckoutModal({
                       }}
                       className={`w-full text-left p-4 rounded-xl border transition-colors cursor-pointer ${
                         paymentMethod === 'paypal'
-                          ? 'bg-sky-50 border-sky-600 ring-1 ring-sky-600/20'
+                          ? 'bg-indigo-50 border-[#283eb0] ring-1 ring-[#283eb0]/20'
                           : 'bg-white border-slate-200 hover:border-slate-300'
                       }`}
                     >
-                      <span className="flex items-center gap-2.5 text-sm font-semibold text-[#0F2942]">
-                        <Wallet className="w-4 h-4 text-sky-700 shrink-0" aria-hidden="true" />
+                      <span className="flex items-center gap-2.5 text-sm font-semibold text-[#09124f]">
+                        <Wallet className="w-4 h-4 text-[#24389c] shrink-0" aria-hidden="true" />
                         <span>PayPal</span>
                       </span>
                       <span className="block text-xs text-slate-600 mt-1 pl-6.5">
@@ -1416,7 +1411,7 @@ export default function BookingCheckoutModal({
                             target="_blank"
                             rel="noopener noreferrer"
                             onClick={savePendingStripeBooking}
-                            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors"
+                            className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors"
                           >
                             <Lock className="w-4 h-4" aria-hidden="true" />
                             <span>{openedStripe ? 'Re-open Stripe Checkout' : 'Open Secure Stripe Checkout'}</span>
@@ -1432,7 +1427,7 @@ export default function BookingCheckoutModal({
                                   setErrors((prev) => ({ ...prev, stripePayment: '' }));
                                 }
                               }}
-                              className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#0F2942] cursor-pointer"
+                              className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-[#09124f] cursor-pointer"
                             />
                             <span>I have completed my payment in Stripe</span>
                           </label>
@@ -1445,8 +1440,8 @@ export default function BookingCheckoutModal({
                         </div>
                       </div>
                     ) : (
-                      <div className="flex items-start gap-2.5 text-xs text-slate-700 bg-white border border-sky-200 rounded-lg p-3.5 leading-relaxed">
-                        <ShieldCheck className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" aria-hidden="true" />
+                      <div className="flex items-start gap-2.5 text-xs text-slate-700 bg-white border border-indigo-200 rounded-lg p-3.5 leading-relaxed">
+                        <ShieldCheck className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
                         <span>
                           <strong>Preview mode:</strong> Live card processing isn&apos;t connected yet, so no real card details are requested, charged, or stored here. Enter the cardholder name below to preview the instant payment receipt and full training schedule.
                         </span>
@@ -1485,7 +1480,7 @@ export default function BookingCheckoutModal({
 
                 {paymentMethod === 'bacs' && (
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-2.5 text-sm text-slate-700">
-                    <p className="font-semibold text-[#0F2942]">How UK Bank Transfer works</p>
+                    <p className="font-semibold text-[#09124f]">How UK Bank Transfer works</p>
                     <p className="leading-relaxed">
                       Confirming this booking reserves your seat provisionally for 7 days and generates a full receipt with your unique payment reference. We&apos;ll send Datics Consulting Ltd&apos;s sort code and account details directly to <strong>{email}</strong> from <strong>{RECIPIENT_EMAIL}</strong>.
                     </p>
@@ -1494,8 +1489,8 @@ export default function BookingCheckoutModal({
 
                 {paymentMethod === 'paypal' && (
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-2.5 text-sm text-slate-700">
-                    <div className="flex items-start gap-2.5 text-xs text-slate-700 bg-white border border-sky-200 rounded-lg p-3.5 leading-relaxed">
-                      <ShieldCheck className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" aria-hidden="true" />
+                    <div className="flex items-start gap-2.5 text-xs text-slate-700 bg-white border border-indigo-200 rounded-lg p-3.5 leading-relaxed">
+                      <ShieldCheck className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
                       <span>
                         <strong>Preview mode:</strong> Live PayPal checkout isn&apos;t connected yet, so no PayPal account will be charged. Click confirm below to preview your receipt and full training schedule.
                       </span>
@@ -1511,7 +1506,7 @@ export default function BookingCheckoutModal({
                       setStep('details');
                     }}
                     disabled={isProcessing}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-[#0F2942] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-[#09124f] transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                     <span>Back to booking details</span>
@@ -1520,24 +1515,24 @@ export default function BookingCheckoutModal({
               </div>
 
               {/* Payment summary sidebar */}
-              <div className="lg:col-span-5 flex flex-col justify-between bg-[#F4F8FD] border border-[#C9DCEF] rounded-xl p-5 sm:p-6">
+              <div className="lg:col-span-5 flex flex-col justify-between bg-[#F4F6FE] border border-[#C8D0F0] rounded-xl p-5 sm:p-6">
                 <div className="space-y-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#0369A1]">Payment summary</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#24389c]">Payment summary</p>
                   <div className="text-sm space-y-1">
-                    <p className="font-bold text-[#0F2942]">{course.title}</p>
+                    <p className="font-bold text-[#09124f]">{course.title}</p>
                     <p className="text-xs text-slate-600">{cohortLabel}</p>
                     <p className="text-xs text-slate-600">{deliveryFormat}</p>
                     <p className="text-xs text-slate-600">
                       Booked by <span className="font-medium text-slate-800">{fullName}</span> ({email})
                     </p>
                     {requestInvoice && (
-                      <p className="text-xs text-sky-900 pt-1">
+                      <p className="text-xs text-indigo-900 pt-1">
                         Invoice / PO attached{poNumber.trim() ? ` · ${poNumber.trim()}` : ''} ({billingEmail.trim() || email.trim()})
                       </p>
                     )}
                   </div>
 
-                  <dl className="pt-4 border-t border-[#C9DCEF] space-y-2 text-sm">
+                  <dl className="pt-4 border-t border-[#C8D0F0] space-y-2 text-sm">
                     <div className="flex justify-between gap-2 text-slate-700">
                       <dt>Subtotal ({safeDelegates} delegate{safeDelegates === 1 ? '' : 's'})</dt>
                       <dd className="font-mono tabular-nums font-medium">{formatGbp(subtotalGbp)}</dd>
@@ -1546,7 +1541,7 @@ export default function BookingCheckoutModal({
                       <dt>UK VAT (20%)</dt>
                       <dd className="font-mono tabular-nums font-medium">{formatGbp(vatGbp)}</dd>
                     </div>
-                    <div className="flex justify-between gap-2 text-[#0F2942] font-bold text-base pt-2 border-t border-[#C9DCEF]">
+                    <div className="flex justify-between gap-2 text-[#09124f] font-bold text-base pt-2 border-t border-[#C8D0F0]">
                       <dt>Total due (inc. VAT)</dt>
                       <dd className="font-mono tabular-nums">{formatGbp(totalGbp)}</dd>
                     </div>
@@ -1568,7 +1563,7 @@ export default function BookingCheckoutModal({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={savePendingStripeBooking}
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors cursor-pointer shadow-xs"
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors cursor-pointer shadow-xs"
                     >
                       <Lock className="w-4 h-4" aria-hidden="true" />
                       <span>Open Secure Stripe Checkout ({formatGbp(totalGbp)})</span>
@@ -1578,7 +1573,7 @@ export default function BookingCheckoutModal({
                     <button
                       type="submit"
                       disabled={isProcessing || (paymentMethod === 'card' && Boolean(stripeCheckoutUrl) && !stripePaymentConfirmed)}
-                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-xs"
+                      className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] disabled:bg-slate-400 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-xs"
                     >
                       {isProcessing ? (
                         <>
@@ -1629,11 +1624,11 @@ export default function BookingCheckoutModal({
                     >
                       {receipt.paymentStatusLabel}
                     </span>
-                    <h3 className="font-display text-2xl font-bold text-[#0F2942]">
+                    <h3 className="font-display text-2xl font-bold text-[#09124f]">
                       Thank you, {receipt.fullName}
                     </h3>
                     <p className="text-sm text-slate-600 mt-1">
-                      Receipt reference <span className="font-mono font-semibold text-sky-800">{receipt.reference}</span> · Issued {receipt.issuedAt}
+                      Receipt reference <span className="font-mono font-semibold text-[#24389c]">{receipt.reference}</span> · Issued {receipt.issuedAt}
                     </p>
                     {receipt.notifiedViaFormspree ? (
                       <p className="text-xs text-emerald-800 font-medium mt-1.5">
@@ -1649,7 +1644,7 @@ export default function BookingCheckoutModal({
 
                 <div className="text-left sm:text-right shrink-0">
                   <p className="text-xs font-semibold text-slate-600">Total (inc. VAT)</p>
-                  <p className="font-mono text-2xl font-bold text-[#0F2942] tabular-nums">
+                  <p className="font-mono text-2xl font-bold text-[#09124f] tabular-nums">
                     {formatGbp(receipt.totalGbp)}
                   </p>
                 </div>
@@ -1658,7 +1653,7 @@ export default function BookingCheckoutModal({
               {/* Payment & Delegate summary */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-[#0369A1]">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-[#24389c]">
                     Booking &amp; delegate details
                   </h4>
                   <dl className="space-y-2 text-sm">
@@ -1698,7 +1693,7 @@ export default function BookingCheckoutModal({
                 </div>
 
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-[#0369A1]">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-[#24389c]">
                     Payment receipt
                   </h4>
                   <dl className="space-y-2 text-sm">
@@ -1720,7 +1715,7 @@ export default function BookingCheckoutModal({
                         {formatGbp(receipt.vatGbp)}
                       </dd>
                     </div>
-                    <div className="flex justify-between gap-4 pt-2.5 border-t border-slate-300 font-bold text-[#0F2942] text-base">
+                    <div className="flex justify-between gap-4 pt-2.5 border-t border-slate-300 font-bold text-[#09124f] text-base">
                       <dt>Total (inc. VAT)</dt>
                       <dd className="font-mono tabular-nums">{formatGbp(receipt.totalGbp)}</dd>
                     </div>
@@ -1741,7 +1736,7 @@ export default function BookingCheckoutModal({
               {/* Delegate roster when > 1 delegate */}
               {receipt.delegates > 1 && (
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-[#0369A1]">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.12em] text-[#24389c]">
                     Registered delegates ({receipt.delegates})
                   </h4>
                   <ul className="divide-y divide-slate-200 text-sm">
@@ -1766,12 +1761,12 @@ export default function BookingCheckoutModal({
               )}
 
               {/* Full training schedule */}
-              <div className="border border-[#C9DCEF] rounded-xl overflow-hidden">
-                <div className="bg-[#EBF3FB] px-5 py-3.5 border-b border-[#C9DCEF] flex flex-wrap items-center justify-between gap-2">
-                  <h4 className="font-display text-base font-bold text-[#0F2942]">
+              <div className="border border-[#C8D0F0] rounded-xl overflow-hidden">
+                <div className="bg-[#EDF0FD] px-5 py-3.5 border-b border-[#C8D0F0] flex flex-wrap items-center justify-between gap-2">
+                  <h4 className="font-display text-base font-bold text-[#09124f]">
                     Full Training Schedule — {receipt.courseTitle}
                   </h4>
-                  <span className="text-xs font-semibold text-sky-900">
+                  <span className="text-xs font-semibold text-indigo-900">
                     {receipt.duration} · {receipt.sessionHours}
                   </span>
                 </div>
@@ -1779,14 +1774,14 @@ export default function BookingCheckoutModal({
                 <div className="divide-y divide-slate-200 bg-white">
                   {course.syllabus.map((day) => (
                     <div key={day.day} className="p-5">
-                      <p className="text-xs font-bold uppercase tracking-wider text-sky-800">{day.day}</p>
-                      <h5 className="font-display text-base font-bold text-[#0F2942] mt-0.5 mb-2.5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#24389c]">{day.day}</p>
+                      <h5 className="font-display text-base font-bold text-[#09124f] mt-0.5 mb-2.5">
                         {day.title}
                       </h5>
                       <ul className="space-y-1.5">
                         {day.topics.map((topic) => (
                           <li key={topic} className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
-                            <span className="w-1.5 h-1.5 rounded-full bg-sky-600 mt-2 shrink-0" aria-hidden="true" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#283eb0] mt-2 shrink-0" aria-hidden="true" />
                             <span>{topic}</span>
                           </li>
                         ))}
@@ -1802,7 +1797,7 @@ export default function BookingCheckoutModal({
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     {course.includedAssets.map((item) => (
                       <li key={item} className="flex items-start gap-2 text-xs text-slate-700">
-                        <Check className="w-3.5 h-3.5 text-sky-700 mt-0.5 shrink-0" aria-hidden="true" />
+                        <Check className="w-3.5 h-3.5 text-[#24389c] mt-0.5 shrink-0" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -1815,7 +1810,7 @@ export default function BookingCheckoutModal({
 
               {receipt.notes && (
                 <div className="text-sm text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-4">
-                  <strong className="text-[#0F2942]">Delegate notes:</strong> {receipt.notes}
+                  <strong className="text-[#09124f]">Delegate notes:</strong> {receipt.notes}
                 </div>
               )}
 
@@ -1825,7 +1820,7 @@ export default function BookingCheckoutModal({
                   <button
                     type="button"
                     onClick={handlePrint}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors cursor-pointer"
                   >
                     <Printer className="w-4 h-4" aria-hidden="true" />
                     <span>Print / Save PDF</span>
@@ -1833,14 +1828,14 @@ export default function BookingCheckoutModal({
                   <button
                     type="button"
                     onClick={handleDownloadReceipt}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0F2942] bg-white border border-slate-300 rounded-lg hover:border-sky-600 hover:bg-sky-50 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#09124f] bg-white border border-slate-300 rounded-lg hover:border-[#283eb0] hover:bg-indigo-50 transition-colors cursor-pointer"
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
                     <span>Download Receipt</span>
                   </button>
                   <a
                     href={buildBookingMailtoUrl(receipt)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:border-sky-600 hover:text-[#0F2942] transition-colors"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:border-[#283eb0] hover:text-[#09124f] transition-colors"
                   >
                     <Mail className="w-4 h-4" aria-hidden="true" />
                     <span>Email Copy</span>
@@ -1850,7 +1845,7 @@ export default function BookingCheckoutModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2.5 text-sm font-semibold text-sky-800 hover:text-[#0F2942] transition-colors cursor-pointer"
+                  className="px-4 py-2.5 text-sm font-semibold text-[#24389c] hover:text-[#09124f] transition-colors cursor-pointer"
                 >
                   Done
                 </button>

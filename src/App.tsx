@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Building2, CalendarDays, Laptop, Mail, Monitor, Users } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Building2, CalendarDays, CheckCircle2, Laptop, Mail, Monitor, Users } from 'lucide-react';
 import Navbar from './components/Navbar';
 import SafeImage from './components/SafeImage';
 import SyllabusDrawer from './components/SyllabusDrawer';
@@ -9,6 +9,7 @@ import CustomerFeedback from './components/CustomerFeedback';
 import BlogSection from './components/BlogSection';
 import ForumSection from './components/ForumSection';
 import EnquiryForm from './components/EnquiryForm';
+import ConsultationModal from './components/ConsultationModal';
 import BookingCheckoutModal, {
   BOOKINGS_STORAGE_KEY,
   BookingReceipt,
@@ -19,6 +20,7 @@ import {
   COURSES,
   CohortDate,
   Course,
+  getFormspreeEndpoint,
   IMAGES,
   TrackCategory,
 } from './data/trainingData';
@@ -43,6 +45,7 @@ export default function App() {
   const [enquiryCourseId, setEnquiryCourseId] = useState<string>(COURSES[0].id);
   const [enquiryCohortLabel, setEnquiryCohortLabel] = useState<string>('');
   const [trainingMode, setTrainingMode] = useState<'live-online' | 'on-site'>('live-online');
+  const [consultationModalOpen, setConsultationModalOpen] = useState(false);
 
   // Auto-open the booking receipt when Stripe redirects back with ?payment=success
   useEffect(() => {
@@ -71,7 +74,7 @@ export default function App() {
       setBookingCohort(null);
       setBookingReceipt(pending);
 
-      const endpoint = (import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined)?.trim() || '';
+      const endpoint = getFormspreeEndpoint();
       if (endpoint.startsWith('https://formspree.io/')) {
         void fetch(endpoint, {
           method: 'POST',
@@ -169,19 +172,95 @@ export default function App() {
     <div id="top" className="min-h-screen flex flex-col bg-white text-slate-900">
       <div className={bookingCourse ? 'print:hidden flex flex-col min-h-screen' : 'flex flex-col min-h-screen'}>
       <Navbar
-        onBookConsultation={() => scrollToEnquiry(COURSES[0].id, 'team', '')}
+        onBookConsultation={() => setConsultationModalOpen(true)}
       />
 
       <main className="flex-1">
-        {/* Hero section */}
-        <section className="bg-gradient-to-b from-[#EBF3FB] to-[#F4F8FD] border-b border-[#D2E2F3]">
+        {/* First section: Turning Data into Business Advantage */}
+        <section id="about" className="bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] text-slate-900 border-b border-[#D1D8F2]">
+          <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 py-12 lg:py-16 space-y-8">
+            {/* Full-width Turning Data into Business Advantage */}
+            <div className="w-full space-y-4">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">
+                  Datics Analytics Ltd
+                </p>
+                <h1 className="font-display font-extrabold tracking-[-0.035em] text-[#09124f] leading-[1.08] text-[clamp(1.85rem,3.2vw,3.6rem)] w-full">
+                  Turning Data into Business Advantage
+                </h1>
+              </div>
+
+              <p className="text-[16.5px] leading-relaxed text-slate-700 w-full">
+                Datics Analytics Ltd delivers enterprise-grade data and analytics solutions backed by over a decade of industry experience. We specialise in Microsoft Power BI, Fabric, Databricks, Python, Tableau, Qlik Sense and other data analysis technologies, helping businesses transform complex data into actionable insights.
+              </p>
+
+              <p className="text-[16px] font-semibold leading-relaxed text-[#09124f] border-l-4 border-[#283eb0] pl-4 py-1 w-full">
+                We don&apos;t just build dashboards. We build the data foundations that enable better business decisions.
+              </p>
+            </div>
+
+            {/* Why Datics Analytics? all in one row before Book a Consultation (no boxes) */}
+            <div className="w-full pt-7 border-t border-[#CFD6F0]">
+              <h2 className="font-display text-lg sm:text-xl font-bold text-[#09124f] tracking-tight mb-4">
+                Why Datics Analytics?
+              </h2>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="text-sm font-medium text-slate-800 leading-snug">
+                    12+ Years of Enterprise Experience
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="text-sm font-medium text-slate-800 leading-snug">
+                    End-to-End Data &amp; Analytics Expertise
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="text-sm font-medium text-slate-800 leading-snug">
+                    Governance-First Approach
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="text-sm font-medium text-slate-800 leading-snug">
+                    Business-Focused, Scalable Solutions
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5 sm:col-span-2 lg:col-span-1">
+                  <CheckCircle2 className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="text-sm font-medium text-slate-800 leading-snug">
+                    Transparent Pricing and Reliable Delivery
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <button
+                type="button"
+                onClick={() => setConsultationModalOpen(true)}
+                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+              >
+                <span>Book a Consultation</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Training workshops hero section */}
+        <section className="bg-[#E4E8FA] border-b border-[#C7CFF0]">
           <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 pt-12 pb-14 lg:pt-16 lg:pb-20">
             {/* Full-width hero headline block */}
             <div className="mb-10 lg:mb-12 w-full">
-              <h1 className="font-display font-extrabold tracking-[-0.035em] text-[#0F2942] leading-[1.06] text-[clamp(1.75rem,3.05vw,3.8rem)] w-full">
+              <h2 className="font-display font-extrabold tracking-[-0.035em] text-[#09124f] leading-[1.06] text-[clamp(1.75rem,3.05vw,3.8rem)] w-full">
                 Industry-led training in Power BI, SQL, and Microsoft Fabric.
-              </h1>
-              <p className="mt-4 text-lg sm:text-2xl font-medium text-sky-800 leading-snug w-full">
+              </h2>
+              <p className="mt-4 text-lg sm:text-2xl font-medium text-[#24389c] leading-snug w-full">
                 Practical data analytics workshops built around real reporting and day-to-day data tasks.
               </p>
             </div>
@@ -194,7 +273,7 @@ export default function App() {
                   </p>
 
                   {/* Mode of training selector */}
-                  <div className="mt-8 pt-6 border-t border-slate-200">
+                  <div className="mt-8 pt-6 border-t border-[#CFD6F0]">
                     <p className="text-xs font-semibold text-slate-700 mb-3">Mode of training</p>
                     <div
                       className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3"
@@ -208,12 +287,12 @@ export default function App() {
                         onClick={() => setTrainingMode('on-site')}
                         className={`text-left px-4 py-3.5 rounded-lg border transition-colors cursor-pointer ${
                           trainingMode === 'on-site'
-                            ? 'bg-sky-50 border-sky-600 text-[#0F2942] shadow-2xs ring-1 ring-sky-600/15'
-                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:text-[#0F2942]'
+                            ? 'bg-indigo-50 border-[#283eb0] text-[#09124f] shadow-2xs ring-1 ring-[#283eb0]/20'
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:text-[#09124f]'
                         }`}
                       >
                         <span className="flex items-center gap-2 text-sm font-semibold">
-                          <Building2 className={`w-4 h-4 shrink-0 ${trainingMode === 'on-site' ? 'text-sky-700' : 'text-slate-600'}`} aria-hidden="true" />
+                          <Building2 className={`w-4 h-4 shrink-0 ${trainingMode === 'on-site' ? 'text-[#24389c]' : 'text-slate-600'}`} aria-hidden="true" />
                           <span>On-Site</span>
                         </span>
                         <span className="block text-xs text-slate-600 mt-1">
@@ -228,12 +307,12 @@ export default function App() {
                         onClick={() => setTrainingMode('live-online')}
                         className={`text-left px-4 py-3.5 rounded-lg border transition-colors cursor-pointer ${
                           trainingMode === 'live-online'
-                            ? 'bg-sky-50 border-sky-600 text-[#0F2942] shadow-2xs ring-1 ring-sky-600/15'
-                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:text-[#0F2942]'
+                            ? 'bg-indigo-50 border-[#283eb0] text-[#09124f] shadow-2xs ring-1 ring-[#283eb0]/20'
+                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:text-[#09124f]'
                         }`}
                       >
                         <span className="flex items-center gap-2 text-sm font-semibold">
-                          <Monitor className={`w-4 h-4 shrink-0 ${trainingMode === 'live-online' ? 'text-sky-700' : 'text-slate-600'}`} aria-hidden="true" />
+                          <Monitor className={`w-4 h-4 shrink-0 ${trainingMode === 'live-online' ? 'text-[#24389c]' : 'text-slate-600'}`} aria-hidden="true" />
                           <span>Live Online Training</span>
                         </span>
                         <span className="block text-xs text-slate-600 mt-1">
@@ -253,7 +332,7 @@ export default function App() {
                         trainingMode === 'on-site' ? 'team' : 'individual'
                       )
                     }
-                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
                   >
                     <span>
                       {trainingMode === 'on-site'
@@ -264,7 +343,7 @@ export default function App() {
                   </button>
                   <a
                     href="#courses"
-                    className="text-sm font-semibold text-sky-700 hover:text-[#0F2942] underline underline-offset-4 decoration-sky-300 hover:decoration-[#0F2942] transition-colors whitespace-nowrap shrink-0"
+                    className="text-sm font-semibold text-[#24389c] hover:text-[#09124f] underline underline-offset-4 decoration-indigo-300 hover:decoration-[#09124f] transition-colors whitespace-nowrap shrink-0"
                   >
                     Explore courses
                   </a>
@@ -280,9 +359,9 @@ export default function App() {
                     className="w-full h-full object-cover"
                   />
                   <div
-                    className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F2942]/90 via-[#0F2942]/45 to-transparent px-6 pb-5 pt-16"
+                    className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#09124f]/90 via-[#09124f]/45 to-transparent px-6 pb-5 pt-16"
                   >
-                    <p className="text-xs font-medium text-sky-200">
+                    <p className="text-xs font-medium text-indigo-200">
                       Hands-on practical curriculum
                     </p>
                     <p className="text-sm text-white font-semibold mt-0.5">
@@ -295,9 +374,9 @@ export default function App() {
 
             {/* Full-width 4-column training specifications boxes */}
             <div className="mt-10 lg:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-sky-50 hover:border-sky-600 transition-colors shadow-2xs">
-                <span className="flex items-center gap-2 text-sm font-semibold text-[#0F2942]">
-                  <Users className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
+              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-indigo-50 hover:border-[#283eb0] transition-colors shadow-2xs">
+                <span className="flex items-center gap-2 text-sm font-semibold text-[#09124f]">
+                  <Users className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-[#24389c] transition-colors" aria-hidden="true" />
                   <span>Delegates per cohort</span>
                 </span>
                 <span className="block text-xs text-slate-600 mt-1 tabular-nums">
@@ -305,9 +384,9 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-sky-50 hover:border-sky-600 transition-colors shadow-2xs">
-                <span className="flex items-center gap-2 text-sm font-semibold text-[#0F2942]">
-                  <CalendarDays className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
+              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-indigo-50 hover:border-[#283eb0] transition-colors shadow-2xs">
+                <span className="flex items-center gap-2 text-sm font-semibold text-[#09124f]">
+                  <CalendarDays className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-[#24389c] transition-colors" aria-hidden="true" />
                   <span className="tabular-nums">2–3 Days</span>
                 </span>
                 <span className="block text-xs text-slate-600 mt-1">
@@ -315,9 +394,9 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-sky-50 hover:border-sky-600 transition-colors shadow-2xs">
-                <span className="flex items-center gap-2 text-sm font-semibold text-[#0F2942]">
-                  <Laptop className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
+              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-indigo-50 hover:border-[#283eb0] transition-colors shadow-2xs">
+                <span className="flex items-center gap-2 text-sm font-semibold text-[#09124f]">
+                  <Laptop className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-[#24389c] transition-colors" aria-hidden="true" />
                   <span className="tabular-nums">2 Modes</span>
                 </span>
                 <span className="block text-xs text-slate-600 mt-1">
@@ -325,9 +404,9 @@ export default function App() {
                 </span>
               </div>
 
-              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-sky-50 hover:border-sky-600 transition-colors shadow-2xs">
-                <span className="flex items-center gap-2 text-sm font-semibold text-[#0F2942]">
-                  <Mail className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-sky-700 transition-colors" aria-hidden="true" />
+              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-indigo-50 hover:border-[#283eb0] transition-colors shadow-2xs">
+                <span className="flex items-center gap-2 text-sm font-semibold text-[#09124f]">
+                  <Mail className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-[#24389c] transition-colors" aria-hidden="true" />
                   <span className="tabular-nums">30 Days</span>
                 </span>
                 <span className="block text-xs text-slate-600 mt-1">
@@ -339,11 +418,11 @@ export default function App() {
         </section>
 
         {/* Course catalogue */}
-        <section id="courses" className="py-20 lg:py-24 bg-[#E3EEF9] border-b border-[#C9DCEF]">
+        <section id="courses" className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
           <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
-            <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Training catalogue</p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] w-full">
+            <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Training catalogue</p>
+              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] w-full">
                 Focused courses for analysts, finance/operations teams, and BI leads
               </h2>
               <div className="mt-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -353,7 +432,7 @@ export default function App() {
                 <div
                   role="tablist"
                   aria-label="Filter courses by track"
-                  className="flex flex-wrap items-center gap-1 p-1 bg-white/80 border border-[#C5D8EC] rounded-lg w-fit shrink-0"
+                  className="flex flex-wrap items-center gap-1 p-1 bg-white/85 border border-[#C3CCF0] rounded-lg w-fit shrink-0"
                 >
                   {COURSE_FILTERS.map((item) => {
                     const isActive = courseFilter === item.id;
@@ -366,8 +445,8 @@ export default function App() {
                         onClick={() => setCourseFilter(item.id)}
                         className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           isActive
-                            ? 'bg-[#0F2942] text-white font-semibold shadow-xs'
-                            : 'text-slate-600 hover:text-[#0F2942]'
+                            ? 'bg-[#09124f] text-white font-semibold shadow-xs'
+                            : 'text-slate-600 hover:text-[#09124f]'
                         }`}
                       >
                         {item.label}
@@ -391,7 +470,7 @@ export default function App() {
                 return (
                   <article
                     key={course.id}
-                    className={`bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between transition-all shadow-[0_1px_3px_rgba(15,23,42,0.05)] hover:shadow-md hover:border-sky-600/50 ${
+                    className={`bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between transition-all shadow-[0_1px_3px_rgba(9,18,79,0.06)] hover:shadow-md hover:border-[#283eb0]/50 ${
                       isFeatured ? 'lg:col-span-1' : ''
                     }`}
                   >
@@ -408,7 +487,7 @@ export default function App() {
                       )}
 
                       <div className="p-6 sm:p-8">
-                        <p className="text-xs font-semibold text-sky-800">
+                        <p className="text-xs font-semibold text-[#24389c]">
                           <span>{course.index}. {course.trackLabel}</span>
                           <span aria-hidden="true" className="mx-2 text-slate-500">·</span>
                           <span className="text-slate-600 font-medium">{course.duration}</span>
@@ -416,7 +495,7 @@ export default function App() {
                           <span className="text-slate-600 font-medium">{course.level}</span>
                         </p>
 
-                        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0F2942] tracking-tight mt-2">
+                        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#09124f] tracking-tight mt-2">
                           {course.title}
                         </h3>
 
@@ -427,7 +506,7 @@ export default function App() {
                         <ul className="mt-5 space-y-2 pt-5 border-t border-slate-100">
                           {course.outcomes.slice(0, 3).map((outcome) => (
                             <li key={outcome} className="text-sm text-slate-600 flex items-start gap-2.5">
-                              <span className="w-1.5 h-1.5 rounded-full bg-sky-600 mt-2 shrink-0" aria-hidden="true" />
+                              <span className="w-1.5 h-1.5 rounded-full bg-[#283eb0] mt-2 shrink-0" aria-hidden="true" />
                               <span>{outcome}</span>
                             </li>
                           ))}
@@ -437,7 +516,7 @@ export default function App() {
 
                     <div className="px-6 sm:px-8 py-5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
                       <div>
-                        <span className="font-mono text-lg font-semibold text-[#0F2942] tabular-nums">
+                        <span className="font-mono text-lg font-semibold text-[#09124f] tabular-nums">
                           {course.priceLabel || `£${course.priceGbp.toLocaleString('en-GB')}`}
                         </span>
                         <span className="text-xs text-slate-600 ml-2">{course.priceUnit}</span>
@@ -447,7 +526,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setActiveCourse(course)}
-                          className="text-sm font-semibold text-sky-700 hover:text-[#0F2942] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          className="text-sm font-semibold text-[#24389c] hover:text-[#09124f] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           View Syllabus
                         </button>
@@ -460,7 +539,7 @@ export default function App() {
                               scrollToEnquiry(course.id, 'team');
                             }
                           }}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                         >
                           <span>{course.ctaLabel || (course.track === 'team' ? 'Enquire' : 'Book')}</span>
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -481,11 +560,11 @@ export default function App() {
         <CurriculumLab />
 
         {/* Corporate Team Training */}
-        <section id="teams" className="py-20 lg:py-24 bg-[#EDF4FB] border-b border-[#D0E0F0]">
+        <section id="teams" className="py-20 lg:py-24 bg-[#E4E8FA] border-b border-[#C7CFF0]">
           <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
-            <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Private team delivery</p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.55rem,2.7vw,3.2rem)] w-full">
+            <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Private team delivery</p>
+              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.55rem,2.7vw,3.2rem)] w-full">
                 Training tailored to your schema, KPIs, and month-end workflow
               </h2>
             </div>
@@ -507,21 +586,21 @@ export default function App() {
                   When three or more analysts need to upskill together, a private cohort is usually more cost-effective and far more relevant than public seats. All sessions are delivered live online on Microsoft Teams or Zoom.
                 </p>
 
-                <dl className="mt-8 space-y-5 pt-6 border-t border-slate-200">
+                <dl className="mt-8 space-y-5 pt-6 border-t border-[#CFD6F0]">
                   <div>
-                    <dt className="font-display text-sm font-bold text-[#0F2942]">01. Pre-course skills audit</dt>
+                    <dt className="font-display text-sm font-bold text-[#09124f]">01. Pre-course skills audit</dt>
                     <dd className="text-sm text-slate-600 mt-1 leading-relaxed">
                       Every delegate completes a 5-minute baseline check so pacing fits your group without boring advanced users.
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-display text-sm font-bold text-[#0F2942]">02. Anonymised company datasets</dt>
+                    <dt className="font-display text-sm font-bold text-[#09124f]">02. Anonymised company datasets</dt>
                     <dd className="text-sm text-slate-600 mt-1 leading-relaxed">
                       Swap generic retail sample files for your own reporting tables, cost centres, and UK financial calendar.
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-display text-sm font-bold text-[#0F2942]">03. Follow-up office hours</dt>
+                    <dt className="font-display text-sm font-bold text-[#09124f]">03. Follow-up office hours</dt>
                     <dd className="text-sm text-slate-600 mt-1 leading-relaxed">
                       Two 60-minute clinics included in the month following delivery to unblock real SQL views and live dashboards.
                     </dd>
@@ -532,7 +611,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => scrollToEnquiry('pbi-bespoke', 'team')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#173A5E] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
                   >
                     <span>Request Team Proposal</span>
                     <ArrowRight className="w-4 h-4" />
@@ -544,11 +623,11 @@ export default function App() {
         </section>
 
         {/* Upcoming Public Cohort Schedule */}
-        <section id="schedule" className="py-20 lg:py-24 bg-[#E1ECF8] border-b border-[#C6D9EC]">
+        <section id="schedule" className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
           <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
-            <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Public schedule</p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.06] text-[clamp(1.85rem,3.2vw,3.75rem)] w-full">
+            <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Public schedule</p>
+              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.85rem,3.2vw,3.75rem)] w-full">
                 Upcoming cohort dates
               </h2>
               <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -597,25 +676,25 @@ export default function App() {
                     ) : (
                       filteredCohorts.map((cohort) => (
                         <tr key={cohort.id} className="hover:bg-slate-50/80 transition-colors">
-                          <td className="py-4 px-6 font-mono text-xs sm:text-sm font-medium text-sky-800 tabular-nums whitespace-nowrap">
+                          <td className="py-4 px-6 font-mono text-xs sm:text-sm font-medium text-[#24389c] tabular-nums whitespace-nowrap">
                             {cohort.dateRange}
                           </td>
                           <td className="py-4 px-4">
-                            <p className="font-semibold text-[#0F2942]">{cohort.courseTitle}</p>
+                            <p className="font-semibold text-[#09124f]">{cohort.courseTitle}</p>
                             <p className="text-xs text-slate-600 mt-0.5">{cohort.trackLabel}</p>
                           </td>
                           <td className="py-4 px-4 text-slate-600 whitespace-nowrap">{cohort.format}</td>
                           <td className="py-4 px-4 font-mono text-right tabular-nums text-slate-600 whitespace-nowrap">
                             {cohort.seatsLeft} / 10
                           </td>
-                          <td className="py-4 px-4 font-mono font-semibold text-right tabular-nums text-[#0F2942] whitespace-nowrap">
+                          <td className="py-4 px-4 font-mono font-semibold text-right tabular-nums text-[#09124f] whitespace-nowrap">
                             £{cohort.priceGbp.toLocaleString('en-GB')}
                           </td>
                           <td className="py-4 px-6 text-right whitespace-nowrap">
                             <button
                               type="button"
                               onClick={() => handleReserveCohort(cohort)}
-                              className="px-3.5 py-1.5 text-xs font-semibold text-[#0F2942] border border-slate-300 rounded-lg hover:bg-[#0F2942] hover:border-[#0F2942] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                              className="px-3.5 py-1.5 text-xs font-semibold text-[#09124f] border border-slate-300 rounded-lg hover:bg-[#09124f] hover:border-[#09124f] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                             >
                               Reserve Place
                             </button>
@@ -653,12 +732,12 @@ export default function App() {
       </main>
 
       {/* Executive Navy Footer */}
-      <footer className="bg-[#0F2942] text-slate-200 py-14 border-t border-slate-800">
+      <footer className="bg-[#09124f] text-slate-200 py-14 border-t border-white/15">
         <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
             <div className="md:col-span-5">
               <p className="font-display text-xl font-bold text-white tracking-tight">
-                Datics<span className="text-sky-300">.co.uk</span>
+                Datics<span className="text-indigo-200">.co.uk</span>
               </p>
               <p className="text-sm text-slate-300 mt-3 max-w-sm leading-relaxed">
                 Independent Power BI, SQL Server, and Microsoft Fabric training for UK organisations. Practical workshops delivered on-site and live online.
@@ -668,22 +747,22 @@ export default function App() {
             <div className="md:col-span-3">
               <p className="text-xs font-semibold text-white mb-3">Programmes</p>
               <ul className="space-y-2 text-sm text-slate-300">
-                <li><a href="#courses" className="hover:text-sky-300 transition-colors">Power BI Courses</a></li>
-                <li><a href="#courses" className="hover:text-sky-300 transition-colors">DAX Courses</a></li>
-                <li><a href="#dashboards" className="hover:text-sky-300 transition-colors">Sample Dashboards</a></li>
-                <li><a href="#teams" className="hover:text-sky-300 transition-colors">Bespoke Power BI Training</a></li>
-                <li><a href="#schedule" className="hover:text-sky-300 transition-colors">Public Cohort Dates</a></li>
-                <li><a href="#feedback" className="hover:text-sky-300 transition-colors">Client Testimonial</a></li>
-                <li><a href="#blogs" className="hover:text-sky-300 transition-colors">Blogs &amp; Guides</a></li>
-                <li><a href="#forum" className="hover:text-sky-300 transition-colors">Community Forum</a></li>
+                <li><a href="#courses" className="hover:text-indigo-200 transition-colors">Power BI Courses</a></li>
+                <li><a href="#courses" className="hover:text-indigo-200 transition-colors">DAX Courses</a></li>
+                <li><a href="#dashboards" className="hover:text-indigo-200 transition-colors">Sample Dashboards</a></li>
+                <li><a href="#teams" className="hover:text-indigo-200 transition-colors">Bespoke Power BI Training</a></li>
+                <li><a href="#schedule" className="hover:text-indigo-200 transition-colors">Public Cohort Dates</a></li>
+                <li><a href="#feedback" className="hover:text-indigo-200 transition-colors">Client Testimonial</a></li>
+                <li><a href="#blogs" className="hover:text-indigo-200 transition-colors">Blogs &amp; Guides</a></li>
+                <li><a href="#forum" className="hover:text-indigo-200 transition-colors">Community Forum</a></li>
               </ul>
             </div>
 
             <div className="md:col-span-4">
               <p className="text-xs font-semibold text-white mb-3">Contact</p>
               <ul className="space-y-2 text-sm text-slate-300">
-                <li><a href="mailto:info@datics.co.uk" className="hover:text-sky-300 transition-colors">info@datics.co.uk</a></li>
-                <li><a href="tel:07519084587" className="font-mono tabular-nums hover:text-sky-300 transition-colors">07519084587</a></li>
+                <li><a href="mailto:info@datics.co.uk" className="hover:text-indigo-200 transition-colors">info@datics.co.uk</a></li>
+                <li><a href="tel:07519084587" className="font-mono tabular-nums hover:text-indigo-200 transition-colors">07519084587</a></li>
                 <li>On-Site &amp; Live Online (Teams &amp; Zoom)</li>
               </ul>
             </div>
@@ -726,6 +805,12 @@ export default function App() {
           setBookingReceipt(null);
           scrollToEnquiry(courseId, 'team');
         }}
+      />
+
+      {/* In-place data & analytics consultation modal from Section 1 */}
+      <ConsultationModal
+        isOpen={consultationModalOpen}
+        onClose={() => setConsultationModalOpen(false)}
       />
     </div>
   );

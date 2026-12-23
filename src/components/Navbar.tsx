@@ -19,14 +19,14 @@ export default function Navbar({ onBookConsultation }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#0F2942] border-b border-white/15 shadow-sm">
+    <header className="sticky top-0 z-40 w-full bg-[#09124f] border-b border-white/15 shadow-sm">
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 h-16 flex items-center justify-between gap-6 lg:gap-8">
         {/* Zone 1: Single text element wordmark */}
         <a
           href="#top"
           className="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0"
         >
-          Datics<span className="text-sky-300">.co.uk</span>
+          Datics<span className="text-indigo-200">.co.uk</span>
         </a>
 
         {/* Zone 2: concise single-line text links */}
@@ -38,7 +38,7 @@ export default function Navbar({ onBookConsultation }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-sky-300"
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-indigo-200"
             >
               {link.label}
             </a>
@@ -50,7 +50,7 @@ export default function Navbar({ onBookConsultation }: NavbarProps) {
           <button
             type="button"
             onClick={onBookConsultation}
-            className="px-4 py-2 text-sm font-semibold text-[#0F2942] bg-sky-200 rounded-lg hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+            className="px-4 py-2 text-sm font-semibold text-[#09124f] bg-indigo-100 rounded-lg hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
           >
             Book Consultation
           </button>
@@ -70,13 +70,13 @@ export default function Navbar({ onBookConsultation }: NavbarProps) {
 
       {/* Mobile navigation panel */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#133352] border-t border-white/10 px-6 py-4 space-y-1 shadow-md">
+        <div className="lg:hidden bg-[#0d1966] border-t border-white/10 px-6 py-4 space-y-1 shadow-md">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMobileOpen(false)}
-              className="block py-2.5 text-sm font-medium text-slate-100 hover:text-sky-300 border-b border-white/10 last:border-b-0"
+              className="block py-2.5 text-sm font-medium text-slate-100 hover:text-indigo-200 border-b border-white/10 last:border-b-0"
             >
               {link.label}
             </a>
@@ -88,7 +88,7 @@ export default function Navbar({ onBookConsultation }: NavbarProps) {
                 setMobileOpen(false);
                 onBookConsultation();
               }}
-              className="w-full py-2.5 px-4 text-sm font-semibold text-[#0F2942] bg-sky-200 rounded-lg hover:bg-white transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 text-sm font-semibold text-[#09124f] bg-indigo-100 rounded-lg hover:bg-white transition-colors cursor-pointer"
             >
               Book Consultation
             </button>

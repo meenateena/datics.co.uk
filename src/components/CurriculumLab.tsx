@@ -42,11 +42,11 @@ export default function CurriculumLab() {
   };
 
   return (
-    <section id="curriculum" className="bg-[#DCE9F6] border-b border-[#C2D6EB] py-20 lg:py-24">
+    <section id="curriculum" className="bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2] py-20 lg:py-24">
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
-        <div className="w-full mb-10 pb-6 border-b border-[#B8CFE6]">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-2.5">Inside the workshop</p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.08] text-[clamp(1.65rem,3.3vw,3.9rem)] w-full">
+        <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Inside the workshop</p>
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.65rem,3.3vw,3.9rem)] w-full">
             Every concept is taught on real reporting problems
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-slate-700 w-full">
@@ -58,7 +58,7 @@ export default function CurriculumLab() {
         <div
           role="tablist"
           aria-label="Curriculum code examples"
-          className="flex flex-wrap gap-1.5 p-1 bg-white/80 border border-[#C0D4EA] rounded-lg w-fit mb-8"
+          className="flex flex-wrap gap-1.5 p-1 bg-white/85 border border-[#C3CCF0] rounded-lg w-fit mb-8"
         >
           {LAB_SCENARIOS.map((item) => {
             const active = item.id === scenario.id;
@@ -71,8 +71,8 @@ export default function CurriculumLab() {
                 onClick={() => setSelectedScenarioId(item.id)}
                 className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
-                    ? 'bg-[#0F2942] text-white shadow-xs font-semibold'
-                    : 'text-slate-600 hover:text-[#0F2942]'
+                    ? 'bg-[#09124f] text-white shadow-xs font-semibold'
+                    : 'text-slate-600 hover:text-[#09124f]'
                 }`}
               >
                 {item.label}
@@ -82,15 +82,15 @@ export default function CurriculumLab() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Code panel — kept rich dark slate-navy for optimal code readability */}
-          <div className="lg:col-span-6 flex flex-col justify-between bg-[#0F172A] rounded-xl overflow-hidden border border-slate-800 shadow-sm">
+          {/* Code panel — deep indigo-navy matched to brand header */}
+          <div className="lg:col-span-6 flex flex-col justify-between bg-[#09124f] rounded-xl overflow-hidden border border-[#1a2778] shadow-sm">
             <div>
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-slate-800 bg-[#1E293B]/80">
-                <span className="font-mono text-xs text-sky-300">{scenario.codeTitle}</span>
+              <div className="flex items-center justify-between px-5 py-3.5 border-b border-white/10 bg-[#0d1966]">
+                <span className="font-mono text-xs text-indigo-200">{scenario.codeTitle}</span>
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 hover:text-white transition-colors px-2 py-1 rounded hover:bg-white/10 whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200 hover:text-white transition-colors px-2 py-1 rounded hover:bg-white/10 whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -109,17 +109,17 @@ export default function CurriculumLab() {
                 <code>{scenario.code}</code>
               </pre>
             </div>
-            <div className="px-5 sm:px-6 py-4 bg-[#1E293B]/90 border-t border-slate-800">
+            <div className="px-5 sm:px-6 py-4 bg-[#0d1966] border-t border-white/10">
               <p className="text-sm text-slate-200 leading-relaxed">{scenario.keyTakeaway}</p>
-              <p className="text-xs text-sky-300 mt-2">{scenario.formulaNote}</p>
+              <p className="text-xs text-indigo-200 mt-2">{scenario.formulaNote}</p>
             </div>
           </div>
 
           {/* Live filtered output table */}
-          <div className="lg:col-span-6 flex flex-col border border-[#C6D9EC] rounded-xl bg-white p-5 sm:p-6 shadow-xs">
+          <div className="lg:col-span-6 flex flex-col border border-[#C5CEF0] rounded-xl bg-white p-5 sm:p-6 shadow-xs">
             <div className="mb-5">
               <p className="text-xs font-semibold text-slate-600 mb-1">Business question</p>
-              <p className="font-display text-base font-semibold text-[#0F2942]">
+              <p className="font-display text-base font-semibold text-[#09124f]">
                 {scenario.businessQuestion}
               </p>
             </div>
@@ -146,10 +146,10 @@ export default function CurriculumLab() {
                     key={q}
                     type="button"
                     onClick={() => setSelectedQuarter(q)}
-                    className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       selectedQuarter === q
-                        ? 'bg-[#0F2942] text-white font-semibold shadow-xs'
-                        : 'text-slate-600 hover:text-[#0F2942]'
+                        ? 'bg-[#09124f] text-white font-semibold shadow-xs'
+                        : 'text-slate-600 hover:text-[#09124f]'
                     }`}
                   >
                     {q}
@@ -162,19 +162,19 @@ export default function CurriculumLab() {
             <div className="grid grid-cols-3 gap-4 py-5 border-b border-slate-200">
               <div>
                 <p className="text-xs text-slate-600">Filtered revenue</p>
-                <p className="font-mono text-lg font-semibold text-[#0F2942] tabular-nums mt-0.5">
+                <p className="font-mono text-lg font-semibold text-[#09124f] tabular-nums mt-0.5">
                   £{Math.round(totals.revenue / 1000).toLocaleString('en-GB')}k
                 </p>
               </div>
               <div>
                 <p className="text-xs text-slate-600">YoY growth</p>
-                <p className="font-mono text-lg font-semibold text-sky-800 tabular-nums mt-0.5">
+                <p className="font-mono text-lg font-semibold text-[#24389c] tabular-nums mt-0.5">
                   +{totals.yoyPct.toFixed(1)}%
                 </p>
               </div>
               <div>
                 <p className="text-xs text-slate-600">Weighted margin</p>
-                <p className="font-mono text-lg font-semibold text-[#0F2942] tabular-nums mt-0.5">
+                <p className="font-mono text-lg font-semibold text-[#09124f] tabular-nums mt-0.5">
                   {totals.weightedMargin.toFixed(1)}%
                 </p>
               </div>
@@ -202,7 +202,7 @@ export default function CurriculumLab() {
                         <td className="py-2.5 px-2 font-mono text-right tabular-nums whitespace-nowrap">
                           £{row.revenueGbp.toLocaleString('en-GB')}
                         </td>
-                        <td className="py-2.5 px-2 font-mono text-right tabular-nums text-sky-800 font-medium whitespace-nowrap">
+                        <td className="py-2.5 px-2 font-mono text-right tabular-nums text-[#24389c] font-medium whitespace-nowrap">
                           +{yoy.toFixed(1)}%
                         </td>
                         <td className="py-2.5 pl-2 font-mono text-right tabular-nums whitespace-nowrap">

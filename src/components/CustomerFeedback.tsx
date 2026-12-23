@@ -65,7 +65,7 @@ function CompanyLogo({ item }: { item: FeedbackItem }) {
           referrerPolicy="no-referrer"
           className="h-11 w-auto max-w-[170px] object-contain shrink-0"
         />
-        <span className="font-display font-bold text-base tracking-tight text-[#0F2942] truncate">
+        <span className="font-display font-bold text-base tracking-tight text-[#09124f] truncate">
           {item.company}
         </span>
       </div>
@@ -118,13 +118,13 @@ function CompanyLogo({ item }: { item: FeedbackItem }) {
   return (
     <div className="w-full flex-1 flex items-center justify-center gap-3 min-h-[52px]">
       <div
-        className="w-10 h-10 rounded-md bg-[#0F2942] text-sky-200 flex items-center justify-center font-display text-sm font-bold shrink-0"
+        className="w-10 h-10 rounded-md bg-[#09124f] text-indigo-200 flex items-center justify-center font-display text-sm font-bold shrink-0"
         aria-hidden="true"
       >
         {initials || 'CO'}
       </div>
       <div className="leading-tight min-w-0 text-left">
-        <p className="font-display text-base font-extrabold tracking-tight text-[#0F2942] truncate">
+        <p className="font-display text-base font-extrabold tracking-tight text-[#09124f] truncate">
           {item.company}
         </p>
         <p className="text-xs font-medium text-slate-700 truncate">
@@ -250,15 +250,15 @@ export default function CustomerFeedback() {
   return (
     <section
       id="feedback"
-      className="bg-[#D7E8F8] border-b border-[#B9D3EE] py-9 lg:py-11"
+      className="bg-[#E4E8FA] border-b border-[#C7CFF0] py-9 lg:py-11"
     >
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
         {/* Full-width unified section header */}
-        <div className="w-full mb-5 pb-3.5 border-b border-[#B8CFE6]">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#0369A1] mb-1.5">
+        <div className="w-full mb-5 pb-3.5 border-b border-[#BAC4EB]">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-1.5">
             Customer feedback
           </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#0F2942] leading-[1.06] text-[clamp(1.65rem,3vw,3.55rem)] w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.65rem,3vw,3.55rem)] w-full">
             Client testimonial
           </h2>
           <div className="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -268,7 +268,7 @@ export default function CustomerFeedback() {
             <button
               type="button"
               onClick={() => setFormOpen((prev) => !prev)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#0F2942] bg-white rounded-lg shadow-[0_6px_16px_-6px_rgba(15,41,66,0.18)] hover:bg-[#0F2942] hover:text-white transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#09124f] bg-white rounded-lg shadow-[0_6px_16px_-6px_rgba(9,18,79,0.2)] hover:bg-[#09124f] hover:text-white transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {formOpen ? (
                 <>
@@ -289,13 +289,13 @@ export default function CustomerFeedback() {
         {formOpen && (
           <form
             onSubmit={handleSubmit}
-            className="mb-8 bg-white rounded-2xl overflow-hidden shadow-[0_20px_48px_-16px_rgba(15,41,66,0.22)]"
+            className="mb-8 bg-white rounded-2xl overflow-hidden shadow-[0_20px_48px_-16px_rgba(9,18,79,0.22)]"
           >
-            <div className="bg-[#0F2942] px-6 sm:px-8 py-4">
+            <div className="bg-[#09124f] px-6 sm:px-8 py-4">
               <h3 className="font-display text-lg font-bold text-white">
                 Share your feedback
               </h3>
-              <p className="text-xs text-sky-200/90 mt-0.5">
+              <p className="text-xs text-indigo-200/90 mt-0.5">
                 Preview a testimonial card with your company logo in this browser.
               </p>
             </div>
@@ -314,7 +314,7 @@ export default function CustomerFeedback() {
                     placeholder="Alex Morgan"
                     aria-invalid={Boolean(error && !author.trim())}
                     aria-describedby={error ? 'fb-form-error' : undefined}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#283eb0] transition-colors"
                   />
                 </div>
                 <div>
@@ -327,7 +327,7 @@ export default function CustomerFeedback() {
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     placeholder="BI Manager"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#283eb0] transition-colors"
                   />
                 </div>
                 <div>
@@ -342,7 +342,7 @@ export default function CustomerFeedback() {
                     placeholder="Acme Logistics Ltd"
                     aria-invalid={Boolean(error && !company.trim())}
                     aria-describedby={error ? 'fb-form-error' : undefined}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#283eb0] transition-colors"
                   />
                 </div>
                 <div>
@@ -355,7 +355,7 @@ export default function CustomerFeedback() {
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="Birmingham"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#283eb0] transition-colors"
                   />
                 </div>
               </div>
@@ -369,7 +369,7 @@ export default function CustomerFeedback() {
                     id="fb-course"
                     value={course}
                     onChange={(e) => setCourse(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 focus:bg-white focus:border-[#0369A1] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 focus:bg-white focus:border-[#283eb0] transition-colors"
                   >
                     <option>Power BI &amp; DAX Training</option>
                     <option>Microsoft Power BI</option>
@@ -387,7 +387,7 @@ export default function CustomerFeedback() {
                     value={customLogoUrl}
                     onChange={(e) => setCustomLogoUrl(e.target.value)}
                     placeholder="https://example.co.uk/logo.png"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#0369A1] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#283eb0] transition-colors"
                   />
                 </div>
               </div>
@@ -404,7 +404,7 @@ export default function CustomerFeedback() {
                   placeholder="Share what improved for your team after the workshop..."
                   aria-invalid={Boolean(error && !quote.trim())}
                   aria-describedby={error ? 'fb-form-error' : undefined}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F4F8FD] border border-[#CFE0F2] rounded-lg text-slate-900 placeholder:text-slate-600 resize-y focus:bg-white focus:border-[#0369A1] transition-colors"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 resize-y focus:bg-white focus:border-[#283eb0] transition-colors"
                 />
               </div>
 
@@ -422,13 +422,13 @@ export default function CustomerFeedback() {
                     setFormOpen(false);
                     setError('');
                   }}
-                  className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-[#0F2942] transition-colors cursor-pointer"
+                  className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-[#09124f] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#0F2942] rounded-lg hover:bg-[#0369A1] transition-colors cursor-pointer shadow-sm"
+                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors cursor-pointer shadow-sm"
                 >
                   Post Feedback
                 </button>
@@ -453,7 +453,7 @@ export default function CustomerFeedback() {
             type="button"
             onClick={handlePrev}
             aria-label="Previous feedback"
-            className="hidden sm:flex w-12 h-12 rounded-full bg-[#0F2942] text-white hover:bg-[#0369A1] items-center justify-center shrink-0 shadow-[0_12px_26px_-8px_rgba(15,41,66,0.4)] hover:-translate-x-0.5 active:scale-95 transition-all duration-150 cursor-pointer"
+            className="hidden sm:flex w-12 h-12 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] items-center justify-center shrink-0 shadow-[0_12px_26px_-8px_rgba(9,18,79,0.4)] hover:-translate-x-0.5 active:scale-95 transition-all duration-150 cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -475,31 +475,31 @@ export default function CustomerFeedback() {
                     className="flex"
                     style={{ width: `${100 / items.length}%` }}
                   >
-                    <article className="w-full h-full flex flex-col rounded-2xl overflow-hidden bg-white shadow-[0_20px_48px_-16px_rgba(15,41,66,0.26)]">
+                    <article className="w-full h-full flex flex-col rounded-2xl overflow-hidden bg-white shadow-[0_20px_48px_-16px_rgba(9,18,79,0.24)]">
                       {/* Crisp top accent edge */}
                       <div
-                        className="h-1 w-full bg-gradient-to-r from-[#0F2942] via-[#0369A1] to-[#38BDF8]"
+                        className="h-1 w-full bg-gradient-to-r from-[#09124f] via-[#283eb0] to-[#6366f1]"
                         aria-hidden="true"
                       />
 
                       <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
-                        {/* Left attribution panel on soft blue so transparent PNG logos sit cleanly with no box */}
-                        <div className="lg:col-span-3 bg-[#EDF4FC] border-b lg:border-b-0 lg:border-r border-[#D2E2F3] px-5 py-4 flex flex-col items-center text-center">
+                        {/* Left attribution panel on soft indigo so transparent PNG logos sit cleanly with no box */}
+                        <div className="lg:col-span-3 bg-[#EEF1FD] border-b lg:border-b-0 lg:border-r border-[#CFD6F0] px-5 py-4 flex flex-col items-center text-center">
                           <CompanyLogo item={item} />
 
                           <div className="w-full mt-4">
-                            <p className="font-display text-base font-bold tracking-[-0.02em] text-[#0F2942] leading-tight">
+                            <p className="font-display text-base font-bold tracking-[-0.02em] text-[#09124f] leading-tight">
                               {item.author}
                             </p>
                             <p className="text-xs font-medium text-slate-700 mt-1 leading-snug">
                               {item.role}
                             </p>
-                            <p className="text-xs font-semibold text-[#0369A1] mt-0.5">
+                            <p className="text-xs font-semibold text-[#24389c] mt-0.5">
                               {item.location}
                             </p>
                           </div>
 
-                          <div className="w-full mt-3 pt-2 border-t border-[#D2E2F3] flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-xs font-medium text-slate-700">
+                          <div className="w-full mt-3 pt-2 border-t border-[#CFD6F0] flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-xs font-medium text-slate-700">
                             <span>{item.course}</span>
                             {item.date && (
                               <>
@@ -515,7 +515,7 @@ export default function CustomerFeedback() {
                         {/* Right Editorial Quote Panel */}
                         <div className="lg:col-span-9 bg-white flex flex-col justify-between relative">
                           <div className="px-6 sm:px-9 lg:px-11 py-5 flex-1 flex flex-col items-center justify-center text-center gap-4">
-                            <blockquote className="font-display text-[15.5px] sm:text-[17px] lg:text-[18px] leading-[1.48] tracking-[-0.012em] font-semibold text-[#0F2942] max-w-[78ch] [text-wrap:balance]">
+                            <blockquote className="font-display text-[15.5px] sm:text-[17px] lg:text-[18px] leading-[1.48] tracking-[-0.012em] font-semibold text-[#09124f] max-w-[78ch] [text-wrap:balance]">
                               “{item.quote}”
                             </blockquote>
 
@@ -525,7 +525,7 @@ export default function CustomerFeedback() {
                                 type="button"
                                 onClick={handlePrev}
                                 aria-label="Previous feedback"
-                                className="w-9 h-9 rounded-full bg-[#0F2942] text-white hover:bg-[#0369A1] flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-9 h-9 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-colors cursor-pointer"
                               >
                                 <ChevronLeft className="w-4 h-4" />
                               </button>
@@ -533,7 +533,7 @@ export default function CustomerFeedback() {
                                 type="button"
                                 onClick={handleNext}
                                 aria-label="Next feedback"
-                                className="w-9 h-9 rounded-full bg-[#0F2942] text-white hover:bg-[#0369A1] flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-9 h-9 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-colors cursor-pointer"
                               >
                                 <ChevronRight className="w-4 h-4" />
                               </button>
@@ -541,11 +541,11 @@ export default function CustomerFeedback() {
                           </div>
 
                           {/* Subtle bottom progress track synced with 6s auto-advance */}
-                          <div className="h-[3px] w-full bg-[#EBF3FB]" aria-hidden="true">
+                          <div className="h-[3px] w-full bg-[#ECEFFD]" aria-hidden="true">
                             {isActive && !formOpen && (
                               <div
                                 key={`${item.id}-${currentIndex}`}
-                                className="h-full w-full bg-gradient-to-r from-[#0F2942] via-[#0369A1] to-[#38BDF8] animate-feedback-progress"
+                                className="h-full w-full bg-gradient-to-r from-[#09124f] via-[#283eb0] to-[#6366f1] animate-feedback-progress"
                                 style={{
                                   animationPlayState: isPaused ? 'paused' : 'running',
                                 }}
@@ -566,7 +566,7 @@ export default function CustomerFeedback() {
             type="button"
             onClick={handleNext}
             aria-label="Next feedback"
-            className="hidden sm:flex w-12 h-12 rounded-full bg-[#0F2942] text-white hover:bg-[#0369A1] items-center justify-center shrink-0 shadow-[0_12px_26px_-8px_rgba(15,41,66,0.4)] hover:translate-x-0.5 active:scale-95 transition-all duration-150 cursor-pointer"
+            className="hidden sm:flex w-12 h-12 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] items-center justify-center shrink-0 shadow-[0_12px_26px_-8px_rgba(9,18,79,0.4)] hover:translate-x-0.5 active:scale-95 transition-all duration-150 cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

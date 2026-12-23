@@ -1,3 +1,13 @@
+export const DEFAULT_FORMSPREE_ENDPOINT = 'https://formspree.io/f/meakpeon';
+
+export function getFormspreeEndpoint(): string {
+  const raw = (import.meta.env.VITE_FORMSPREE_ENDPOINT as string | undefined)?.trim() || '';
+  if (raw.startsWith('https://formspree.io/')) {
+    return raw;
+  }
+  return DEFAULT_FORMSPREE_ENDPOINT;
+}
+
 export type TrackCategory = 'all' | 'power-bi' | 'sql' | 'team';
 
 export interface SyllabusDay {
