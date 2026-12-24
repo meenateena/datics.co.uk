@@ -63,7 +63,7 @@ export default function Navbar({
           }}
           className="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Datics<span className="text-indigo-200">.co.uk</span>
+          Datics<span className="text-[#E7C77A]">.co.uk</span>
         </button>
 
         {/* Right-aligned menu links + Training button */}
@@ -77,7 +77,7 @@ export default function Navbar({
                 key={`${link.page}-${link.label}`}
                 type="button"
                 onClick={() => handleLinkClick(link)}
-                className="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-indigo-200 cursor-pointer"
+                className="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#E7C77A] cursor-pointer"
               >
                 {link.label}
               </button>
@@ -90,8 +90,8 @@ export default function Navbar({
             aria-current={currentPage === 'training' ? 'page' : undefined}
             className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               currentPage === 'training'
-                ? 'bg-white/18 border-indigo-200 text-white shadow-xs'
-                : 'bg-transparent border-indigo-200/60 text-white hover:bg-white/10 hover:border-indigo-100'
+                ? 'bg-[#E7C77A] border-[#E7C77A] text-[#09124f] shadow-xs'
+                : 'bg-transparent border-[#E7C77A]/70 text-white hover:bg-[#E7C77A] hover:border-[#E7C77A] hover:text-[#09124f]'
             }`}
           >
             <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -119,7 +119,7 @@ export default function Navbar({
               key={`${link.page}-${link.label}`}
               type="button"
               onClick={() => handleLinkClick(link)}
-              className="w-full text-left block py-2.5 text-sm font-medium text-slate-100 hover:text-indigo-200 border-b border-white/10 last:border-b-0 cursor-pointer"
+              className="w-full text-left block py-2.5 text-sm font-medium text-slate-100 hover:text-[#E7C77A] border-b border-white/10 last:border-b-0 cursor-pointer"
             >
               {link.label}
             </button>
@@ -134,8 +134,8 @@ export default function Navbar({
               aria-current={currentPage === 'training' ? 'page' : undefined}
               className={`w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold rounded-lg border transition-colors cursor-pointer ${
                 currentPage === 'training'
-                  ? 'bg-white/18 border-indigo-200 text-white'
-                  : 'bg-transparent border-indigo-200/60 text-white hover:bg-white/10'
+                  ? 'bg-[#E7C77A] border-[#E7C77A] text-[#09124f]'
+                  : 'bg-transparent border-[#E7C77A]/70 text-white hover:bg-[#E7C77A] hover:border-[#E7C77A] hover:text-[#09124f]'
               }`}
             >
               <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />

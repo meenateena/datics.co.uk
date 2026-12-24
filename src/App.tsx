@@ -380,7 +380,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => navigateToHome('services')}
-                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-[#09124f] bg-indigo-200 hover:bg-white rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-[#09124f] bg-[#E7C77A] hover:bg-[#f2da9a] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
                   >
                     <span>Explore Services</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -397,7 +397,7 @@ export default function App() {
                 {/* Grounded Credentials Row */}
                 <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-5">
                   <div>
-                    <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-indigo-200">
+                    <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#E7C77A]">
                       12+
                     </p>
                     <p className="text-xs text-slate-200 mt-0.5">
@@ -405,7 +405,7 @@ export default function App() {
                     </p>
                   </div>
                   <div>
-                    <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-indigo-200">
+                    <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#E7C77A]">
                       10+
                     </p>
                     <p className="text-xs text-slate-200 mt-0.5">
@@ -413,7 +413,7 @@ export default function App() {
                     </p>
                   </div>
                   <div>
-                    <p className="font-display text-2xl sm:text-3xl font-bold text-indigo-200">
+                    <p className="font-display text-2xl sm:text-3xl font-bold text-[#E7C77A]">
                       End-to-End
                     </p>
                     <p className="text-xs text-slate-200 mt-0.5">
@@ -437,7 +437,7 @@ export default function App() {
                       key={item.title}
                       className="group bg-white/75 border border-[#C4CCF0] rounded-xl px-4 py-3.5 hover:bg-white hover:border-[#283eb0]/60 hover:shadow-xs transition-all flex items-center gap-3.5"
                     >
-                      <span className="w-11 h-11 rounded-xl bg-[#09124f] text-indigo-100 group-hover:bg-[#24389c] transition-colors flex items-center justify-center shrink-0 shadow-2xs">
+                      <span className="w-11 h-11 rounded-xl bg-[#09124f] text-[#E7C77A] group-hover:bg-[#24389c] transition-colors flex items-center justify-center shrink-0 shadow-2xs">
                         <Icon className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
@@ -465,13 +465,13 @@ export default function App() {
                     return (
                       <div
                         key={item.title}
-                        className="bg-transparent border-2 border-[#09124f] rounded-lg px-2.5 py-2.5 text-center flex flex-col items-center justify-center shadow-2xs"
+                        className="bg-[#09124f] border border-[#E7C77A]/45 rounded-lg px-2.5 py-3 text-center flex flex-col items-center justify-center shadow-xs"
                       >
-                        <Icon className="w-5 h-5 text-[#006600] mb-1 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                        <span className="font-display text-[13.5px] xl:text-sm font-extrabold tracking-tight text-[#006600] leading-tight">
+                        <Icon className="w-5 h-5 text-[#E7C77A] mb-1.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                        <span className="font-display text-[13.5px] xl:text-sm font-extrabold tracking-tight text-[#E7C77A] leading-tight">
                           {item.title}
                         </span>
-                        <p className="text-[11px] font-semibold text-slate-700 leading-snug mt-0.5">
+                        <p className="text-[11px] font-medium text-slate-200 leading-snug mt-0.5">
                           {item.subtitle}
                         </p>
                       </div>
@@ -567,7 +567,7 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
             <div className="md:col-span-5">
               <p className="font-display text-xl font-bold text-white tracking-tight">
-                Datics<span className="text-indigo-200">.co.uk</span>
+                Datics<span className="text-[#E7C77A]">.co.uk</span>
               </p>
               <p className="text-sm text-slate-300 mt-3 max-w-sm leading-relaxed">
                 Independent Power BI, SQL Server, and Microsoft Fabric training for UK organisations. Practical workshops delivered on-site and live online.
@@ -577,22 +577,22 @@ export default function App() {
             <div className="md:col-span-3">
               <p className="text-xs font-semibold text-white mb-3">Programmes</p>
               <ul className="space-y-2 text-sm text-slate-300">
-                <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-indigo-200 transition-colors cursor-pointer">Power BI Courses</button></li>
-                <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-indigo-200 transition-colors cursor-pointer">DAX Courses</button></li>
-                <li><button type="button" onClick={() => navigateToTraining('teams')} className="hover:text-indigo-200 transition-colors cursor-pointer">Bespoke Power BI Training</button></li>
-                <li><button type="button" onClick={() => navigateToTraining('schedule')} className="hover:text-indigo-200 transition-colors cursor-pointer">Public Cohort Dates</button></li>
-                <li><button type="button" onClick={() => navigateToHome('case-studies')} className="hover:text-indigo-200 transition-colors cursor-pointer">Case Studies</button></li>
-                <li><button type="button" onClick={() => navigateToHome('consultant')} className="hover:text-indigo-200 transition-colors cursor-pointer">Senior Power BI Consultant</button></li>
-                <li><button type="button" onClick={() => navigateToHome('blogs')} className="hover:text-indigo-200 transition-colors cursor-pointer">Blogs &amp; Guides</button></li>
-                <li><button type="button" onClick={() => navigateToHome('forum')} className="hover:text-indigo-200 transition-colors cursor-pointer">Community Forum</button></li>
+                <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Power BI Courses</button></li>
+                <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">DAX Courses</button></li>
+                <li><button type="button" onClick={() => navigateToTraining('teams')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Bespoke Power BI Training</button></li>
+                <li><button type="button" onClick={() => navigateToTraining('schedule')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Public Cohort Dates</button></li>
+                <li><button type="button" onClick={() => navigateToHome('case-studies')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Case Studies</button></li>
+                <li><button type="button" onClick={() => navigateToHome('consultant')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Senior Power BI Consultant</button></li>
+                <li><button type="button" onClick={() => navigateToHome('blogs')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Blogs &amp; Guides</button></li>
+                <li><button type="button" onClick={() => navigateToHome('forum')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Community Forum</button></li>
               </ul>
             </div>
 
             <div className="md:col-span-4">
               <p className="text-xs font-semibold text-white mb-3">Contact</p>
               <ul className="space-y-2 text-sm text-slate-300">
-                <li><a href="mailto:info@datics.co.uk" className="hover:text-indigo-200 transition-colors">info@datics.co.uk</a></li>
-                <li><a href="tel:07519084587" className="font-mono tabular-nums hover:text-indigo-200 transition-colors">07519084587</a></li>
+                <li><a href="mailto:info@datics.co.uk" className="hover:text-[#E7C77A] transition-colors">info@datics.co.uk</a></li>
+                <li><a href="tel:07519084587" className="font-mono tabular-nums hover:text-[#E7C77A] transition-colors">07519084587</a></li>
                 <li>On-Site &amp; Live Online (Teams &amp; Zoom)</li>
               </ul>
             </div>

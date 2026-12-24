@@ -929,7 +929,7 @@ export default function CaseStudiesSection({
                 <a
                   href={PDF_PATH}
                   download="Datics_Analytics_Excel_to_Power_BI_Case_Study.pdf"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white border border-indigo-200/60 hover:bg-white/10 rounded-lg transition-colors whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white border border-[#E7C77A]/65 hover:bg-[#E7C77A]/12 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   <span>Download PDF</span>
@@ -937,7 +937,7 @@ export default function CaseStudiesSection({
                 <button
                   type="button"
                   onClick={onDiscussProject}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-[#09124f] bg-indigo-100 hover:bg-white rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-[#09124f] bg-[#E7C77A] hover:bg-[#f2da9a] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>Discuss Your Project</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
