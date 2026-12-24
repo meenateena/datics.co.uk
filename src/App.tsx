@@ -18,8 +18,11 @@ import {
   Workflow,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
+import HeroDataNetworkCanvas from './components/HeroDataNetworkCanvas';
+import HeroAnalyticsPreview from './components/HeroAnalyticsPreview';
 import TrainingPage from './components/TrainingPage';
 import SyllabusDrawer from './components/SyllabusDrawer';
+import CaseStudiesSection from './components/CaseStudiesSection';
 import ClientsSection from './components/ClientsSection';
 import CustomerFeedback from './components/CustomerFeedback';
 import BlogSection from './components/BlogSection';
@@ -344,87 +347,139 @@ export default function App() {
           />
         ) : (
           <>
-        {/* First section: Transform Your Data. Automate Your Reporting. Empower Your Business. */}
-        <section id="about" className="bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] text-slate-900 border-b border-[#D1D8F2]">
-          <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 py-12 lg:py-16 space-y-8">
-            {/* Full-width Transform Your Data. Automate Your Reporting. Empower Your Business. */}
-            <div className="w-full space-y-4">
-              <div>
-                <h1 className="font-display font-extrabold tracking-[-0.035em] text-[#09124f] leading-[1.12] text-[clamp(1.35rem,2.3vw,2.75rem)] lg:whitespace-nowrap w-full">
-                  Transform Your Data. Automate Your Reporting. Empower Your Business.
+        {/* First section: Animated Dark-Navy Data Network Hero + Capabilities & Why Datics */}
+        <section id="about" className="border-b border-[#D1D8F2]">
+          {/* Animated Deep Navy Hero: Blended Holographic Analytics Visual + Full-Width Moving Data Points */}
+          <div className="relative overflow-hidden bg-gradient-to-br from-[#09124f] via-[#0c1a5c] to-[#07103b] text-white">
+            {/* Layer 1: Seamless unboxed holographic analytics visual feathered on the right */}
+            <HeroAnalyticsPreview />
+
+            {/* Layer 2: Full-width moving & dynamically connecting Datics indigo-200 data points weaving through the scene */}
+            <HeroDataNetworkCanvas />
+
+            {/* Gentle left readability scrim keeping white typography crisp while data points shine across full width */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09124f]/78 via-[#09124f]/32 to-transparent"
+            />
+
+            <div className="relative z-10 pointer-events-none w-full px-6 md:px-10 lg:px-14 xl:px-16 py-16 sm:py-20 lg:py-24">
+              <div className="max-w-2xl">
+                <h1 className="font-display font-extrabold tracking-[-0.03em] text-white leading-[1.08] text-4xl sm:text-5xl lg:text-[54px] drop-shadow-[0_2px_14px_rgba(4,9,38,0.6)]">
+                  Transform Your Data.
+                  <br />
+                  Automate Your Reporting.
+                  <br />
+                  Empower Your Business.
                 </h1>
-              </div>
 
-              <p className="text-[16px] leading-relaxed text-slate-700 w-full">
-                Datics Analytics Ltd is a UK-based data and analytics consultancy specialising in Power BI, Microsoft Fabric, Azure and Databricks.
-              </p>
+                <p className="mt-6 text-[15.5px] sm:text-base leading-relaxed text-slate-100/95 max-w-xl drop-shadow-[0_1px_8px_rgba(4,9,38,0.55)]">
+                  Datics Analytics Ltd is a UK-based data and analytics consultancy specialising in Power BI, Microsoft Fabric, Azure and Databricks. We help organisations eliminate manual reporting, modernise legacy systems, automate data processes and build scalable analytics solutions that drive business growth.
+                </p>
 
-              <p className="text-[15.5px] font-medium leading-relaxed text-[#09124f] border-l-4 border-[#283eb0] pl-4 py-0.5 w-full">
-                We help organisations eliminate manual reporting, modernise legacy systems, automate data processes and build scalable analytics solutions that drive business growth.
-              </p>
-            </div>
-
-            {/* 8 capability tiles in a compact icon-led 4x2 grid */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              {CONSULTANCY_CAPABILITIES.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={item.title}
-                    className="group bg-white/75 border border-[#C4CCF0] rounded-xl px-4 py-3.5 hover:bg-white hover:border-[#283eb0]/60 hover:shadow-xs transition-all flex items-center gap-3.5"
+                <div className="mt-8 flex flex-wrap items-center gap-3.5 pointer-events-auto">
+                  <button
+                    type="button"
+                    onClick={() => navigateToHome('services')}
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-[#09124f] bg-indigo-200 hover:bg-white rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
                   >
-                    <span className="w-11 h-11 rounded-xl bg-[#09124f] text-indigo-100 group-hover:bg-[#24389c] transition-colors flex items-center justify-center shrink-0 shadow-2xs">
-                      <Icon className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0">
-                      <h2 className="font-display text-[13.5px] sm:text-sm font-bold text-[#09124f] tracking-tight leading-snug">
-                        {item.title}
-                      </h2>
-                      <p className="text-xs text-slate-600 leading-snug mt-0.5">
-                        {item.tagline}
-                      </p>
-                    </div>
+                    <span>Explore Services</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConsultationModalOpen(true)}
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-white/8 hover:bg-white/16 border border-white/30 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer backdrop-blur-[2px]"
+                  >
+                    <span>Book a Consultation</span>
+                  </button>
+                </div>
+
+                {/* Grounded Credentials Row */}
+                <div className="mt-10 pt-7 border-t border-white/15 flex flex-wrap items-center gap-x-10 gap-y-5">
+                  <div>
+                    <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-indigo-200">
+                      12+
+                    </p>
+                    <p className="text-xs text-slate-200 mt-0.5">
+                      Years Enterprise Experience
+                    </p>
                   </div>
-                );
-              })}
+                  <div>
+                    <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-indigo-200">
+                      10+
+                    </p>
+                    <p className="text-xs text-slate-200 mt-0.5">
+                      UK Enterprise Clients
+                    </p>
+                  </div>
+                  <div>
+                    <p className="font-display text-2xl sm:text-3xl font-bold text-indigo-200">
+                      End-to-End
+                    </p>
+                    <p className="text-xs text-slate-200 mt-0.5">
+                      Strategy to Implementation
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
+          </div>
 
-            {/* Why Datics Analytics? compact icon-led boxes */}
-            <div className="w-full pt-5 border-t border-[#CFD6F0]">
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#09124f] tracking-[-0.025em] mb-4">
-                Why Datics Analytics Ltd?
-              </h2>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-                {WHY_DATICS_ITEMS.map((item) => {
+          {/* Core Capabilities & Why Datics Analytics Ltd? Band */}
+          <div className="bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] text-slate-900">
+            <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 py-12 lg:py-14 space-y-8">
+              {/* 8 capability tiles in a compact icon-led 4x2 grid */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                {CONSULTANCY_CAPABILITIES.map((item) => {
                   const Icon = item.icon;
                   return (
                     <div
                       key={item.title}
-                      className="bg-transparent border-2 border-[#09124f] rounded-lg px-2.5 py-2.5 text-center flex flex-col items-center justify-center shadow-2xs"
+                      className="group bg-white/75 border border-[#C4CCF0] rounded-xl px-4 py-3.5 hover:bg-white hover:border-[#283eb0]/60 hover:shadow-xs transition-all flex items-center gap-3.5"
                     >
-                      <Icon className="w-5 h-5 text-[#006600] mb-1 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                      <span className="font-display text-[13.5px] xl:text-sm font-extrabold tracking-tight text-[#006600] leading-tight">
-                        {item.title}
+                      <span className="w-11 h-11 rounded-xl bg-[#09124f] text-indigo-100 group-hover:bg-[#24389c] transition-colors flex items-center justify-center shrink-0 shadow-2xs">
+                        <Icon className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
                       </span>
-                      <p className="text-[11px] font-semibold text-slate-700 leading-snug mt-0.5">
-                        {item.subtitle}
-                      </p>
+                      <div className="min-w-0">
+                        <h2 className="font-display text-[13.5px] sm:text-sm font-bold text-[#09124f] tracking-tight leading-snug">
+                          {item.title}
+                        </h2>
+                        <p className="text-xs text-slate-600 leading-snug mt-0.5">
+                          {item.tagline}
+                        </p>
+                      </div>
                     </div>
                   );
                 })}
               </div>
-            </div>
 
-            <div>
-              <button
-                type="button"
-                onClick={() => setConsultationModalOpen(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
-              >
-                <span>Book a Consultation</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              {/* Why Datics Analytics? compact icon-led boxes */}
+              <div className="w-full pt-5 border-t border-[#CFD6F0]">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#09124f] tracking-[-0.025em] mb-4">
+                  Why Datics Analytics Ltd?
+                </h2>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                  {WHY_DATICS_ITEMS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <div
+                        key={item.title}
+                        className="bg-transparent border-2 border-[#09124f] rounded-lg px-2.5 py-2.5 text-center flex flex-col items-center justify-center shadow-2xs"
+                      >
+                        <Icon className="w-5 h-5 text-[#006600] mb-1 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                        <span className="font-display text-[13.5px] xl:text-sm font-extrabold tracking-tight text-[#006600] leading-tight">
+                          {item.title}
+                        </span>
+                        <p className="text-[11px] font-semibold text-slate-700 leading-snug mt-0.5">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -471,6 +526,11 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* Case Studies Section */}
+        <CaseStudiesSection
+          onDiscussProject={() => setConsultationModalOpen(true)}
+        />
 
         {/* Clients We Have Worked With Section */}
         <ClientsSection />
@@ -522,6 +582,7 @@ export default function App() {
                 <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-indigo-200 transition-colors cursor-pointer">DAX Courses</button></li>
                 <li><button type="button" onClick={() => navigateToTraining('teams')} className="hover:text-indigo-200 transition-colors cursor-pointer">Bespoke Power BI Training</button></li>
                 <li><button type="button" onClick={() => navigateToTraining('schedule')} className="hover:text-indigo-200 transition-colors cursor-pointer">Public Cohort Dates</button></li>
+                <li><button type="button" onClick={() => navigateToHome('case-studies')} className="hover:text-indigo-200 transition-colors cursor-pointer">Case Studies</button></li>
                 <li><button type="button" onClick={() => navigateToHome('consultant')} className="hover:text-indigo-200 transition-colors cursor-pointer">Senior Power BI Consultant</button></li>
                 <li><button type="button" onClick={() => navigateToHome('blogs')} className="hover:text-indigo-200 transition-colors cursor-pointer">Blogs &amp; Guides</button></li>
                 <li><button type="button" onClick={() => navigateToHome('forum')} className="hover:text-indigo-200 transition-colors cursor-pointer">Community Forum</button></li>

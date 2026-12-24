@@ -17,6 +17,7 @@ interface NavItem {
 const HOME_NAV_LINKS: NavItem[] = [
   { label: 'About', page: 'home', sectionId: 'about' },
   { label: 'Services', page: 'home', sectionId: 'services' },
+  { label: 'Case Studies', page: 'home', sectionId: 'case-studies' },
   { label: 'Clients', page: 'home', sectionId: 'clients' },
   { label: 'Testimonials', page: 'home', sectionId: 'feedback' },
   { label: 'Blogs', page: 'home', sectionId: 'blogs' },
@@ -54,7 +55,7 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#09124f] border-b border-white/15 shadow-sm">
-      <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 h-16 flex items-center justify-between gap-4 lg:gap-6">
+      <div className="w-full px-5 md:px-8 lg:px-8 xl:px-14 h-16 flex items-center justify-between gap-3 lg:gap-4">
         {/* Zone 1: Single text element wordmark */}
         <button
           type="button"
@@ -70,7 +71,7 @@ export default function Navbar({
         {/* Zone 2: concise single-line text links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-slate-200"
+          className="hidden lg:flex items-center gap-3 xl:gap-4.5 text-[13px] xl:text-sm font-medium text-slate-200"
         >
           {navLinks.map((link) => (
             <button
