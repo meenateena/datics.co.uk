@@ -215,7 +215,7 @@ export default function ClientsSection() {
       id="clients"
       className="bg-white border-b border-[#D1D8F2] py-14 lg:py-16 overflow-hidden"
     >
-      <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 mb-8">
+      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 mb-8">
         <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#D1D8F2]">
           <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,2.8vw,3.15rem)]">
             Clients we have worked with
@@ -244,37 +244,38 @@ export default function ClientsSection() {
       </div>
 
       {/* Horizontal Scrollable Track */}
-      <div
-        className="relative w-full"
-        onPointerEnter={(e) => {
-          if (e.pointerType === 'mouse') {
-            isMouseHoverRef.current = true;
-          }
-        }}
-        onPointerLeave={(e) => {
-          if (e.pointerType === 'mouse') {
-            isMouseHoverRef.current = false;
-          }
-        }}
-      >
-        <div className="absolute left-0 inset-y-0 w-8 sm:w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 inset-y-0 w-8 sm:w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-
+      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
         <div
-          ref={scrollRef}
-          onTouchStart={() => {
-            isTouchingRef.current = true;
+          className="relative"
+          onPointerEnter={(e) => {
+            if (e.pointerType === 'mouse') {
+              isMouseHoverRef.current = true;
+            }
           }}
-          onTouchEnd={() => {
-            isTouchingRef.current = false;
-            pauseTemporarily(2000);
+          onPointerLeave={(e) => {
+            if (e.pointerType === 'mouse') {
+              isMouseHoverRef.current = false;
+            }
           }}
-          onTouchCancel={() => {
-            isTouchingRef.current = false;
-            pauseTemporarily(1500);
-          }}
-          onWheel={() => pauseTemporarily(1800)}
-          className="flex gap-4 sm:gap-6 overflow-x-auto px-6 md:px-10 lg:px-14 xl:px-16 py-3 select-none [&::-webkit-scrollbar]:hidden"
+        >
+          <div className="absolute left-0 inset-y-0 w-8 sm:w-16 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 inset-y-0 w-8 sm:w-16 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+
+          <div
+            ref={scrollRef}
+            onTouchStart={() => {
+              isTouchingRef.current = true;
+            }}
+            onTouchEnd={() => {
+              isTouchingRef.current = false;
+              pauseTemporarily(2000);
+            }}
+            onTouchCancel={() => {
+              isTouchingRef.current = false;
+              pauseTemporarily(1500);
+            }}
+            onWheel={() => pauseTemporarily(1800)}
+            className="flex gap-4 sm:gap-6 overflow-x-auto py-3 select-none [&::-webkit-scrollbar]:hidden"
           style={{
             scrollbarWidth: 'none',
             msOverflowStyle: 'none',
@@ -309,6 +310,7 @@ export default function ClientsSection() {
               </p>
             </div>
           ))}
+          </div>
         </div>
       </div>
     </section>

@@ -66,7 +66,7 @@ export default function TrainingPage({
     <>
       {/* Training workshops hero section */}
       <section id="training" className="bg-[#E4E8FA] border-b border-[#C7CFF0]">
-        <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 pt-8 pb-14 lg:pt-10 lg:pb-20">
+        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 pt-8 pb-14 lg:pt-10 lg:pb-20">
           <div className="mb-6">
             <button
               type="button"
@@ -259,7 +259,7 @@ export default function TrainingPage({
         id="courses"
         className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]"
       >
-        <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
+        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
           <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">
               Training catalogue
@@ -407,7 +407,7 @@ export default function TrainingPage({
 
       {/* Corporate Team Training */}
       <section id="teams" className="py-20 lg:py-24 bg-[#E4E8FA] border-b border-[#C7CFF0]">
-        <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
+        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
           <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">
               Private team delivery
@@ -481,7 +481,7 @@ export default function TrainingPage({
         id="schedule"
         className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]"
       >
-        <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
+        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
           <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">
               Public schedule

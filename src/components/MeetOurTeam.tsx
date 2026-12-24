@@ -19,12 +19,12 @@ const CONSULTANT_BULLETS = [
 export default function MeetOurTeam({ onBookConsultation }: MeetOurTeamProps) {
   return (
     <section id="consultant" className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
-      <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
+      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
         <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
           <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.5rem)] w-full">
             Meet our Senior Power BI Consultant
           </h2>
-          <p className="mt-3 text-[16.5px] leading-relaxed text-slate-700 w-full lg:whitespace-nowrap">
+          <p className="mt-3 text-[16.5px] leading-relaxed text-slate-700 w-full xl:whitespace-nowrap">
             Work directly with our lead practitioner to design, modernise, and scale your organisation’s reporting architecture.
           </p>
         </div>

@@ -253,7 +253,7 @@ export default function BlogSection() {
       id="blogs"
       className="py-16 lg:py-20 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]"
     >
-      <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
+      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
         {/* Full-width unified section header */}
         <div className="w-full mb-9 pb-5 border-b border-[#BAC4EB]">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2">

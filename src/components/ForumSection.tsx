@@ -186,7 +186,7 @@ export default function ForumSection() {
       id="forum"
       className="py-16 lg:py-20 bg-[#E4E8FA] border-b border-[#C7CFF0]"
     >
-      <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
+      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
         {/* Full-width unified section header */}
         <div className="w-full mb-9 pb-5 border-b border-[#BAC4EB]">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2">

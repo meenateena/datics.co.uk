@@ -329,7 +329,6 @@ export default function App() {
         currentPage={currentPage}
         onNavigateHome={navigateToHome}
         onNavigateTraining={navigateToTraining}
-        onBookConsultation={() => setConsultationModalOpen(true)}
       />
 
       <main className="flex-1">
@@ -349,21 +348,21 @@ export default function App() {
           <>
         {/* First section: Animated Dark-Navy Data Network Hero + Capabilities & Why Datics */}
         <section id="about" className="border-b border-[#D1D8F2]">
-          {/* Animated Deep Navy Hero: Blended Holographic Analytics Visual + Full-Width Moving Data Points */}
-          <div className="relative overflow-hidden bg-gradient-to-br from-[#09124f] via-[#0c1a5c] to-[#07103b] text-white">
-            {/* Layer 1: Seamless unboxed holographic analytics visual feathered on the right */}
+          {/* Animated Deep Navy Hero: Seamlessly Unified Midnight-Navy Backdrop + Moving Data Points */}
+          <div className="relative overflow-hidden bg-[#071336] text-white">
+            {/* Layer 1: Seamless unboxed holographic analytics visual color-matched & feathered on the right */}
             <HeroAnalyticsPreview />
 
             {/* Layer 2: Full-width moving & dynamically connecting Datics indigo-200 data points weaving through the scene */}
             <HeroDataNetworkCanvas />
 
-            {/* Gentle left readability scrim keeping white typography crisp while data points shine across full width */}
+            {/* Subtle left readability scrim in the exact same #071336 tone so left and right blend invisibly */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09124f]/78 via-[#09124f]/32 to-transparent"
+              className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[56%] bg-gradient-to-r from-[#071336]/95 via-[#071336]/68 to-transparent"
             />
 
-            <div className="relative z-10 pointer-events-none w-full px-6 md:px-10 lg:px-14 xl:px-16 py-16 sm:py-20 lg:py-24">
+            <div className="relative z-10 pointer-events-none max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
               <div className="max-w-2xl">
                 <h1 className="font-display font-extrabold tracking-[-0.03em] text-white leading-[1.08] text-4xl sm:text-5xl lg:text-[54px] drop-shadow-[0_2px_14px_rgba(4,9,38,0.6)]">
                   Transform Your Data.
@@ -396,7 +395,7 @@ export default function App() {
                 </div>
 
                 {/* Grounded Credentials Row */}
-                <div className="mt-10 pt-7 border-t border-white/15 flex flex-wrap items-center gap-x-10 gap-y-5">
+                <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-5">
                   <div>
                     <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-indigo-200">
                       12+
@@ -428,7 +427,7 @@ export default function App() {
 
           {/* Core Capabilities & Why Datics Analytics Ltd? Band */}
           <div className="bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] text-slate-900">
-            <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 py-12 lg:py-14 space-y-8">
+            <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 py-12 lg:py-14 space-y-8">
               {/* 8 capability tiles in a compact icon-led 4x2 grid */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 {CONSULTANCY_CAPABILITIES.map((item) => {
@@ -486,12 +485,12 @@ export default function App() {
 
         {/* Our Data & Analytics Services section */}
         <section id="services" className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
-          <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
+          <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
             <div className="w-full mb-12 pb-6 border-b border-[#BAC4EB]">
               <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.5rem)] w-full">
                 Our Data &amp; Analytics Services
               </h2>
-              <p className="mt-4 text-[15px] xl:text-[16.5px] leading-relaxed text-slate-700 w-full lg:whitespace-nowrap">
+              <p className="mt-4 text-[15px] xl:text-[16.5px] leading-relaxed text-slate-700 w-full xl:whitespace-nowrap">
                 Empowering organisations with enterprise-grade data solutions, intelligent automation and modern business intelligence.
               </p>
               <p className="mt-2 text-sm font-semibold text-[#24389c]">
@@ -564,7 +563,7 @@ export default function App() {
 
       {/* Executive Navy Footer */}
       <footer className="bg-[#09124f] text-slate-200 py-14 border-t border-white/15">
-        <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
+        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
             <div className="md:col-span-5">
               <p className="font-display text-xl font-bold text-white tracking-tight">

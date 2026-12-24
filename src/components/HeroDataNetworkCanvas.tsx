@@ -27,7 +27,7 @@ export default function HeroDataNetworkCanvas() {
     let animationFrameId = 0;
     let width = 0;
     let height = 0;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 3);
     let nodes: DataNode[] = [];
     let pointer: { x: number; y: number; active: boolean } = {
       x: 0,
@@ -64,7 +64,7 @@ export default function HeroDataNetworkCanvas() {
       const rect = canvas.getBoundingClientRect();
       width = Math.max(rect.width, 1);
       height = Math.max(rect.height, 1);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 3);
 
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
@@ -76,18 +76,18 @@ export default function HeroDataNetworkCanvas() {
     const drawFrame = (time: number) => {
       ctx.clearRect(0, 0, width, height);
 
-      // Soft ambient indigo-200 / indigo-400 glow across the canvas
+      // Soft balanced ambient glow spanning smoothly across both left and right halves
       const glow = ctx.createRadialGradient(
-        width * 0.68,
-        height * 0.45,
+        width * 0.52,
+        height * 0.48,
         20,
-        width * 0.68,
-        height * 0.45,
-        Math.max(width, height) * 0.62
+        width * 0.52,
+        height * 0.48,
+        Math.max(width, height) * 0.72
       );
-      glow.addColorStop(0, 'rgba(165, 180, 252, 0.14)');
-      glow.addColorStop(0.55, 'rgba(99, 102, 241, 0.06)');
-      glow.addColorStop(1, 'rgba(9, 18, 79, 0)');
+      glow.addColorStop(0, 'rgba(165, 180, 252, 0.08)');
+      glow.addColorStop(0.55, 'rgba(99, 102, 241, 0.035)');
+      glow.addColorStop(1, 'rgba(7, 19, 54, 0)');
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
 

@@ -488,7 +488,7 @@ export default function CaseStudiesSection({
       id="case-studies"
       className="py-16 lg:py-20 bg-[#E4E8FA] border-b border-[#C7CFF0] scroll-mt-16"
     >
-      <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
+      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
           <div className="max-w-3xl">

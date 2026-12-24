@@ -5,7 +5,6 @@ interface NavbarProps {
   currentPage: 'home' | 'training';
   onNavigateHome: (sectionId?: string) => void;
   onNavigateTraining: (sectionId?: string) => void;
-  onBookConsultation: () => void;
 }
 
 interface NavItem {
@@ -38,7 +37,6 @@ export default function Navbar({
   currentPage,
   onNavigateHome,
   onNavigateTraining,
-  onBookConsultation,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -55,7 +53,7 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#09124f] border-b border-white/15 shadow-sm">
-      <div className="w-full px-5 md:px-8 lg:px-8 xl:px-14 h-16 flex items-center justify-between gap-3 lg:gap-4">
+      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
         {/* Zone 1: Single text element wordmark */}
         <button
           type="button"
@@ -68,25 +66,24 @@ export default function Navbar({
           Datics<span className="text-indigo-200">.co.uk</span>
         </button>
 
-        {/* Zone 2: concise single-line text links */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-3 xl:gap-4.5 text-[13px] xl:text-sm font-medium text-slate-200"
-        >
-          {navLinks.map((link) => (
-            <button
-              key={`${link.page}-${link.label}`}
-              type="button"
-              onClick={() => handleLinkClick(link)}
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-indigo-200 cursor-pointer"
-            >
-              {link.label}
-            </button>
-          ))}
-        </nav>
+        {/* Right-aligned menu links + Training button */}
+        <div className="hidden lg:flex items-center gap-5 xl:gap-6 ml-auto">
+          <nav
+            aria-label="Primary navigation"
+            className="flex items-center gap-4 xl:gap-5 text-[13.5px] xl:text-sm font-medium text-slate-200"
+          >
+            {navLinks.map((link) => (
+              <button
+                key={`${link.page}-${link.label}`}
+                type="button"
+                onClick={() => handleLinkClick(link)}
+                className="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-indigo-200 cursor-pointer"
+              >
+                {link.label}
+              </button>
+            ))}
+          </nav>
 
-        {/* Zone 3: Training page button + primary consultation CTA */}
-        <div className="hidden lg:flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => onNavigateTraining()}
@@ -99,13 +96,6 @@ export default function Navbar({
           >
             <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>Training</span>
-          </button>
-          <button
-            type="button"
-            onClick={onBookConsultation}
-            className="px-4 py-2 text-sm font-semibold text-[#09124f] bg-indigo-100 rounded-lg hover:bg-white transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
-          >
-            Book Consultation
           </button>
         </div>
 
@@ -134,7 +124,7 @@ export default function Navbar({
               {link.label}
             </button>
           ))}
-          <div className="pt-3 flex flex-col gap-2.5">
+          <div className="pt-3">
             <button
               type="button"
               onClick={() => {
@@ -150,16 +140,6 @@ export default function Navbar({
             >
               <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>Training</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onBookConsultation();
-              }}
-              className="w-full py-2.5 px-4 text-sm font-semibold text-[#09124f] bg-indigo-100 rounded-lg hover:bg-white transition-colors cursor-pointer"
-            >
-              Book Consultation
             </button>
           </div>
         </div>
