@@ -9,11 +9,9 @@ import {
   Check,
   Compass,
   Database,
-  FileSpreadsheet,
   GraduationCap,
   Layers,
   MapPin,
-  RefreshCw,
   ShieldCheck,
   TrendingUp,
   Workflow,
@@ -48,49 +46,6 @@ type PageRoute = 'home' | 'training';
 function getPageFromHash(): PageRoute {
   return window.location.hash.startsWith('#/training') ? 'training' : 'home';
 }
-
-const CONSULTANCY_CAPABILITIES = [
-  {
-    title: 'Excel to Power BI',
-    icon: FileSpreadsheet,
-    tagline: 'Replace manual spreadsheets',
-  },
-  {
-    title: 'Power BI Migration',
-    icon: ArrowLeftRight,
-    tagline: 'From Qlik, Tableau & Looker',
-  },
-  {
-    title: 'Reporting Automation',
-    icon: Workflow,
-    tagline: 'Scheduled data pipelines',
-  },
-  {
-    title: 'Data Integration',
-    icon: Database,
-    tagline: 'SQL, Azure & Databricks',
-  },
-  {
-    title: 'Data Quality',
-    icon: ShieldCheck,
-    tagline: 'Accurate, trusted metrics',
-  },
-  {
-    title: 'Business Dashboards',
-    icon: BarChart3,
-    tagline: 'Interactive executive KPIs',
-  },
-  {
-    title: 'BI Modernisation',
-    icon: RefreshCw,
-    tagline: 'Modern, scalable analytics',
-  },
-  {
-    title: 'Power BI Strategy',
-    icon: Compass,
-    tagline: 'Governance & adoption',
-  },
-] as const;
 
 const WHY_DATICS_ITEMS = [
   { title: '12+ Years', subtitle: 'Enterprise Power BI Delivery', icon: Award },
@@ -456,53 +411,29 @@ export default function App() {
             </div>
           </div>
 
-          {/* Core Capabilities & Why Datics Analytics Ltd? Band */}
-          <div className="bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] text-slate-900">
-            <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 py-10 sm:py-12 lg:py-14 space-y-8">
-              {/* 8 capability tiles in a compact icon-led 4x2 grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {CONSULTANCY_CAPABILITIES.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div
-                      key={item.title}
-                      className="group bg-white/75 border border-[#C4CCF0] rounded-xl px-4 py-3.5 hover:bg-white hover:border-[#283eb0]/60 hover:shadow-xs transition-all flex items-center gap-3.5"
-                    >
-                      <span className="w-11 h-11 rounded-xl bg-[#09124f] text-[#6EC6C1] group-hover:bg-[#24389c] transition-colors flex items-center justify-center shrink-0 shadow-2xs">
-                        <Icon className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
-                      </span>
-                      <div className="min-w-0">
-                        <h2 className="font-display text-[13.5px] sm:text-sm font-bold text-[#09124f] tracking-tight leading-snug">
-                          {item.title}
-                        </h2>
-                        <p className="text-xs text-slate-600 leading-snug mt-0.5">
-                          {item.tagline}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Why Datics Analytics? compact icon-led boxes */}
-              <div className="w-full pt-5 border-t border-[#CFD6F0]">
-                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#09124f] tracking-[-0.025em] mb-4">
+          {/* Why Datics Analytics Ltd? Band */}
+          <div className="bg-[#F8FAFC] text-slate-900">
+            <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
+              <div className="w-full">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#09124f] tracking-[-0.025em] mb-6 sm:mb-8">
                   Why Datics Analytics Ltd?
                 </h2>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
                   {WHY_DATICS_ITEMS.map((item) => {
                     const Icon = item.icon;
                     return (
                       <div
                         key={item.title}
-                        className="bg-[#09124f] border border-[#6EC6C1]/45 rounded-lg px-2.5 py-3 text-center flex flex-col items-center justify-center shadow-xs"
+                        className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-[#6EC6C1]/70 hover:shadow-[0_6px_18px_-8px_rgba(9,18,79,0.08)] transition-all"
                       >
-                        <Icon className="w-5 h-5 text-[#6EC6C1] mb-1.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                        <span className="font-display text-[13.5px] xl:text-sm font-extrabold tracking-tight text-[#6EC6C1] leading-tight">
+                        <div className="w-11 h-11 rounded-xl bg-[#E8F6F4] flex items-center justify-center shrink-0">
+                          <Icon className="w-5 h-5 text-[#1F8A82]" strokeWidth={1.9} aria-hidden="true" />
+                        </div>
+                        <h3 className="font-display text-[16px] sm:text-[17px] font-bold tracking-[-0.015em] text-[#0F172A] mt-4">
                           {item.title}
-                        </span>
-                        <p className="text-[11px] font-medium text-slate-200 leading-snug mt-0.5">
+                        </h3>
+                        <p className="text-sm text-slate-600 leading-relaxed mt-1.5">
                           {item.subtitle}
                         </p>
                       </div>
