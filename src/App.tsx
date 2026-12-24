@@ -6,6 +6,7 @@ import {
   BadgeCheck,
   BarChart3,
   Bot,
+  Briefcase,
   Check,
   Compass,
   Database,
@@ -49,11 +50,16 @@ function getPageFromHash(): PageRoute {
 
 const WHY_DATICS_ITEMS = [
   { title: '12+ Years', subtitle: 'Enterprise Power BI Delivery', icon: Award },
-  { title: 'End-to-End', subtitle: 'From Strategy to Implementation', icon: Layers },
+  { title: 'End-to-End Solutions', subtitle: 'From Strategy to Implementation', icon: Layers },
   { title: 'Governance-First', subtitle: 'Secure & Trusted Analytics', icon: ShieldCheck },
   { title: 'Business-Focused', subtitle: 'Measurable Business Outcomes', icon: TrendingUp },
   { title: 'Transparent', subtitle: 'Clear Pricing & Reliable Delivery', icon: BadgeCheck },
   { title: 'UK-Based', subtitle: 'Specialist Analytics Consultancy', icon: MapPin },
+  {
+    title: 'Industry Expertise',
+    subtitle: 'Healthcare, Energy, Infrastructure, Specialist Banking, Biopharmaceuticals, Gaming & Consulting',
+    icon: Briefcase,
+  },
 ] as const;
 
 const ANALYTICS_SERVICES = [
@@ -415,25 +421,32 @@ export default function App() {
           <div className="bg-[#F8FAFC] text-slate-900">
             <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
               <div className="w-full">
-                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#09124f] tracking-[-0.025em] mb-6 sm:mb-8">
-                  Why Datics Analytics Ltd?
-                </h2>
+                <div className="w-full mb-8 sm:mb-10 pb-5 sm:pb-6 border-b border-slate-200">
+                  <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.5rem)] w-full">
+                    Why Datics Analytics Ltd?
+                  </h2>
+                </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                  {WHY_DATICS_ITEMS.map((item) => {
+                  {WHY_DATICS_ITEMS.map((item, idx) => {
                     const Icon = item.icon;
+                    const isWideCard = idx === WHY_DATICS_ITEMS.length - 1;
                     return (
                       <div
                         key={item.title}
-                        className="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-[#6EC6C1]/70 hover:shadow-[0_6px_18px_-8px_rgba(9,18,79,0.08)] transition-all"
+                        className={`bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-[#6EC6C1]/70 hover:shadow-[0_6px_18px_-8px_rgba(9,18,79,0.08)] transition-all ${
+                          isWideCard ? 'sm:col-span-2 lg:col-span-3' : ''
+                        }`}
                       >
-                        <div className="w-11 h-11 rounded-xl bg-[#E8F6F4] flex items-center justify-center shrink-0">
-                          <Icon className="w-5 h-5 text-[#1F8A82]" strokeWidth={1.9} aria-hidden="true" />
+                        <div className="flex items-center gap-3.5">
+                          <div className="w-11 h-11 rounded-xl bg-[#E8F6F4] flex items-center justify-center shrink-0">
+                            <Icon className="w-5 h-5 text-[#1F8A82]" strokeWidth={1.9} aria-hidden="true" />
+                          </div>
+                          <h3 className="font-display text-[16px] sm:text-[17px] font-bold tracking-[-0.015em] text-[#0F172A] leading-snug">
+                            {item.title}
+                          </h3>
                         </div>
-                        <h3 className="font-display text-[16px] sm:text-[17px] font-bold tracking-[-0.015em] text-[#0F172A] mt-4">
-                          {item.title}
-                        </h3>
-                        <p className="text-sm text-slate-600 leading-relaxed mt-1.5">
+                        <p className="text-sm text-slate-600 leading-relaxed mt-3">
                           {item.subtitle}
                         </p>
                       </div>

@@ -1,4 +1,4 @@
-import { FormEvent, KeyboardEvent, TouchEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { AlertCircle, ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
 
 interface FeedbackItem {
@@ -15,6 +15,7 @@ interface FeedbackItem {
 }
 
 const STORAGE_KEY = 'datics_customer_feedback_v1';
+const LONG_QUOTE_THRESHOLD = 380;
 
 const DEFAULT_FEEDBACK: FeedbackItem[] = [
   {
@@ -22,7 +23,7 @@ const DEFAULT_FEEDBACK: FeedbackItem[] = [
     company: 'SSE',
     logoType: 'sse',
     quote:
-      'I worked closely with Teena on a project for a leading UK energy company, and I can confidently say that she is an exceptional Business Intelligence Consultant. Teena\'s expertise in Power BI and Databricks Data Modelling is truly impressive, and her ability to translate complex data into actionable insights made a significant impact on our project. One of Teena\'s standout qualities is her meticulous attention to detail. She consistently ensured that every aspect of the data was accurate, relevant, and presented in a way that was easy for stakeholders to understand. Her analytical skills, combined with her commitment to excellence, allowed our team to make informed decisions that drove real business value. Beyond her technical skills, Teena is also a great collaborator. She communicates clearly, listens actively, and is always willing to go the extra mile to ensure the success of the team. Her positive attitude and proactive approach made working with her not only productive but also enjoyable. I highly recommend Teena to any organization looking for a top-tier BI consultant who delivers results with precision and professionalism.',
+      "I worked closely with Teena on a project for a leading UK energy company, and I can confidently say that she is an exceptional Business Intelligence Consultant. Teena's expertise in Power BI and Databricks Data Modelling is truly impressive, and her ability to translate complex data into actionable insights made a significant impact on our project. One of Teena's standout qualities is her meticulous attention to detail. She consistently ensured that every aspect of the data was accurate, relevant, and presented in a way that was easy for stakeholders to understand. Her analytical skills, combined with her commitment to excellence, allowed our team to make informed decisions that drove real business value. Beyond her technical skills, Teena is also a great collaborator. She communicates clearly, listens actively, and is always willing to go the extra mile to ensure the success of the team. Her positive attitude and proactive approach made working with her not only productive but also enjoyable. I highly recommend Teena to any organization looking for a top-tier BI consultant who delivers results with precision and professionalism.",
     author: 'Ekram Jafri',
     role: 'Data & AI Engineer (Capgemini UK)',
     location: 'UK Energy Project',
@@ -79,96 +80,31 @@ const DEFAULT_FEEDBACK: FeedbackItem[] = [
   },
 ];
 
-function CompanyLogo({ item }: { item: FeedbackItem }) {
-  if (item.customLogoUrl) {
-    return (
-      <div className="w-full flex-1 flex items-center justify-center gap-3 min-h-[52px]">
-        <img
-          src={item.customLogoUrl}
-          alt={`${item.company} logo`}
-          referrerPolicy="no-referrer"
-          className="h-11 w-auto max-w-[170px] object-contain shrink-0"
-        />
-        <span className="font-display font-bold text-base tracking-tight text-[#09124f] truncate">
-          {item.company}
-        </span>
-      </div>
-    );
-  }
-
-  if (item.logoType === 'sse') {
-    return (
-      <div className="w-full flex-1 flex items-center justify-center min-h-[52px]">
-        <img
-          src="/assets/logos/sse.svg"
-          alt="SSE"
-          className="w-full max-w-[145px] h-auto max-h-[48px] object-contain object-center"
-        />
-      </div>
-    );
-  }
-
-  if (item.logoType === 'dorset-nhs') {
-    return (
-      <div className="w-full flex-1 flex items-center justify-center min-h-[52px]">
-        <img
-          src="/assets/logos/nhs-dorset-ccg.png"
-          alt="NHS Dorset Clinical Commissioning Group"
-          className="w-full max-w-[225px] h-auto max-h-[68px] object-contain object-center"
-        />
-      </div>
-    );
-  }
-
-  if (item.logoType === 'aecom') {
-    return (
-      <div className="w-full flex-1 flex items-center justify-center min-h-[52px]">
-        <img
-          src="/assets/logos/aecom-2009.png"
-          alt="AECOM"
-          className="w-full max-w-[220px] h-auto max-h-[44px] object-contain object-center"
-        />
-      </div>
-    );
-  }
-
-  if (item.logoType === 'good-energy') {
-    return (
-      <div className="w-full flex-1 flex items-center justify-center min-h-[52px]">
-        <img
-          src="/assets/logos/good-energy.png"
-          alt="Good Energy"
-          className="h-[62px] w-[62px] object-contain object-center"
-        />
-      </div>
-    );
-  }
-
-  const initials = item.company
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() ?? '')
-    .join('');
-
+function OutlinedQuoteMark() {
   return (
-    <div className="w-full flex-1 flex items-center justify-center gap-3 min-h-[52px]">
-      <div
-        className="w-10 h-10 rounded-md bg-[#09124f] text-indigo-200 flex items-center justify-center font-display text-sm font-bold shrink-0"
-        aria-hidden="true"
-      >
-        {initials || 'CO'}
-      </div>
-      <div className="leading-tight min-w-0 text-left">
-        <p className="font-display text-base font-extrabold tracking-tight text-[#09124f] truncate">
-          {item.company}
-        </p>
-        <p className="text-xs font-medium text-slate-700 truncate">
-          Client Organisation
-        </p>
-      </div>
-    </div>
+    <svg
+      width="30"
+      height="24"
+      viewBox="0 0 32 24"
+      fill="none"
+      aria-hidden="true"
+      className="float-right ml-3 -mt-0.5 text-[#6EC6C1]/65 shrink-0"
+    >
+      <path
+        d="M12.5 3.5H4.5C3.4 3.5 2.5 4.4 2.5 5.5V12.5C2.5 13.6 3.4 14.5 4.5 14.5H9.2C9.2 17.1 7.6 18.8 4.8 19.6L5.5 21.8C10.5 20.6 14 17.2 14 11.4V5.5C14 4.4 13.3 3.5 12.5 3.5ZM27.5 3.5H19.5C18.4 3.5 17.5 4.4 17.5 5.5V12.5C17.5 13.6 18.4 14.5 19.5 14.5H24.2C24.2 17.1 22.6 18.8 19.8 19.6L20.5 21.8C25.5 20.6 29 17.2 29 11.4V5.5C29 4.4 28.3 3.5 27.5 3.5Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
+}
+
+function getAttributionSubtitle(item: FeedbackItem) {
+  if (item.role.includes(item.company)) {
+    return item.role;
+  }
+  return `${item.role}, ${item.company}`;
 }
 
 export default function CustomerFeedback() {
@@ -187,8 +123,34 @@ export default function CustomerFeedback() {
     return DEFAULT_FEEDBACK;
   });
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+  const scrollRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  const updateScrollButtons = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollButtons();
+    window.addEventListener('resize', updateScrollButtons);
+    return () => window.removeEventListener('resize', updateScrollButtons);
+  }, [items.length, updateScrollButtons]);
+
+  const scrollByCard = (direction: 'prev' | 'next') => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const firstCard = el.querySelector('article');
+    const step = firstCard ? firstCard.getBoundingClientRect().width + 24 : el.clientWidth * 0.8;
+    el.scrollBy({
+      left: direction === 'next' ? step : -step,
+      behavior: 'smooth',
+    });
+  };
 
   const [formOpen, setFormOpen] = useState(false);
   const [author, setAuthor] = useState('');
@@ -200,66 +162,9 @@ export default function CustomerFeedback() {
   const [customLogoUrl, setCustomLogoUrl] = useState('');
   const [error, setError] = useState('');
 
-  const maxIndex = Math.max(0, items.length - 1);
-
-  useEffect(() => {
-    if (currentIndex > maxIndex) setCurrentIndex(maxIndex);
-  }, [currentIndex, maxIndex]);
-
-  const handleNext = useCallback(() => {
-    setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
-  }, [maxIndex]);
-
-  const handlePrev = useCallback(() => {
-    setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
-  }, [maxIndex]);
-
-  const touchStartXRef = useRef<number | null>(null);
-
-  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length === 1) {
-      touchStartXRef.current = e.touches[0].clientX;
-      setIsPaused(true);
-    }
+  const toggleExpand = (id: string) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
-
-  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
-    const startX = touchStartXRef.current;
-    touchStartXRef.current = null;
-    setIsPaused(false);
-    if (startX === null || e.changedTouches.length === 0) return;
-    const deltaX = e.changedTouches[0].clientX - startX;
-    if (Math.abs(deltaX) >= 45) {
-      if (deltaX < 0) {
-        handleNext();
-      } else {
-        handlePrev();
-      }
-    }
-  };
-
-  const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      handleNext();
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      handlePrev();
-    }
-  };
-
-  // Auto-advance every 6 seconds; pauses on hover/focus or while form is open
-  useEffect(() => {
-    if (isPaused || formOpen || maxIndex === 0) return;
-    if (
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
-    const timer = window.setInterval(handleNext, 6000);
-    return () => window.clearInterval(timer);
-  }, [isPaused, formOpen, maxIndex, handleNext]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -288,7 +193,6 @@ export default function CustomerFeedback() {
 
     const next = [newItem, ...items];
     setItems(next);
-    setCurrentIndex(0);
 
     try {
       const userAdded = next.filter((entry) => entry.logoType === 'custom');
@@ -310,53 +214,122 @@ export default function CustomerFeedback() {
   return (
     <section
       id="feedback"
-      className="bg-[#E4E8FA] border-b border-[#C7CFF0] py-9 lg:py-11"
+      className="bg-[#F8FAFC] border-b border-slate-200/80 py-14 sm:py-20"
     >
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
-        {/* Full-width unified section header */}
-        <div className="w-full mb-5 pb-3.5 border-b border-[#BAC4EB]">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-1.5">
-            Customer feedback
+        {/* Centered section header */}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1F8A82] mb-2">
+            Testimonials
           </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.5rem,3vw,3.55rem)] w-full">
-            Client testimonial &amp; recommendation
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.25rem)]">
+            What Our Clients Say
           </h2>
-          <div className="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-sm sm:text-[15px] leading-snug text-slate-700">
-              Verified professional recommendations and feedback from colleagues and clients.
-            </p>
+        </div>
+
+        {/* Single-line horizontally scrollable testimonial row */}
+        <div
+          ref={scrollRef}
+          onScroll={updateScrollButtons}
+          aria-label="Client testimonials"
+          className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 [scrollbar-width:thin] [scrollbar-color:#CBD5E1_transparent]"
+        >
+          {items.map((item) => {
+            const isLong = item.quote.length > LONG_QUOTE_THRESHOLD;
+            const isExpanded = Boolean(expandedIds[item.id]);
+
+            return (
+              <article
+                key={item.id}
+                className="w-[85%] sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 snap-start bg-white border border-slate-200/90 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-[#6EC6C1]/70 transition-colors"
+              >
+                <div>
+                  <OutlinedQuoteMark />
+                  <blockquote
+                    className={`italic text-[15px] leading-[1.68] text-slate-600 ${
+                      isLong && !isExpanded ? 'line-clamp-5' : ''
+                    }`}
+                  >
+                    &ldquo;{item.quote}&rdquo;
+                  </blockquote>
+                  {isLong && (
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(item.id)}
+                      className="mt-2.5 text-xs font-semibold text-[#1F8A82] hover:text-[#09124f] transition-colors cursor-pointer"
+                    >
+                      {isExpanded ? 'Show less' : 'Read full recommendation'}
+                    </button>
+                  )}
+                </div>
+
+                <div className="mt-6 pt-1">
+                  <p className="font-display text-[15px] font-bold text-[#0F172A] leading-snug">
+                    {item.author}
+                  </p>
+                  <p className="text-[13px] text-slate-500 mt-0.5 leading-snug">
+                    {getAttributionSubtitle(item)}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Scroll arrows & subtle add-feedback trigger */}
+        <div className="mt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5 order-2 sm:order-1">
             <button
               type="button"
-              onClick={() => setFormOpen((prev) => !prev)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 text-sm font-semibold text-[#09124f] bg-white rounded-lg shadow-[0_6px_16px_-6px_rgba(9,18,79,0.2)] hover:bg-[#09124f] hover:text-white transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              onClick={() => scrollByCard('prev')}
+              disabled={!canScrollLeft}
+              aria-label="Scroll testimonials left"
+              className="w-10 h-10 rounded-full bg-white border border-slate-200/90 text-[#09124f] flex items-center justify-center shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-[#6EC6C1] hover:bg-[#E8F6F4]/50 disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
             >
-              {formOpen ? (
-                <>
-                  <X className="w-4 h-4" />
-                  <span>Close Form</span>
-                </>
-              ) : (
-                <>
-                  <Plus className="w-4 h-4" />
-                  <span>Add Feedback</span>
-                </>
-              )}
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCard('next')}
+              disabled={!canScrollRight}
+              aria-label="Scroll testimonials right"
+              className="w-10 h-10 rounded-full bg-white border border-slate-200/90 text-[#09124f] flex items-center justify-center shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-[#6EC6C1] hover:bg-[#E8F6F4]/50 disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
+            >
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setFormOpen((prev) => !prev)}
+            className="order-1 sm:order-2 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[44px] py-2.5 text-sm font-semibold text-[#09124f] bg-white border border-slate-200/90 rounded-lg shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-[#6EC6C1] hover:bg-[#E8F6F4]/50 transition-all duration-150 whitespace-nowrap cursor-pointer"
+          >
+            {formOpen ? (
+              <>
+                <X className="w-4 h-4" />
+                <span>Close Form</span>
+              </>
+            ) : (
+              <>
+                <Plus className="w-4 h-4 text-[#1F8A82]" />
+                <span>Add Feedback</span>
+              </>
+            )}
+          </button>
         </div>
 
         {/* Optional collapsible add-feedback form */}
         {formOpen && (
           <form
             onSubmit={handleSubmit}
-            className="mb-8 bg-white rounded-2xl overflow-hidden shadow-[0_20px_48px_-16px_rgba(9,18,79,0.22)]"
+            className="mt-6 max-w-4xl mx-auto bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_20px_48px_-16px_rgba(9,18,79,0.16)]"
           >
             <div className="bg-[#09124f] px-6 sm:px-8 py-4">
               <h3 className="font-display text-lg font-bold text-white">
                 Share your feedback
               </h3>
               <p className="text-xs text-indigo-200/90 mt-0.5">
-                Preview a testimonial card with your company logo in this browser.
+                Preview a testimonial card in this browser.
               </p>
             </div>
 
@@ -374,7 +347,7 @@ export default function CustomerFeedback() {
                     placeholder="Alex Morgan"
                     aria-invalid={Boolean(error && !author.trim())}
                     aria-describedby={error ? 'fb-form-error' : undefined}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#283eb0] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-[#1F8A82] transition-colors"
                   />
                 </div>
                 <div>
@@ -387,7 +360,7 @@ export default function CustomerFeedback() {
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     placeholder="BI Manager"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#283eb0] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-[#1F8A82] transition-colors"
                   />
                 </div>
                 <div>
@@ -402,7 +375,7 @@ export default function CustomerFeedback() {
                     placeholder="Acme Logistics Ltd"
                     aria-invalid={Boolean(error && !company.trim())}
                     aria-describedby={error ? 'fb-form-error' : undefined}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#283eb0] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-[#1F8A82] transition-colors"
                   />
                 </div>
                 <div>
@@ -415,7 +388,7 @@ export default function CustomerFeedback() {
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="Birmingham"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#283eb0] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-[#1F8A82] transition-colors"
                   />
                 </div>
               </div>
@@ -429,7 +402,7 @@ export default function CustomerFeedback() {
                     id="fb-course"
                     value={course}
                     onChange={(e) => setCourse(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 focus:bg-white focus:border-[#283eb0] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 focus:bg-white focus:border-[#1F8A82] transition-colors"
                   >
                     <option>Power BI &amp; DAX Training</option>
                     <option>Microsoft Power BI</option>
@@ -447,7 +420,7 @@ export default function CustomerFeedback() {
                     value={customLogoUrl}
                     onChange={(e) => setCustomLogoUrl(e.target.value)}
                     placeholder="https://example.co.uk/logo.png"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 focus:bg-white focus:border-[#283eb0] transition-colors"
+                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-[#1F8A82] transition-colors"
                   />
                 </div>
               </div>
@@ -464,7 +437,7 @@ export default function CustomerFeedback() {
                   placeholder="Share what improved for your team after the workshop..."
                   aria-invalid={Boolean(error && !quote.trim())}
                   aria-describedby={error ? 'fb-form-error' : undefined}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#CFD6F0] rounded-lg text-slate-900 placeholder:text-slate-600 resize-y focus:bg-white focus:border-[#283eb0] transition-colors"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 resize-y focus:bg-white focus:border-[#1F8A82] transition-colors"
                 />
               </div>
 
@@ -496,148 +469,6 @@ export default function CustomerFeedback() {
             </div>
           </form>
         )}
-
-        {/* Executive two-panel spotlight carousel with flanking arrows */}
-        <div
-          className="relative flex items-center gap-4 lg:gap-6"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onFocus={() => setIsPaused(true)}
-          onBlur={() => setIsPaused(false)}
-          onKeyDown={handleKeyDown}
-          aria-roledescription="carousel"
-          aria-label="Customer feedback testimonials"
-        >
-          {/* Left Arrow (tablet & desktop) */}
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous feedback"
-            className="hidden sm:flex w-12 h-12 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] items-center justify-center shrink-0 shadow-[0_12px_26px_-8px_rgba(9,18,79,0.4)] hover:-translate-x-0.5 active:scale-95 transition-all duration-150 cursor-pointer"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-
-          {/* Single-slide viewport */}
-          <div
-            className="flex-1 overflow-hidden py-4 -my-4 touch-pan-y"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            <div
-              className="flex items-stretch transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-              style={{
-                transform: `translateX(-${(currentIndex * 100) / items.length}%)`,
-                width: `${items.length * 100}%`,
-              }}
-            >
-              {items.map((item, idx) => {
-                const isActive = idx === currentIndex;
-                return (
-                  <div
-                    key={item.id}
-                    className="flex"
-                    style={{ width: `${100 / items.length}%` }}
-                  >
-                    <article className="w-full h-full flex flex-col rounded-2xl overflow-hidden bg-white shadow-[0_20px_48px_-16px_rgba(9,18,79,0.24)]">
-                      {/* Crisp top accent edge */}
-                      <div
-                        className="h-1 w-full bg-gradient-to-r from-[#09124f] via-[#283eb0] to-[#6366f1]"
-                        aria-hidden="true"
-                      />
-
-                      <div className="flex-1 grid grid-cols-1 lg:grid-cols-12">
-                        {/* Left attribution panel on soft indigo so transparent PNG logos sit cleanly with no box */}
-                        <div className="lg:col-span-3 bg-[#EEF1FD] border-b lg:border-b-0 lg:border-r border-[#CFD6F0] px-5 py-4 flex flex-col items-center text-center">
-                          <CompanyLogo item={item} />
-
-                          <div className="w-full mt-4">
-                            <p className="font-display text-base font-bold tracking-[-0.02em] text-[#09124f] leading-tight">
-                              {item.author}
-                            </p>
-                            <p className="text-xs font-medium text-slate-700 mt-1 leading-snug">
-                              {item.role}
-                            </p>
-                            <p className="text-xs font-semibold text-[#24389c] mt-0.5">
-                              {item.location}
-                            </p>
-                          </div>
-
-                          <div className="w-full mt-3 pt-2 border-t border-[#CFD6F0] flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-xs font-medium text-slate-700">
-                            <span>{item.course}</span>
-                            {item.date && (
-                              <>
-                                <span aria-hidden="true" className="text-slate-600">
-                                  ·
-                                </span>
-                                <span className="tabular-nums">{item.date}</span>
-                              </>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Right Editorial Quote Panel */}
-                        <div className="lg:col-span-9 bg-white flex flex-col justify-between relative">
-                          <div className="px-6 sm:px-9 lg:px-11 py-5 flex-1 flex flex-col items-center justify-center text-center gap-4">
-                            <blockquote className="text-sm sm:text-[15px] leading-[1.6] text-slate-700 max-w-[78ch] [text-wrap:balance]">
-                              “{item.quote}”
-                            </blockquote>
-
-                            {/* Mobile inline arrows & slide counter */}
-                            <div className="flex sm:hidden items-center gap-3 shrink-0 pt-1">
-                              <button
-                                type="button"
-                                onClick={handlePrev}
-                                aria-label="Previous feedback"
-                                className="w-11 h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
-                              >
-                                <ChevronLeft className="w-5 h-5" />
-                              </button>
-                              <span className="font-mono text-xs font-semibold text-slate-600 tabular-nums min-w-[3.2rem]">
-                                {currentIndex + 1} / {items.length}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={handleNext}
-                                aria-label="Next feedback"
-                                className="w-11 h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
-                              >
-                                <ChevronRight className="w-5 h-5" />
-                              </button>
-                            </div>
-                          </div>
-
-                          {/* Subtle bottom progress track synced with 6s auto-advance */}
-                          <div className="h-[3px] w-full bg-[#ECEFFD]" aria-hidden="true">
-                            {isActive && !formOpen && (
-                              <div
-                                key={`${item.id}-${currentIndex}`}
-                                className="h-full w-full bg-gradient-to-r from-[#09124f] via-[#283eb0] to-[#6366f1] animate-feedback-progress"
-                                style={{
-                                  animationPlayState: isPaused ? 'paused' : 'running',
-                                }}
-                              />
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right Arrow (tablet & desktop) */}
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next feedback"
-            className="hidden sm:flex w-12 h-12 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] items-center justify-center shrink-0 shadow-[0_12px_26px_-8px_rgba(9,18,79,0.4)] hover:translate-x-0.5 active:scale-95 transition-all duration-150 cursor-pointer"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-        </div>
       </div>
     </section>
   );
