@@ -2,16 +2,19 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowLeftRight,
   ArrowRight,
+  Award,
+  BadgeCheck,
   BarChart3,
   Bot,
-  Check,
   Compass,
   Database,
   FileSpreadsheet,
   GraduationCap,
   Layers,
+  MapPin,
   RefreshCw,
   ShieldCheck,
+  TrendingUp,
   Workflow,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
@@ -46,75 +49,52 @@ const CONSULTANCY_CAPABILITIES = [
   {
     title: 'Excel to Power BI',
     icon: FileSpreadsheet,
-    bullets: [
-      'Replace time-consuming spreadsheets',
-      'Eliminate manual data entry & errors',
-      'Interactive Power BI dashboards',
-    ],
+    tagline: 'Replace manual spreadsheets',
   },
   {
     title: 'Power BI Migration',
     icon: ArrowLeftRight,
-    bullets: [
-      'Migrate QlikView & Qlik Sense',
-      'Migrate Tableau & Looker Studio',
-      'Seamless transition to Power BI',
-    ],
+    tagline: 'From Qlik, Tableau & Looker',
   },
   {
     title: 'Reporting Automation',
     icon: Workflow,
-    bullets: [
-      'Automated data collection',
-      'Automated transformation pipelines',
-      'Scheduled reporting & distribution',
-    ],
+    tagline: 'Scheduled data pipelines',
   },
   {
     title: 'Data Integration',
     icon: Database,
-    bullets: [
-      'Connect SQL Server & SharePoint',
-      'Integrate Azure & Databricks',
-      'Unified multi-source reporting',
-    ],
+    tagline: 'SQL, Azure & Databricks',
   },
   {
     title: 'Data Quality',
     icon: ShieldCheck,
-    bullets: [
-      'Reduce human reporting errors',
-      'Eliminate data inconsistencies',
-      'Reliable, trusted business metrics',
-    ],
+    tagline: 'Accurate, trusted metrics',
   },
   {
     title: 'Business Dashboards',
     icon: BarChart3,
-    bullets: [
-      'Intuitive visual hierarchy',
-      'Interactive executive KPI views',
-      'Actionable business insights',
-    ],
+    tagline: 'Interactive executive KPIs',
   },
   {
     title: 'BI Modernisation',
     icon: RefreshCw,
-    bullets: [
-      'Replace outdated reporting systems',
-      'Modern, scalable BI solutions',
-      'Faster, efficient analytics workflows',
-    ],
+    tagline: 'Modern, scalable analytics',
   },
   {
     title: 'Power BI Strategy',
     icon: Compass,
-    bullets: [
-      'Governance & adoption planning',
-      'Scalable BI operating model',
-      'Long-term Power BI success',
-    ],
+    tagline: 'Governance & adoption',
   },
+] as const;
+
+const WHY_DATICS_ITEMS = [
+  { title: '12+ Years', subtitle: 'Enterprise Power BI Delivery', icon: Award },
+  { title: 'End-to-End', subtitle: 'From Strategy to Implementation', icon: Layers },
+  { title: 'Governance-First', subtitle: 'Secure & Trusted Analytics', icon: ShieldCheck },
+  { title: 'Business-Focused', subtitle: 'Measurable Business Outcomes', icon: TrendingUp },
+  { title: 'Transparent', subtitle: 'Clear Pricing & Reliable Delivery', icon: BadgeCheck },
+  { title: 'UK-Based', subtitle: 'Specialist Analytics Consultancy', icon: MapPin },
 ] as const;
 
 const ANALYTICS_SERVICES = [
@@ -375,75 +355,64 @@ export default function App() {
                 </h1>
               </div>
 
-              <p className="text-[16.5px] leading-relaxed text-slate-700 w-full">
+              <p className="text-[16px] leading-relaxed text-slate-700 w-full">
                 Datics Analytics Ltd is a UK-based data and analytics consultancy specialising in Power BI, Microsoft Fabric, Azure and Databricks.
               </p>
 
-              <p className="text-[16px] font-medium leading-relaxed text-[#09124f] border-l-4 border-[#283eb0] pl-4 py-1 w-full">
+              <p className="text-[15.5px] font-medium leading-relaxed text-[#09124f] border-l-4 border-[#283eb0] pl-4 py-0.5 w-full">
                 We help organisations eliminate manual reporting, modernise legacy systems, automate data processes and build scalable analytics solutions that drive business growth.
               </p>
             </div>
 
-            {/* 8 capability boxes in a compact 4x2 grid (no white background, icon + title + bullets) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {/* 8 capability tiles in a compact icon-led 4x2 grid */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
               {CONSULTANCY_CAPABILITIES.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={item.title}
-                    className="border border-[#C4CCF0] rounded-xl px-3 py-2.5 hover:border-[#283eb0]/60 transition-colors flex flex-col"
+                    className="group bg-white/75 border border-[#C4CCF0] rounded-xl px-4 py-3.5 hover:bg-white hover:border-[#283eb0]/60 hover:shadow-xs transition-all flex items-center gap-3.5"
                   >
-                    <div className="flex items-center gap-2">
-                      <span className="w-6 h-6 rounded-full bg-[#09124f]/8 text-[#24389c] flex items-center justify-center shrink-0">
-                        <Icon className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
-                      </span>
-                      <h2 className="font-display text-[13px] font-bold text-[#09124f] tracking-tight leading-snug">
+                    <span className="w-11 h-11 rounded-xl bg-[#09124f] text-indigo-100 group-hover:bg-[#24389c] transition-colors flex items-center justify-center shrink-0 shadow-2xs">
+                      <Icon className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <h2 className="font-display text-[13.5px] sm:text-sm font-bold text-[#09124f] tracking-tight leading-snug">
                         {item.title}
                       </h2>
+                      <p className="text-xs text-slate-600 leading-snug mt-0.5">
+                        {item.tagline}
+                      </p>
                     </div>
-                    <ul className="mt-1.5 space-y-0.5">
-                      {item.bullets.map((bullet) => (
-                        <li key={bullet} className="flex items-start gap-1.5 text-[11.5px] text-slate-700 leading-[1.35]">
-                          <span className="w-1 h-1 rounded-full bg-[#24389c] mt-1.5 shrink-0" aria-hidden="true" />
-                          <span>{bullet}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 );
               })}
             </div>
 
-            {/* Why Datics Analytics? compact boxes in #09124f with bold heading and text underneath */}
+            {/* Why Datics Analytics? compact icon-led boxes */}
             <div className="w-full pt-5 border-t border-[#CFD6F0]">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#09124f] tracking-[-0.025em] mb-4">
                 Why Datics Analytics Ltd?
               </h2>
 
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-                {[
-                  { title: '12+ Years', subtitle: 'Enterprise Power BI Delivery' },
-                  { title: 'End-to-End', subtitle: 'From Strategy to Implementation' },
-                  { title: 'Governance-First', subtitle: 'Secure & Trusted Analytics' },
-                  { title: 'Business-Focused', subtitle: 'Measurable Business Outcomes' },
-                  { title: 'Transparent', subtitle: 'Clear Pricing & Reliable Delivery' },
-                  { title: 'UK-Based', subtitle: 'Specialist Analytics Consultancy' },
-                ].map((item) => (
-                  <div
-                    key={item.title}
-                    className="bg-transparent border-2 border-[#09124f] rounded-lg px-2.5 py-2.5 text-center flex flex-col items-center justify-center shadow-2xs"
-                  >
-                    <div className="flex items-center justify-center gap-1 mb-0.5">
-                      <Check className="w-3.5 h-3.5 text-[#006600] shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                {WHY_DATICS_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.title}
+                      className="bg-transparent border-2 border-[#09124f] rounded-lg px-2.5 py-2.5 text-center flex flex-col items-center justify-center shadow-2xs"
+                    >
+                      <Icon className="w-5 h-5 text-[#006600] mb-1 shrink-0" strokeWidth={2.2} aria-hidden="true" />
                       <span className="font-display text-[13.5px] xl:text-sm font-extrabold tracking-tight text-[#006600] leading-tight">
                         {item.title}
                       </span>
+                      <p className="text-[11px] font-semibold text-slate-700 leading-snug mt-0.5">
+                        {item.subtitle}
+                      </p>
                     </div>
-                    <p className="text-[11px] font-semibold text-slate-700 leading-snug">
-                      {item.subtitle}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 

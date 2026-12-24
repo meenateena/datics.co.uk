@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface ClientItem {
@@ -105,47 +105,109 @@ const CLIENTS: ClientItem[] = [
   },
 ];
 
+// Pixels per second for continuous auto-scroll
+const AUTO_SCROLL_SPEED_PX_PER_SEC = 48;
+
 export default function ClientsSection() {
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [isPaused, setIsPaused] = useState(false);
+  const isMouseHoverRef = useRef(false);
+  const isTouchingRef = useRef(false);
+  const pauseUntilRef = useRef(0);
+  const subPixelCarryRef = useRef(0);
 
-  // Triple items for infinite seamless scroll snap loop
-  const trippledClients = [...CLIENTS, ...CLIENTS, ...CLIENTS];
+  // Triple items for seamless infinite scrolling in both directions
+  const tripledClients = [...CLIENTS, ...CLIENTS, ...CLIENTS];
 
-  const handleScrollLeft = useCallback(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: -320, behavior: 'smooth' });
+  const pauseTemporarily = useCallback((durationMs: number) => {
+    pauseUntilRef.current = Math.max(pauseUntilRef.current, performance.now() + durationMs);
+  }, []);
+
+  const wrapScrollPosition = useCallback((el: HTMLDivElement) => {
+    const oneSetWidth = el.scrollWidth / 3;
+    if (oneSetWidth <= 0) return;
+    if (el.scrollLeft >= oneSetWidth * 2) {
+      el.scrollLeft -= oneSetWidth;
+    } else if (el.scrollLeft < oneSetWidth * 0.5) {
+      el.scrollLeft += oneSetWidth;
     }
   }, []);
 
-  const handleScrollRight = useCallback(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollBy({ left: 320, behavior: 'smooth' });
-    }
-  }, []);
+  const scrollByStep = useCallback(
+    (direction: -1 | 1) => {
+      const el = scrollRef.current;
+      if (!el) return;
 
-  // Auto scroll effect
+      // Ensure there is always runway before triggering smooth scroll
+      wrapScrollPosition(el);
+
+      // Pause auto-scroll while smooth button animation completes
+      pauseTemporarily(1400);
+
+      const step = Math.min(310, Math.max(230, Math.round(el.clientWidth * 0.75)));
+      el.scrollBy({ left: direction * step, behavior: 'smooth' });
+    },
+    [pauseTemporarily, wrapScrollPosition]
+  );
+
+  const handleScrollLeft = useCallback(() => scrollByStep(-1), [scrollByStep]);
+  const handleScrollRight = useCallback(() => scrollByStep(1), [scrollByStep]);
+
+  // Position scroll track in the middle set on mount and run smooth rAF auto-scroll
   useEffect(() => {
-    if (isPaused) return;
-    const interval = window.setInterval(() => {
-      if (scrollRef.current) {
-        const { scrollLeft, scrollWidth } = scrollRef.current;
-        if (scrollLeft >= scrollWidth * 0.66) {
-          scrollRef.current.scrollTo({ left: scrollWidth * 0.33, behavior: 'auto' });
-        } else {
-          scrollRef.current.scrollBy({ left: 1.5, behavior: 'smooth' });
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const initScroll = () => {
+      const oneSetWidth = el.scrollWidth / 3;
+      if (oneSetWidth > 0 && el.scrollLeft < oneSetWidth * 0.5) {
+        el.scrollLeft = oneSetWidth;
+      }
+    };
+
+    initScroll();
+    const initTimer = window.setTimeout(initScroll, 120);
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let rafId = 0;
+    let lastTimestamp = performance.now();
+
+    const tick = (now: number) => {
+      const dtSeconds = Math.min(0.05, Math.max(0, (now - lastTimestamp) / 1000));
+      lastTimestamp = now;
+
+      const isPaused =
+        prefersReducedMotion ||
+        isMouseHoverRef.current ||
+        isTouchingRef.current ||
+        now < pauseUntilRef.current;
+
+      if (!isPaused && el.scrollWidth > el.clientWidth) {
+        // Accumulate sub-pixel increments so mobile browsers that integer-truncate scrollLeft still advance smoothly
+        subPixelCarryRef.current += AUTO_SCROLL_SPEED_PX_PER_SEC * dtSeconds;
+        const wholePixels = Math.floor(subPixelCarryRef.current);
+        if (wholePixels >= 1) {
+          subPixelCarryRef.current -= wholePixels;
+          el.scrollLeft += wholePixels;
+
+          const oneSetWidth = el.scrollWidth / 3;
+          if (oneSetWidth > 0 && el.scrollLeft >= oneSetWidth * 2) {
+            el.scrollLeft -= oneSetWidth;
+          }
         }
       }
-    }, 30);
-    return () => window.clearInterval(interval);
-  }, [isPaused]);
 
-  // Set initial scroll position to middle set on mount
-  useEffect(() => {
-    if (scrollRef.current) {
-      const { scrollWidth } = scrollRef.current;
-      scrollRef.current.scrollTo({ left: scrollWidth * 0.33, behavior: 'auto' });
-    }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+
+    return () => {
+      window.clearTimeout(initTimer);
+      window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
@@ -154,28 +216,26 @@ export default function ClientsSection() {
       className="bg-white border-b border-[#D1D8F2] py-14 lg:py-16 overflow-hidden"
     >
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 mb-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#D1D8F2]">
-          <div>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.65rem,2.8vw,3.15rem)] w-full">
-              Clients we have worked with
-            </h2>
-          </div>
+        <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#D1D8F2]">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,2.8vw,3.15rem)]">
+            Clients we have worked with
+          </h2>
 
           {/* Left / Right scroll buttons */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={handleScrollLeft}
-              aria-label="Scroll left"
-              className="w-11 h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95"
+              aria-label="Scroll clients left"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               type="button"
               onClick={handleScrollRight}
-              aria-label="Scroll right"
-              className="w-11 h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95"
+              aria-label="Scroll clients right"
+              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -185,24 +245,47 @@ export default function ClientsSection() {
 
       {/* Horizontal Scrollable Track */}
       <div
-        className="relative w-full overflow-hidden"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        onFocus={() => setIsPaused(true)}
-        onBlur={() => setIsPaused(false)}
+        className="relative w-full"
+        onPointerEnter={(e) => {
+          if (e.pointerType === 'mouse') {
+            isMouseHoverRef.current = true;
+          }
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === 'mouse') {
+            isMouseHoverRef.current = false;
+          }
+        }}
       >
-        <div className="absolute left-0 inset-y-0 w-16 sm:w-28 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 inset-y-0 w-16 sm:w-28 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 inset-y-0 w-8 sm:w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 inset-y-0 w-8 sm:w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
         <div
           ref={scrollRef}
-          className="flex gap-6 overflow-x-auto scrollbar-none px-6 md:px-10 lg:px-14 xl:px-16 py-3 select-none scroll-smooth"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          onTouchStart={() => {
+            isTouchingRef.current = true;
+          }}
+          onTouchEnd={() => {
+            isTouchingRef.current = false;
+            pauseTemporarily(2000);
+          }}
+          onTouchCancel={() => {
+            isTouchingRef.current = false;
+            pauseTemporarily(1500);
+          }}
+          onWheel={() => pauseTemporarily(1800)}
+          className="flex gap-4 sm:gap-6 overflow-x-auto px-6 md:px-10 lg:px-14 xl:px-16 py-3 select-none [&::-webkit-scrollbar]:hidden"
+          style={{
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none',
+            WebkitOverflowScrolling: 'touch',
+            touchAction: 'pan-x pan-y',
+          }}
         >
-          {trippledClients.map((client, idx) => (
+          {tripledClients.map((client, idx) => (
             <div
               key={`${client.name}-${idx}`}
-              className="group w-[260px] sm:w-[290px] bg-[#F7F8FE] border border-[#D1D8F2] rounded-xl px-5 py-6 flex flex-col items-center justify-center text-center shrink-0 transition-all hover:border-[#283eb0]/60 hover:bg-[#EEF1FD] hover:shadow-sm"
+              className="group w-[225px] sm:w-[275px] bg-[#F7F8FE] border border-[#D1D8F2] rounded-xl px-5 py-6 flex flex-col items-center justify-center text-center shrink-0 transition-all hover:border-[#283eb0]/60 hover:bg-[#EEF1FD] hover:shadow-sm"
             >
               <div className="h-[64px] w-full flex items-center justify-center">
                 {client.isBadge ? (
@@ -213,6 +296,7 @@ export default function ClientsSection() {
                   <img
                     src={client.logoSrc}
                     alt={client.fullName}
+                    draggable={false}
                     className={`${client.logoClassName} object-contain object-center transition-transform duration-200 group-hover:scale-[1.03]`}
                   />
                 )}
