@@ -227,6 +227,52 @@ UCL = [Average] + ( 'Control Limit'[Control Limit Value] * [RollAvg] )`,
   },
 ];
 
+function FramedBlogImage({
+  src,
+  alt,
+  bg = 'white',
+  size = 'card',
+}: {
+  src: string;
+  alt: string;
+  bg?: 'white' | 'dark';
+  size?: 'lead' | 'card' | 'drawer';
+}) {
+  const outerPadding =
+    size === 'lead'
+      ? 'p-5 sm:p-7 lg:p-8'
+      : size === 'drawer'
+        ? 'p-4 sm:p-5'
+        : 'p-4 sm:p-5';
+  const heightClass =
+    size === 'lead'
+      ? 'aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[320px]'
+      : size === 'drawer'
+        ? 'min-h-[200px]'
+        : 'aspect-[16/10]';
+
+  return (
+    <div
+      className={`bg-[#F8FAFC] flex items-center justify-center ${outerPadding} ${heightClass}`}
+    >
+      <div
+        className={`w-full h-full flex items-center justify-center rounded-xl overflow-hidden border border-slate-200/80 shadow-[0_6px_18px_-10px_rgba(9,18,79,0.16)] ${
+          bg === 'dark' ? 'bg-black p-2' : 'bg-white p-2.5 sm:p-3'
+        }`}
+      >
+        <img
+          src={src}
+          alt={alt}
+          referrerPolicy="no-referrer"
+          className={`w-full h-full object-contain transition-transform duration-300 ease-out ${
+            size === 'drawer' ? 'max-h-72' : 'group-hover:scale-[1.025]'
+          }`}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function BlogSection() {
   const [category, setCategory] = useState<BlogCategory>('All');
   const [activeArticle, setActiveArticle] = useState<BlogArticle | null>(null);
@@ -251,209 +297,154 @@ export default function BlogSection() {
   return (
     <section
       id="blogs"
-      className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]"
+      className="py-14 sm:py-20 bg-white border-b border-slate-200/80"
     >
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
-        {/* Full-width unified section header */}
-        <div className="w-full mb-8 sm:mb-9 pb-5 border-b border-[#BAC4EB]">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2">
-            Articles &amp; guides
-          </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,2.9vw,3.45rem)] w-full">
-            Practical guides on Power BI, DAX, and SQL
-          </h2>
-          <div className="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <p className="text-[15px] sm:text-[16px] leading-relaxed text-slate-700">
-              Step-by-step tutorials published by Teena Meena on Power BI visuals, DAX, and SQL joins.
+        {/* Clean editorial section header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1F8A82] mb-2">
+              Articles &amp; guides
             </p>
-            <div
-              role="tablist"
-              aria-label="Filter articles by topic"
-              className="flex flex-nowrap sm:flex-wrap items-center gap-1 p-1 bg-white/85 border border-[#C5CEF0] rounded-lg w-full sm:w-fit overflow-x-auto [&::-webkit-scrollbar]:hidden shrink-0"
-            >
-              {BLOG_CATEGORIES.map((item) => {
-                const active = category === item;
-                return (
-                  <button
-                    key={item}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setCategory(item)}
-                    className={`px-3.5 min-h-[40px] py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                      active
-                        ? 'bg-[#09124f] text-white font-semibold shadow-xs'
-                        : 'text-slate-600 hover:text-[#09124f]'
-                    }`}
-                  >
-                    {item}
-                  </button>
-                );
-              })}
-            </div>
+            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.25rem)] [text-wrap:balance]">
+              Practical guides on Power BI, DAX, and SQL
+            </h2>
+            <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-slate-600">
+              Step-by-step tutorials published by Teena Meena on dashboards, DAX measures, and SQL joins.
+            </p>
+          </div>
+
+          <div
+            role="tablist"
+            aria-label="Filter articles by topic"
+            className="flex flex-nowrap sm:flex-wrap items-center gap-1 p-1 bg-[#F1F5F9] rounded-lg w-full sm:w-fit overflow-x-auto [&::-webkit-scrollbar]:hidden shrink-0"
+          >
+            {BLOG_CATEGORIES.map((item) => {
+              const active = category === item;
+              return (
+                <button
+                  key={item}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setCategory(item)}
+                  className={`px-3.5 min-h-[38px] py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    active
+                      ? 'bg-[#09124f] text-white font-semibold shadow-xs'
+                      : 'text-slate-600 hover:text-[#09124f]'
+                  }`}
+                >
+                  {item}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* 1 featured card + 2x2 grid when showing All */}
-        {leadArticle ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* Lead featured article */}
-            <article className="lg:col-span-5 bg-white rounded-2xl overflow-hidden shadow-[0_14px_34px_-14px_rgba(9,18,79,0.18)] flex flex-col justify-between">
+        {/* Featured lead article showcasing its original diagram cleanly matted */}
+        {leadArticle && (
+          <article className="group relative mb-6 sm:mb-8 bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-[#6EC6C1]/80 hover:shadow-[0_18px_38px_-18px_rgba(9,18,79,0.16)] transition-all duration-200 grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-slate-100">
+              <FramedBlogImage
+                src={leadArticle.coverImage}
+                alt={leadArticle.coverAlt}
+                bg={leadArticle.coverBg}
+                size="lead"
+              />
+            </div>
+
+            <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
               <div>
-                <div
-                  className="h-1 w-full bg-gradient-to-r from-[#09124f] via-[#283eb0] to-[#6366f1]"
-                  aria-hidden="true"
-                />
-                <div className="bg-white border-b border-slate-100 p-4 sm:p-5">
-                  <img
-                    src={leadArticle.coverImage}
-                    alt={leadArticle.coverAlt}
-                    className="w-full h-48 sm:h-56 object-contain rounded-lg"
+                <p className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span className="font-semibold text-[#1F8A82]">{leadArticle.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="tabular-nums">{leadArticle.published}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="tabular-nums">{leadArticle.readTime}</span>
+                </p>
+
+                <h3 className="font-display text-2xl sm:text-[26px] font-bold tracking-[-0.025em] text-[#09124f] leading-[1.22] mt-3 [text-wrap:balance]">
+                  <button
+                    type="button"
+                    onClick={() => setActiveArticle(leadArticle)}
+                    className="text-left focus:outline-none after:absolute after:inset-0 cursor-pointer"
+                  >
+                    {leadArticle.title}
+                  </button>
+                </h3>
+
+                <p className="mt-3.5 text-[15px] leading-[1.65] text-slate-600 line-clamp-3">
+                  {leadArticle.excerpt}
+                </p>
+              </div>
+
+              <div className="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+                <span className="text-xs font-medium text-slate-500">{leadArticle.author}</span>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#09124f] group-hover:text-[#1F8A82] transition-colors whitespace-nowrap shrink-0">
+                  <span>Read post</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </div>
+          </article>
+        )}
+
+        {/* Clean balanced grid of original tutorial diagrams & screenshots */}
+        <div
+          className={`grid grid-cols-1 md:grid-cols-2 ${
+            !leadArticle && secondaryArticles.length >= 3 ? 'lg:grid-cols-3' : ''
+          } gap-6 items-stretch`}
+        >
+          {secondaryArticles.map((article) => (
+            <article
+              key={article.id}
+              className="group relative bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-[#6EC6C1]/80 hover:shadow-[0_16px_34px_-16px_rgba(9,18,79,0.14)] transition-all duration-200 flex flex-col justify-between"
+            >
+              <div>
+                <div className="border-b border-slate-100">
+                  <FramedBlogImage
+                    src={article.coverImage}
+                    alt={article.coverAlt}
+                    bg={article.coverBg}
+                    size="card"
                   />
                 </div>
+
                 <div className="p-6">
-                  <p className="text-xs font-medium text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                    <span className="font-semibold text-[#24389c]">{leadArticle.category}</span>
+                  <p className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                    <span className="font-semibold text-[#1F8A82]">{article.category}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{leadArticle.published}</span>
+                    <span className="tabular-nums">{article.published}</span>
                     <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{leadArticle.readTime}</span>
+                    <span className="tabular-nums">{article.readTime}</span>
                   </p>
 
-                  <h3 className="font-display text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#09124f] leading-snug mt-2.5">
-                    {leadArticle.title}
-                  </h3>
-
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                    {leadArticle.excerpt}
-                  </p>
-
-                  <div className="mt-5 rounded-xl overflow-hidden bg-[#09124f] border border-[#1a2778]">
-                    <div className="px-4 py-1.5 border-b border-white/10 text-xs font-mono text-indigo-200">
-                      {leadArticle.codeLabel}
-                    </div>
-                    <pre className="p-3.5 text-xs leading-relaxed font-mono text-slate-100 overflow-x-auto">
-                      <code>{leadArticle.codeSnippet?.split('\n').slice(0, 10).join('\n')}</code>
-                    </pre>
-                  </div>
-                </div>
-              </div>
-
-              <div className="px-6 py-4 bg-[#F4F6FE] border-t border-[#DFE4F7] flex items-center justify-between gap-4">
-                <span className="text-xs font-medium text-slate-600">{leadArticle.author}</span>
-                <button
-                  type="button"
-                  onClick={() => setActiveArticle(leadArticle)}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#09124f] hover:text-[#24389c] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <span>Read post</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </article>
-
-            {/* 2x2 grid of the other 4 real Wix posts */}
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {secondaryArticles.map((article) => (
-                <article
-                  key={article.id}
-                  className="bg-white rounded-2xl overflow-hidden shadow-[0_10px_26px_-12px_rgba(9,18,79,0.16)] hover:shadow-[0_16px_34px_-12px_rgba(9,18,79,0.22)] transition-shadow flex flex-col justify-between"
-                >
-                  <div>
-                    <div
-                      className={`h-40 border-b border-slate-100 p-3 flex items-center justify-center ${
-                        article.coverBg === 'dark' ? 'bg-black' : 'bg-white'
-                      }`}
-                    >
-                      <img
-                        src={article.coverImage}
-                        alt={article.coverAlt}
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                    <div className="p-5">
-                      <p className="text-xs font-medium text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                        <span className="font-semibold text-[#24389c]">{article.category}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{article.published}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{article.readTime}</span>
-                      </p>
-                      <h3 className="font-display text-base sm:text-[17px] font-bold tracking-[-0.015em] text-[#09124f] leading-snug mt-2">
-                        {article.title}
-                      </h3>
-                      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 line-clamp-3">
-                        {article.excerpt}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="px-5 py-3.5 bg-[#F4F6FE] border-t border-[#DFE4F7] flex items-center justify-between gap-4">
-                    <span className="text-xs text-slate-600">{article.author}</span>
+                  <h3 className="font-display text-lg sm:text-[19px] font-bold tracking-[-0.02em] text-[#09124f] leading-[1.3] mt-2.5 [text-wrap:balance]">
                     <button
                       type="button"
                       onClick={() => setActiveArticle(article)}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#24389c] hover:text-[#09124f] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="text-left focus:outline-none after:absolute after:inset-0 cursor-pointer"
                     >
-                      <span>Read post</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {secondaryArticles.map((article) => (
-              <article
-                key={article.id}
-                className="bg-white rounded-2xl overflow-hidden shadow-[0_10px_26px_-12px_rgba(9,18,79,0.16)] flex flex-col justify-between"
-              >
-                <div>
-                  <div
-                    className={`h-44 border-b border-slate-100 p-3 flex items-center justify-center ${
-                      article.coverBg === 'dark' ? 'bg-black' : 'bg-white'
-                    }`}
-                  >
-                    <img
-                      src={article.coverImage}
-                      alt={article.coverAlt}
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <p className="text-xs font-medium text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <span className="font-semibold text-[#24389c]">{article.category}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">{article.published}</span>
-                      <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">{article.readTime}</span>
-                    </p>
-                    <h3 className="font-display text-lg font-bold tracking-[-0.015em] text-[#09124f] leading-snug mt-2">
                       {article.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                      {article.excerpt}
-                    </p>
-                  </div>
-                </div>
+                    </button>
+                  </h3>
 
-                <div className="px-6 py-4 bg-[#F4F6FE] border-t border-[#DFE4F7] flex items-center justify-between gap-4">
-                  <span className="text-xs text-slate-600">{article.author}</span>
-                  <button
-                    type="button"
-                    onClick={() => setActiveArticle(article)}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#24389c] hover:text-[#09124f] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span>Read post</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  <p className="mt-2.5 text-sm leading-[1.6] text-slate-600 line-clamp-2">
+                    {article.excerpt}
+                  </p>
                 </div>
-              </article>
-            ))}
-          </div>
-        )}
+              </div>
+
+              <div className="mx-6 mb-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+                <span className="text-xs font-medium text-slate-500">{article.author}</span>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#09124f] group-hover:text-[#1F8A82] transition-colors whitespace-nowrap shrink-0">
+                  <span>Read post</span>
+                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
 
       {/* Article Reader Slide-Over Drawer */}
@@ -465,14 +456,14 @@ export default function BlogSection() {
           aria-labelledby="blog-drawer-title"
         >
           <div
-            className="fixed inset-0 bg-slate-900/45 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-[#071336]/55 backdrop-blur-[2px]"
             onClick={() => setActiveArticle(null)}
             aria-hidden="true"
           />
           <aside className="relative z-10 w-full max-w-2xl bg-white h-full overflow-y-auto shadow-2xl flex flex-col">
-            <div className="sticky top-0 z-10 bg-[#09124f] px-6 sm:px-8 py-5 flex items-start justify-between gap-4">
+            <div className="sticky top-0 z-10 bg-[#071336] px-6 sm:px-8 py-5 flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <p className="text-xs font-medium text-indigo-200 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <p className="text-xs font-medium text-[#8FD6D2] flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{activeArticle.category}</span>
                   <span aria-hidden="true">·</span>
@@ -498,15 +489,12 @@ export default function BlogSection() {
             </div>
 
             <div className="p-6 sm:p-8 space-y-6 flex-1">
-              <div
-                className={`rounded-xl border border-slate-200 p-4 flex items-center justify-center ${
-                  activeArticle.coverBg === 'dark' ? 'bg-black' : 'bg-white'
-                }`}
-              >
-                <img
+              <div className="rounded-xl overflow-hidden border border-slate-200">
+                <FramedBlogImage
                   src={activeArticle.coverImage}
                   alt={activeArticle.coverAlt}
-                  className="w-full max-h-72 object-contain"
+                  bg={activeArticle.coverBg}
+                  size="drawer"
                 />
               </div>
 
@@ -526,8 +514,8 @@ export default function BlogSection() {
               </div>
 
               {activeArticle.codeSnippet && (
-                <div className="rounded-xl overflow-hidden bg-[#09124f] border border-[#1a2778]">
-                  <div className="px-4 py-2 border-b border-white/10 text-xs font-mono text-indigo-200">
+                <div className="rounded-xl overflow-hidden bg-[#071336] border border-[#1a2778]">
+                  <div className="px-4 py-2 border-b border-white/10 text-xs font-mono text-[#8FD6D2]">
                     {activeArticle.codeLabel}
                   </div>
                   <pre className="p-4 text-[13px] leading-relaxed font-mono text-slate-100 overflow-x-auto">
@@ -552,7 +540,7 @@ export default function BlogSection() {
               )}
             </div>
 
-            <div className="px-6 sm:px-8 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-4">
+            <div className="px-6 sm:px-8 py-4 bg-[#F8FAFC] border-t border-slate-200 flex items-center justify-between gap-4">
               <span className="text-xs font-medium text-slate-600">
                 Written by {activeArticle.author}
               </span>
