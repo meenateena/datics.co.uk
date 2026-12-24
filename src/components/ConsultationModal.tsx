@@ -22,10 +22,9 @@ interface ConsultationModalProps {
 }
 
 const CONSULTATION_TOPICS = [
-  'Business Intelligence & Power BI Strategy',
-  'Microsoft Fabric & Data Lake Architecture',
-  'Databricks, Python & Data Engineering',
-  'Tableau / Qlik Sense & BI Migration',
+  'Microsoft Power BI & BI Strategy',
+  'Microsoft Fabric & Azure Data Platform',
+  'Databricks & Data Engineering',
   'Data Governance, Security & Quality',
   'Executive Dashboards & KPI Design',
   'Corporate Team Training & Upskilling',
@@ -523,7 +522,7 @@ export default function ConsultationModal({ isOpen, onClose }: ConsultationModal
                   rows={3}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Tell us about your current data platform, BI tools (Power BI, Fabric, Databricks, Tableau, Qlik), or key business objectives..."
+                  placeholder="Tell us about your current data platform (Power BI, Microsoft Fabric, Azure, Databricks) or key business objectives..."
                   className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-500 resize-y"
                 />
               </div>

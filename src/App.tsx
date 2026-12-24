@@ -1,14 +1,28 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Building2, CalendarDays, CheckCircle2, Laptop, Mail, Monitor, Users } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import {
+  ArrowLeftRight,
+  ArrowRight,
+  BarChart3,
+  Bot,
+  Check,
+  Compass,
+  Database,
+  FileSpreadsheet,
+  GraduationCap,
+  Layers,
+  RefreshCw,
+  ShieldCheck,
+  Workflow,
+} from 'lucide-react';
 import Navbar from './components/Navbar';
-import SafeImage from './components/SafeImage';
+import TrainingPage from './components/TrainingPage';
 import SyllabusDrawer from './components/SyllabusDrawer';
-import PowerBiShowcase from './components/PowerBiShowcase';
-import CurriculumLab from './components/CurriculumLab';
+import ClientsSection from './components/ClientsSection';
 import CustomerFeedback from './components/CustomerFeedback';
 import BlogSection from './components/BlogSection';
 import ForumSection from './components/ForumSection';
 import EnquiryForm from './components/EnquiryForm';
+import MeetOurTeam from './components/MeetOurTeam';
 import ConsultationModal from './components/ConsultationModal';
 import BookingCheckoutModal, {
   BOOKINGS_STORAGE_KEY,
@@ -16,26 +30,146 @@ import BookingCheckoutModal, {
   PENDING_STRIPE_STORAGE_KEY,
 } from './components/BookingCheckoutModal';
 import {
-  COHORT_DATES,
   COURSES,
   CohortDate,
   Course,
   getFormspreeEndpoint,
-  IMAGES,
-  TrackCategory,
 } from './data/trainingData';
 
-const COURSE_FILTERS: { id: TrackCategory; label: string }[] = [
-  { id: 'all', label: 'All Power BI' },
-  { id: 'power-bi', label: 'Courses & DAX' },
-  { id: 'team', label: 'Bespoke & Teams' },
-];
+type PageRoute = 'home' | 'training';
 
-const SCHEDULE_FORMATS = ['All Formats', 'Live Online (Teams)', 'Live Online (Zoom)'] as const;
+function getPageFromHash(): PageRoute {
+  return window.location.hash.startsWith('#/training') ? 'training' : 'home';
+}
+
+const CONSULTANCY_CAPABILITIES = [
+  {
+    title: 'Excel to Power BI',
+    icon: FileSpreadsheet,
+    bullets: [
+      'Replace time-consuming spreadsheets',
+      'Eliminate manual data entry & errors',
+      'Interactive Power BI dashboards',
+    ],
+  },
+  {
+    title: 'Power BI Migration',
+    icon: ArrowLeftRight,
+    bullets: [
+      'Migrate QlikView & Qlik Sense',
+      'Migrate Tableau & Looker Studio',
+      'Seamless transition to Power BI',
+    ],
+  },
+  {
+    title: 'Reporting Automation',
+    icon: Workflow,
+    bullets: [
+      'Automated data collection',
+      'Automated transformation pipelines',
+      'Scheduled reporting & distribution',
+    ],
+  },
+  {
+    title: 'Data Integration',
+    icon: Database,
+    bullets: [
+      'Connect SQL Server & SharePoint',
+      'Integrate Azure & Databricks',
+      'Unified multi-source reporting',
+    ],
+  },
+  {
+    title: 'Data Quality',
+    icon: ShieldCheck,
+    bullets: [
+      'Reduce human reporting errors',
+      'Eliminate data inconsistencies',
+      'Reliable, trusted business metrics',
+    ],
+  },
+  {
+    title: 'Business Dashboards',
+    icon: BarChart3,
+    bullets: [
+      'Intuitive visual hierarchy',
+      'Interactive executive KPI views',
+      'Actionable business insights',
+    ],
+  },
+  {
+    title: 'BI Modernisation',
+    icon: RefreshCw,
+    bullets: [
+      'Replace outdated reporting systems',
+      'Modern, scalable BI solutions',
+      'Faster, efficient analytics workflows',
+    ],
+  },
+  {
+    title: 'Power BI Strategy',
+    icon: Compass,
+    bullets: [
+      'Governance & adoption planning',
+      'Scalable BI operating model',
+      'Long-term Power BI success',
+    ],
+  },
+] as const;
+
+const ANALYTICS_SERVICES = [
+  {
+    title: 'Power BI Development & Optimisation',
+    description:
+      'Custom dashboards, semantic data modelling, advanced DAX development, report speed tuning and capacity efficiency tailored to your business.',
+    icon: BarChart3,
+  },
+  {
+    title: 'Power BI Strategy & Governance',
+    description:
+      'Define your Power BI roadmap, workspace architecture, security frameworks, access management and enterprise governance standards.',
+    icon: Compass,
+  },
+  {
+    title: 'Power BI Migration',
+    description:
+      'Modernise your reporting environment by migrating Excel, Qlik, Tableau, SAP BusinessObjects and Looker Studio reports to Power BI.',
+    icon: ArrowLeftRight,
+  },
+  {
+    title: 'Intelligent Reporting Automation',
+    description:
+      'Eliminate manual data entry and repetitive reporting through end-to-end automation, from data extraction to dashboard delivery.',
+    icon: Workflow,
+  },
+  {
+    title: 'Data Engineering & Integration',
+    description:
+      'Build scalable data pipelines and integrate SQL, Azure, Databricks, APIs and multiple business data sources.',
+    icon: Database,
+  },
+  {
+    title: 'Microsoft Fabric Consultancy',
+    description:
+      'Design and implement modern data architectures using OneLake, Lakehouse, Data Warehouse, Data Factory and Direct Lake.',
+    icon: Layers,
+  },
+  {
+    title: 'AI, Copilot & Machine Learning',
+    description:
+      'Unlock intelligent analytics, predictive insights, Copilot capabilities and AI-powered business process automation.',
+    icon: Bot,
+  },
+  {
+    title: 'Training, Consultancy & Support',
+    description:
+      'Tailored Power BI training from beginner to advanced, alongside experienced consultants for ongoing support, enhancements and project delivery.',
+    icon: GraduationCap,
+  },
+] as const;
 
 export default function App() {
-  const [courseFilter, setCourseFilter] = useState<TrackCategory>('all');
-  const [scheduleFormat, setScheduleFormat] = useState<(typeof SCHEDULE_FORMATS)[number]>('All Formats');
+  const [currentPage, setCurrentPage] = useState<PageRoute>(() => getPageFromHash());
   const [activeCourse, setActiveCourse] = useState<Course | null>(null);
   const [bookingCourse, setBookingCourse] = useState<Course | null>(null);
   const [bookingCohort, setBookingCohort] = useState<CohortDate | null>(null);
@@ -46,6 +180,16 @@ export default function App() {
   const [enquiryCohortLabel, setEnquiryCohortLabel] = useState<string>('');
   const [trainingMode, setTrainingMode] = useState<'live-online' | 'on-site'>('live-online');
   const [consultationModalOpen, setConsultationModalOpen] = useState(false);
+
+  // Sync page state with browser hash (supports Back/Forward & direct #/training links)
+  useEffect(() => {
+    const handleHashChange = () => {
+      const nextPage = getPageFromHash();
+      setCurrentPage(nextPage);
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   // Auto-open the booking receipt when Stripe redirects back with ?payment=success
   useEffect(() => {
@@ -124,16 +268,44 @@ export default function App() {
     }
   }, []);
 
-  const filteredCourses = useMemo(() => {
-    if (courseFilter === 'all') return COURSES;
-    return COURSES.filter((course) => course.track === courseFilter);
-  }, [courseFilter]);
-
-  const filteredCohorts = useMemo(() => {
-    return COHORT_DATES.filter((cohort) => {
-      return scheduleFormat === 'All Formats' || cohort.format === scheduleFormat;
+  const scrollToSection = useCallback((sectionId?: string) => {
+    if (!sectionId) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    window.requestAnimationFrame(() => {
+      window.setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
     });
-  }, [scheduleFormat]);
+  }, []);
+
+  const navigateToHome = useCallback(
+    (sectionId?: string) => {
+      if (currentPage !== 'home') {
+        window.history.pushState(null, '', window.location.pathname + window.location.search);
+        setCurrentPage('home');
+      }
+      scrollToSection(sectionId);
+    },
+    [currentPage, scrollToSection]
+  );
+
+  const navigateToTraining = useCallback(
+    (sectionId?: string) => {
+      if (currentPage !== 'training') {
+        window.history.pushState(
+          null,
+          '',
+          window.location.pathname + window.location.search + '#/training'
+        );
+        setCurrentPage('training');
+      }
+      scrollToSection(sectionId);
+    },
+    [currentPage, scrollToSection]
+  );
 
   const scrollToEnquiry = (
     courseId: string,
@@ -144,8 +316,7 @@ export default function App() {
     setEnquiryCourseId(courseId);
     setEnquiryMode(mode);
     setEnquiryCohortLabel(cohortLabel);
-    const el = document.getElementById('enquire');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    navigateToHome('enquire');
   };
 
   const openBooking = (course: Course, cohort: CohortDate | null = null) => {
@@ -172,71 +343,108 @@ export default function App() {
     <div id="top" className="min-h-screen flex flex-col bg-white text-slate-900">
       <div className={bookingCourse ? 'print:hidden flex flex-col min-h-screen' : 'flex flex-col min-h-screen'}>
       <Navbar
+        currentPage={currentPage}
+        onNavigateHome={navigateToHome}
+        onNavigateTraining={navigateToTraining}
         onBookConsultation={() => setConsultationModalOpen(true)}
       />
 
       <main className="flex-1">
-        {/* First section: Turning Data into Business Advantage */}
+        {currentPage === 'training' ? (
+          <TrainingPage
+            trainingMode={trainingMode}
+            onChangeTrainingMode={setTrainingMode}
+            onViewSyllabus={(course) => setActiveCourse(course)}
+            onOpenBooking={(course, cohort) => openBooking(course, cohort ?? null)}
+            onReserveCohort={handleReserveCohort}
+            onEnquire={(courseId, mode, cohortLabel) =>
+              scrollToEnquiry(courseId, mode, cohortLabel)
+            }
+            onBackHome={() => navigateToHome()}
+          />
+        ) : (
+          <>
+        {/* First section: Transform Your Data. Automate Your Reporting. Empower Your Business. */}
         <section id="about" className="bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] text-slate-900 border-b border-[#D1D8F2]">
           <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 py-12 lg:py-16 space-y-8">
-            {/* Full-width Turning Data into Business Advantage */}
+            {/* Full-width Transform Your Data. Automate Your Reporting. Empower Your Business. */}
             <div className="w-full space-y-4">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">
-                  Datics Analytics Ltd
-                </p>
-                <h1 className="font-display font-extrabold tracking-[-0.035em] text-[#09124f] leading-[1.08] text-[clamp(1.85rem,3.2vw,3.6rem)] w-full">
-                  Turning Data into Business Advantage
+                <h1 className="font-display font-extrabold tracking-[-0.035em] text-[#09124f] leading-[1.12] text-[clamp(1.35rem,2.3vw,2.75rem)] lg:whitespace-nowrap w-full">
+                  Transform Your Data. Automate Your Reporting. Empower Your Business.
                 </h1>
               </div>
 
               <p className="text-[16.5px] leading-relaxed text-slate-700 w-full">
-                Datics Analytics Ltd delivers enterprise-grade data and analytics solutions backed by over a decade of industry experience. We specialise in Microsoft Power BI, Fabric, Databricks, Python, Tableau, Qlik Sense and other data analysis technologies, helping businesses transform complex data into actionable insights.
+                Datics Analytics Ltd is a UK-based data and analytics consultancy specialising in Power BI, Microsoft Fabric, Azure and Databricks.
               </p>
 
-              <p className="text-[16px] font-semibold leading-relaxed text-[#09124f] border-l-4 border-[#283eb0] pl-4 py-1 w-full">
-                We don&apos;t just build dashboards. We build the data foundations that enable better business decisions.
+              <p className="text-[16px] font-medium leading-relaxed text-[#09124f] border-l-4 border-[#283eb0] pl-4 py-1 w-full">
+                We help organisations eliminate manual reporting, modernise legacy systems, automate data processes and build scalable analytics solutions that drive business growth.
               </p>
             </div>
 
-            {/* Why Datics Analytics? all in one row before Book a Consultation (no boxes) */}
-            <div className="w-full pt-7 border-t border-[#CFD6F0]">
-              <h2 className="font-display text-lg sm:text-xl font-bold text-[#09124f] tracking-tight mb-4">
-                Why Datics Analytics?
+            {/* 8 capability boxes in a compact 4x2 grid (no white background, icon + title + bullets) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {CONSULTANCY_CAPABILITIES.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div
+                    key={item.title}
+                    className="border border-[#C4CCF0] rounded-xl px-3 py-2.5 hover:border-[#283eb0]/60 transition-colors flex flex-col"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="w-6 h-6 rounded-full bg-[#09124f]/8 text-[#24389c] flex items-center justify-center shrink-0">
+                        <Icon className="w-3 h-3" strokeWidth={2} aria-hidden="true" />
+                      </span>
+                      <h2 className="font-display text-[13px] font-bold text-[#09124f] tracking-tight leading-snug">
+                        {item.title}
+                      </h2>
+                    </div>
+                    <ul className="mt-1.5 space-y-0.5">
+                      {item.bullets.map((bullet) => (
+                        <li key={bullet} className="flex items-start gap-1.5 text-[11.5px] text-slate-700 leading-[1.35]">
+                          <span className="w-1 h-1 rounded-full bg-[#24389c] mt-1.5 shrink-0" aria-hidden="true" />
+                          <span>{bullet}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Why Datics Analytics? compact boxes in #09124f with bold heading and text underneath */}
+            <div className="w-full pt-5 border-t border-[#CFD6F0]">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#09124f] tracking-[-0.025em] mb-4">
+                Why Datics Analytics Ltd?
               </h2>
 
-              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span className="text-sm font-medium text-slate-800 leading-snug">
-                    12+ Years of Enterprise Experience
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span className="text-sm font-medium text-slate-800 leading-snug">
-                    End-to-End Data &amp; Analytics Expertise
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span className="text-sm font-medium text-slate-800 leading-snug">
-                    Governance-First Approach
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span className="text-sm font-medium text-slate-800 leading-snug">
-                    Business-Focused, Scalable Solutions
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5 sm:col-span-2 lg:col-span-1">
-                  <CheckCircle2 className="w-4 h-4 text-[#24389c] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span className="text-sm font-medium text-slate-800 leading-snug">
-                    Transparent Pricing and Reliable Delivery
-                  </span>
-                </li>
-              </ul>
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                {[
+                  { title: '12+ Years', subtitle: 'Enterprise Power BI Delivery' },
+                  { title: 'End-to-End', subtitle: 'From Strategy to Implementation' },
+                  { title: 'Governance-First', subtitle: 'Secure & Trusted Analytics' },
+                  { title: 'Business-Focused', subtitle: 'Measurable Business Outcomes' },
+                  { title: 'Transparent', subtitle: 'Clear Pricing & Reliable Delivery' },
+                  { title: 'UK-Based', subtitle: 'Specialist Analytics Consultancy' },
+                ].map((item) => (
+                  <div
+                    key={item.title}
+                    className="bg-transparent border-2 border-[#09124f] rounded-lg px-2.5 py-2.5 text-center flex flex-col items-center justify-center shadow-2xs"
+                  >
+                    <div className="flex items-center justify-center gap-1 mb-0.5">
+                      <Check className="w-3.5 h-3.5 text-[#006600] shrink-0" strokeWidth={2.5} aria-hidden="true" />
+                      <span className="font-display text-[13.5px] xl:text-sm font-extrabold tracking-tight text-[#006600] leading-tight">
+                        {item.title}
+                      </span>
+                    </div>
+                    <p className="text-[11px] font-semibold text-slate-700 leading-snug">
+                      {item.subtitle}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div>
@@ -252,299 +460,41 @@ export default function App() {
           </div>
         </section>
 
-        {/* Training workshops hero section */}
-        <section className="bg-[#E4E8FA] border-b border-[#C7CFF0]">
-          <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 pt-12 pb-14 lg:pt-16 lg:pb-20">
-            {/* Full-width hero headline block */}
-            <div className="mb-10 lg:mb-12 w-full">
-              <h2 className="font-display font-extrabold tracking-[-0.035em] text-[#09124f] leading-[1.06] text-[clamp(1.75rem,3.05vw,3.8rem)] w-full">
-                Industry-led training in Power BI, SQL, and Microsoft Fabric.
+        {/* Our Data & Analytics Services section */}
+        <section id="services" className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
+          <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
+            <div className="w-full mb-12 pb-6 border-b border-[#BAC4EB]">
+              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.5rem)] w-full">
+                Our Data &amp; Analytics Services
               </h2>
-              <p className="mt-4 text-lg sm:text-2xl font-medium text-[#24389c] leading-snug w-full">
-                Practical data analytics workshops built around real reporting and day-to-day data tasks.
+              <p className="mt-4 text-[15px] xl:text-[16.5px] leading-relaxed text-slate-700 w-full lg:whitespace-nowrap">
+                Empowering organisations with enterprise-grade data solutions, intelligent automation and modern business intelligence.
+              </p>
+              <p className="mt-2 text-sm font-semibold text-[#24389c]">
+                From Data Strategy to Delivery — Your End-to-End Analytics Partner.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-              <div className="lg:col-span-5 flex flex-col justify-between">
-                <div>
-                  <p className="text-[16.5px] leading-relaxed text-slate-700">
-                    Small-group, hands-on workshops taught by working analytics practitioners. Master Power Query, star-schema modelling, DAX, and T-SQL on realistic business datasets—without slide-deck filler.
-                  </p>
-
-                  {/* Mode of training selector */}
-                  <div className="mt-8 pt-6 border-t border-[#CFD6F0]">
-                    <p className="text-xs font-semibold text-slate-700 mb-3">Mode of training</p>
-                    <div
-                      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3"
-                      role="radiogroup"
-                      aria-label="Mode of training"
-                    >
-                      <button
-                        type="button"
-                        role="radio"
-                        aria-checked={trainingMode === 'on-site'}
-                        onClick={() => setTrainingMode('on-site')}
-                        className={`text-left px-4 py-3.5 rounded-lg border transition-colors cursor-pointer ${
-                          trainingMode === 'on-site'
-                            ? 'bg-indigo-50 border-[#283eb0] text-[#09124f] shadow-2xs ring-1 ring-[#283eb0]/20'
-                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:text-[#09124f]'
-                        }`}
-                      >
-                        <span className="flex items-center gap-2 text-sm font-semibold">
-                          <Building2 className={`w-4 h-4 shrink-0 ${trainingMode === 'on-site' ? 'text-[#24389c]' : 'text-slate-600'}`} aria-hidden="true" />
-                          <span>On-Site</span>
-                        </span>
-                        <span className="block text-xs text-slate-600 mt-1">
-                          Delivered in person at your workplace
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        role="radio"
-                        aria-checked={trainingMode === 'live-online'}
-                        onClick={() => setTrainingMode('live-online')}
-                        className={`text-left px-4 py-3.5 rounded-lg border transition-colors cursor-pointer ${
-                          trainingMode === 'live-online'
-                            ? 'bg-indigo-50 border-[#283eb0] text-[#09124f] shadow-2xs ring-1 ring-[#283eb0]/20'
-                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:text-[#09124f]'
-                        }`}
-                      >
-                        <span className="flex items-center gap-2 text-sm font-semibold">
-                          <Monitor className={`w-4 h-4 shrink-0 ${trainingMode === 'live-online' ? 'text-[#24389c]' : 'text-slate-600'}`} aria-hidden="true" />
-                          <span>Live Online Training</span>
-                        </span>
-                        <span className="block text-xs text-slate-600 mt-1">
-                          Interactive remote labs on Teams or Zoom
-                        </span>
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-8 flex flex-wrap items-center gap-6">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      scrollToEnquiry(
-                        COURSES[0].id,
-                        trainingMode === 'on-site' ? 'team' : 'individual'
-                      )
-                    }
-                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
-                  >
-                    <span>
-                      {trainingMode === 'on-site'
-                        ? 'Enquire for On-Site'
-                        : 'Enquire for Live Online'}
-                    </span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <a
-                    href="#courses"
-                    className="text-sm font-semibold text-[#24389c] hover:text-[#09124f] underline underline-offset-4 decoration-indigo-300 hover:decoration-[#09124f] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    Explore courses
-                  </a>
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <div className="relative w-full h-full min-h-[280px] sm:min-h-[340px] lg:min-h-[380px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
-                  <SafeImage
-                    src={IMAGES.heroWorkshop}
-                    alt="Analysts collaborating around a conference table during a Datics Power BI and SQL training workshop"
-                    fallbackTitle="Analytics Training Workshop"
-                    className="w-full h-full object-cover"
-                  />
-                  <div
-                    className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#09124f]/90 via-[#09124f]/45 to-transparent px-6 pb-5 pt-16"
-                  >
-                    <p className="text-xs font-medium text-indigo-200">
-                      Hands-on practical curriculum
-                    </p>
-                    <p className="text-sm text-white font-semibold mt-0.5">
-                      Data Analytics · Power BI · SQL · Microsoft Fabric
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Full-width 4-column training specifications boxes */}
-            <div className="mt-10 lg:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-indigo-50 hover:border-[#283eb0] transition-colors shadow-2xs">
-                <span className="flex items-center gap-2 text-sm font-semibold text-[#09124f]">
-                  <Users className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-[#24389c] transition-colors" aria-hidden="true" />
-                  <span>Delegates per cohort</span>
-                </span>
-                <span className="block text-xs text-slate-600 mt-1 tabular-nums">
-                  10 max
-                </span>
-              </div>
-
-              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-indigo-50 hover:border-[#283eb0] transition-colors shadow-2xs">
-                <span className="flex items-center gap-2 text-sm font-semibold text-[#09124f]">
-                  <CalendarDays className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-[#24389c] transition-colors" aria-hidden="true" />
-                  <span className="tabular-nums">2–3 Days</span>
-                </span>
-                <span className="block text-xs text-slate-600 mt-1">
-                  Structured hands-on lab formats
-                </span>
-              </div>
-
-              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-indigo-50 hover:border-[#283eb0] transition-colors shadow-2xs">
-                <span className="flex items-center gap-2 text-sm font-semibold text-[#09124f]">
-                  <Laptop className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-[#24389c] transition-colors" aria-hidden="true" />
-                  <span className="tabular-nums">2 Modes</span>
-                </span>
-                <span className="block text-xs text-slate-600 mt-1">
-                  On-Site &amp; Live Online Training
-                </span>
-              </div>
-
-              <div className="group text-left px-4 py-3.5 rounded-lg border bg-white border-slate-200 hover:bg-indigo-50 hover:border-[#283eb0] transition-colors shadow-2xs">
-                <span className="flex items-center gap-2 text-sm font-semibold text-[#09124f]">
-                  <Mail className="w-4 h-4 shrink-0 text-slate-600 group-hover:text-[#24389c] transition-colors" aria-hidden="true" />
-                  <span className="tabular-nums">30 Days</span>
-                </span>
-                <span className="block text-xs text-slate-600 mt-1">
-                  Direct post-course email Q&amp;A
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Course catalogue */}
-        <section id="courses" className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
-          <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
-            <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Training catalogue</p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] w-full">
-                Focused courses for analysts, finance/operations teams, and BI leads
-              </h2>
-              <div className="mt-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <p className="text-[16px] leading-relaxed text-slate-700">
-                  Practical, instructor-led Power BI, DAX, certification, and bespoke team programmes.
-                </p>
-                <div
-                  role="tablist"
-                  aria-label="Filter courses by track"
-                  className="flex flex-wrap items-center gap-1 p-1 bg-white/85 border border-[#C3CCF0] rounded-lg w-fit shrink-0"
-                >
-                  {COURSE_FILTERS.map((item) => {
-                    const isActive = courseFilter === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        role="tab"
-                        type="button"
-                        aria-selected={isActive}
-                        onClick={() => setCourseFilter(item.id)}
-                        className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                          isActive
-                            ? 'bg-[#09124f] text-white font-semibold shadow-xs'
-                            : 'text-slate-600 hover:text-[#09124f]'
-                        }`}
-                      >
-                        {item.label}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* Catalogue grid */}
-            <div
-              className={`grid grid-cols-1 gap-6 ${
-                filteredCourses.length >= 3
-                  ? 'md:grid-cols-2 lg:grid-cols-3'
-                  : 'lg:grid-cols-2'
-              }`}
-            >
-              {filteredCourses.map((course) => {
-                const isFeatured = course.featured && courseFilter === 'all';
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {ANALYTICS_SERVICES.map((service) => {
+                const Icon = service.icon;
                 return (
                   <article
-                    key={course.id}
-                    className={`bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col justify-between transition-all shadow-[0_1px_3px_rgba(9,18,79,0.06)] hover:shadow-md hover:border-[#283eb0]/50 ${
-                      isFeatured ? 'lg:col-span-1' : ''
-                    }`}
+                    key={service.title}
+                    className="bg-white border border-[#C4CCF0] rounded-xl p-4 sm:p-4.5 shadow-[0_1px_3px_rgba(9,18,79,0.04)] hover:border-[#283eb0]/60 hover:shadow-sm transition-all flex flex-col justify-between"
                   >
                     <div>
-                      {course.image && (
-                        <div className="aspect-[16/10] w-full overflow-hidden border-b border-slate-200 bg-slate-100">
-                          <SafeImage
-                            src={course.image}
-                            alt={course.imageAlt || course.title}
-                            fallbackTitle={course.title}
-                            className="w-full h-full object-cover"
-                          />
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className="w-11 h-11 rounded-xl bg-[#09124f]/8 text-[#24389c] flex items-center justify-center shrink-0">
+                          <Icon className="w-6 h-6" strokeWidth={1.8} aria-hidden="true" />
                         </div>
-                      )}
-
-                      <div className="p-6 sm:p-8">
-                        <p className="text-xs font-semibold text-[#24389c]">
-                          <span>{course.index}. {course.trackLabel}</span>
-                          <span aria-hidden="true" className="mx-2 text-slate-500">·</span>
-                          <span className="text-slate-600 font-medium">{course.duration}</span>
-                          <span aria-hidden="true" className="mx-2 text-slate-500">·</span>
-                          <span className="text-slate-600 font-medium">{course.level}</span>
-                        </p>
-
-                        <h3 className="font-display text-xl sm:text-2xl font-bold text-[#09124f] tracking-tight mt-2">
-                          {course.title}
+                        <h3 className="font-display text-sm sm:text-[15px] font-bold text-[#09124f] tracking-tight leading-snug">
+                          {service.title}
                         </h3>
-
-                        <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
-                          {course.summary}
-                        </p>
-
-                        <ul className="mt-5 space-y-2 pt-5 border-t border-slate-100">
-                          {course.outcomes.slice(0, 3).map((outcome) => (
-                            <li key={outcome} className="text-sm text-slate-600 flex items-start gap-2.5">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#283eb0] mt-2 shrink-0" aria-hidden="true" />
-                              <span>{outcome}</span>
-                            </li>
-                          ))}
-                        </ul>
                       </div>
-                    </div>
-
-                    <div className="px-6 sm:px-8 py-5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                      <div>
-                        <span className="font-mono text-lg font-semibold text-[#09124f] tabular-nums">
-                          {course.priceLabel || `£${course.priceGbp.toLocaleString('en-GB')}`}
-                        </span>
-                        <span className="text-xs text-slate-600 ml-2">{course.priceUnit}</span>
-                      </div>
-
-                      <div className="flex items-center gap-4">
-                        <button
-                          type="button"
-                          onClick={() => setActiveCourse(course)}
-                          className="text-sm font-semibold text-[#24389c] hover:text-[#09124f] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                        >
-                          View Syllabus
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (course.priceGbp > 0 && course.track !== 'team') {
-                              openBooking(course, null);
-                            } else {
-                              scrollToEnquiry(course.id, 'team');
-                            }
-                          }}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                        >
-                          <span>{course.ctaLabel || (course.track === 'team' ? 'Enquire' : 'Book')}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
+                      <p className="text-xs sm:text-[13px] leading-relaxed text-slate-600">
+                        {service.description}
+                      </p>
                     </div>
                   </article>
                 );
@@ -553,163 +503,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* Sample Power BI Dashboards Showcase */}
-        <PowerBiShowcase />
+        {/* Clients We Have Worked With Section */}
+        <ClientsSection />
 
-        {/* Interactive SQL & DAX Curriculum Lab */}
-        <CurriculumLab />
-
-        {/* Corporate Team Training */}
-        <section id="teams" className="py-20 lg:py-24 bg-[#E4E8FA] border-b border-[#C7CFF0]">
-          <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
-            <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Private team delivery</p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.55rem,2.7vw,3.2rem)] w-full">
-                Training tailored to your schema, KPIs, and month-end workflow
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-              <div className="lg:col-span-6">
-                <div className="w-full h-full min-h-[280px] sm:min-h-[360px] rounded-xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
-                  <SafeImage
-                    src={IMAGES.corporateTraining}
-                    alt="British instructor leading a small Power BI and SQL data modelling workshop inside a London office"
-                    fallbackTitle="Private Corporate Workshop"
-                    className="w-full h-full object-cover object-center"
-                  />
-                </div>
-              </div>
-
-              <div className="lg:col-span-6 flex flex-col justify-center">
-                <p className="text-[16px] leading-relaxed text-slate-600">
-                  When three or more analysts need to upskill together, a private cohort is usually more cost-effective and far more relevant than public seats. All sessions are delivered live online on Microsoft Teams or Zoom.
-                </p>
-
-                <dl className="mt-8 space-y-5 pt-6 border-t border-[#CFD6F0]">
-                  <div>
-                    <dt className="font-display text-sm font-bold text-[#09124f]">01. Pre-course skills audit</dt>
-                    <dd className="text-sm text-slate-600 mt-1 leading-relaxed">
-                      Every delegate completes a 5-minute baseline check so pacing fits your group without boring advanced users.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-display text-sm font-bold text-[#09124f]">02. Anonymised company datasets</dt>
-                    <dd className="text-sm text-slate-600 mt-1 leading-relaxed">
-                      Swap generic retail sample files for your own reporting tables, cost centres, and UK financial calendar.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt className="font-display text-sm font-bold text-[#09124f]">03. Follow-up office hours</dt>
-                    <dd className="text-sm text-slate-600 mt-1 leading-relaxed">
-                      Two 60-minute clinics included in the month following delivery to unblock real SQL views and live dashboards.
-                    </dd>
-                  </div>
-                </dl>
-
-                <div className="mt-8">
-                  <button
-                    type="button"
-                    onClick={() => scrollToEnquiry('pbi-bespoke', 'team')}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
-                  >
-                    <span>Request Team Proposal</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Upcoming Public Cohort Schedule */}
-        <section id="schedule" className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
-          <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
-            <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Public schedule</p>
-              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.85rem,3.2vw,3.75rem)] w-full">
-                Upcoming cohort dates
-              </h2>
-              <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <p className="text-[16px] text-slate-700">
-                  Upcoming Power BI &amp; DAX cohorts run 09:30–16:30 GMT/BST with regular lab breaks. Seats are capped at 10 delegates.
-                </p>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <label htmlFor="schedule-format-select" className="sr-only">Filter by delivery format</label>
-                  <select
-                    id="schedule-format-select"
-                    value={scheduleFormat}
-                    onChange={(e) => setScheduleFormat(e.target.value as (typeof SCHEDULE_FORMATS)[number])}
-                    className="text-xs sm:text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg px-3 py-2 cursor-pointer"
-                  >
-                    {SCHEDULE_FORMATS.map((fmt) => (
-                      <option key={fmt} value={fmt}>
-                        {fmt}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
-                      <th className="py-3.5 px-6 whitespace-nowrap">Date</th>
-                      <th className="py-3.5 px-4">Course</th>
-                      <th className="py-3.5 px-4 whitespace-nowrap">Format</th>
-                      <th className="py-3.5 px-4 text-right whitespace-nowrap">Seats left</th>
-                      <th className="py-3.5 px-4 text-right whitespace-nowrap">Fee (ex. VAT)</th>
-                      <th className="py-3.5 px-6 text-right whitespace-nowrap">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 text-sm">
-                    {filteredCohorts.length === 0 ? (
-                      <tr>
-                        <td colSpan={6} className="py-10 px-6 text-center text-slate-600">
-                          No cohorts match that combination. Reset filters or request a private team date below.
-                        </td>
-                      </tr>
-                    ) : (
-                      filteredCohorts.map((cohort) => (
-                        <tr key={cohort.id} className="hover:bg-slate-50/80 transition-colors">
-                          <td className="py-4 px-6 font-mono text-xs sm:text-sm font-medium text-[#24389c] tabular-nums whitespace-nowrap">
-                            {cohort.dateRange}
-                          </td>
-                          <td className="py-4 px-4">
-                            <p className="font-semibold text-[#09124f]">{cohort.courseTitle}</p>
-                            <p className="text-xs text-slate-600 mt-0.5">{cohort.trackLabel}</p>
-                          </td>
-                          <td className="py-4 px-4 text-slate-600 whitespace-nowrap">{cohort.format}</td>
-                          <td className="py-4 px-4 font-mono text-right tabular-nums text-slate-600 whitespace-nowrap">
-                            {cohort.seatsLeft} / 10
-                          </td>
-                          <td className="py-4 px-4 font-mono font-semibold text-right tabular-nums text-[#09124f] whitespace-nowrap">
-                            £{cohort.priceGbp.toLocaleString('en-GB')}
-                          </td>
-                          <td className="py-4 px-6 text-right whitespace-nowrap">
-                            <button
-                              type="button"
-                              onClick={() => handleReserveCohort(cohort)}
-                              className="px-3.5 py-1.5 text-xs font-semibold text-[#09124f] border border-slate-300 rounded-lg hover:bg-[#09124f] hover:border-[#09124f] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                            >
-                              Reserve Place
-                            </button>
-                          </td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Customer Feedback with Company Logos */}
+        {/* Client Testimonials Section */}
         <CustomerFeedback />
 
         {/* Articles & Guides Blog Section */}
@@ -717,6 +514,9 @@ export default function App() {
 
         {/* Community Q&A Forum Section */}
         <ForumSection />
+
+        {/* Meet Our Senior Power BI Consultant Section */}
+        <MeetOurTeam onBookConsultation={() => setConsultationModalOpen(true)} />
 
         {/* Booking & Enquiry Form */}
         <EnquiryForm
@@ -729,6 +529,8 @@ export default function App() {
               : 'Live Online Training (Microsoft Teams)'
           }
         />
+          </>
+        )}
       </main>
 
       {/* Executive Navy Footer */}
@@ -747,14 +549,13 @@ export default function App() {
             <div className="md:col-span-3">
               <p className="text-xs font-semibold text-white mb-3">Programmes</p>
               <ul className="space-y-2 text-sm text-slate-300">
-                <li><a href="#courses" className="hover:text-indigo-200 transition-colors">Power BI Courses</a></li>
-                <li><a href="#courses" className="hover:text-indigo-200 transition-colors">DAX Courses</a></li>
-                <li><a href="#dashboards" className="hover:text-indigo-200 transition-colors">Sample Dashboards</a></li>
-                <li><a href="#teams" className="hover:text-indigo-200 transition-colors">Bespoke Power BI Training</a></li>
-                <li><a href="#schedule" className="hover:text-indigo-200 transition-colors">Public Cohort Dates</a></li>
-                <li><a href="#feedback" className="hover:text-indigo-200 transition-colors">Client Testimonial</a></li>
-                <li><a href="#blogs" className="hover:text-indigo-200 transition-colors">Blogs &amp; Guides</a></li>
-                <li><a href="#forum" className="hover:text-indigo-200 transition-colors">Community Forum</a></li>
+                <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-indigo-200 transition-colors cursor-pointer">Power BI Courses</button></li>
+                <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-indigo-200 transition-colors cursor-pointer">DAX Courses</button></li>
+                <li><button type="button" onClick={() => navigateToTraining('teams')} className="hover:text-indigo-200 transition-colors cursor-pointer">Bespoke Power BI Training</button></li>
+                <li><button type="button" onClick={() => navigateToTraining('schedule')} className="hover:text-indigo-200 transition-colors cursor-pointer">Public Cohort Dates</button></li>
+                <li><button type="button" onClick={() => navigateToHome('consultant')} className="hover:text-indigo-200 transition-colors cursor-pointer">Senior Power BI Consultant</button></li>
+                <li><button type="button" onClick={() => navigateToHome('blogs')} className="hover:text-indigo-200 transition-colors cursor-pointer">Blogs &amp; Guides</button></li>
+                <li><button type="button" onClick={() => navigateToHome('forum')} className="hover:text-indigo-200 transition-colors cursor-pointer">Community Forum</button></li>
               </ul>
             </div>
 

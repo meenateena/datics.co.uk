@@ -1,52 +1,104 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { GraduationCap, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
+  currentPage: 'home' | 'training';
+  onNavigateHome: (sectionId?: string) => void;
+  onNavigateTraining: (sectionId?: string) => void;
   onBookConsultation: () => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Courses', href: '#courses' },
-  { label: 'Dashboards', href: '#dashboards' },
-  { label: 'Curriculum', href: '#curriculum' },
-  { label: 'Teams', href: '#teams' },
-  { label: 'Schedule', href: '#schedule' },
-  { label: 'Blogs', href: '#blogs' },
-  { label: 'Forum', href: '#forum' },
+interface NavItem {
+  label: string;
+  page: 'home' | 'training';
+  sectionId?: string;
+}
+
+const HOME_NAV_LINKS: NavItem[] = [
+  { label: 'About', page: 'home', sectionId: 'about' },
+  { label: 'Services', page: 'home', sectionId: 'services' },
+  { label: 'Clients', page: 'home', sectionId: 'clients' },
+  { label: 'Testimonials', page: 'home', sectionId: 'feedback' },
+  { label: 'Blogs', page: 'home', sectionId: 'blogs' },
+  { label: 'Forum', page: 'home', sectionId: 'forum' },
+  { label: 'Our Power BI Expert', page: 'home', sectionId: 'consultant' },
+  { label: 'Contact', page: 'home', sectionId: 'enquire' },
 ];
 
-export default function Navbar({ onBookConsultation }: NavbarProps) {
+const TRAINING_NAV_LINKS: NavItem[] = [
+  { label: 'Home', page: 'home' },
+  { label: 'Courses', page: 'training', sectionId: 'courses' },
+  { label: 'Teams', page: 'training', sectionId: 'teams' },
+  { label: 'Schedule', page: 'training', sectionId: 'schedule' },
+  { label: 'Contact', page: 'home', sectionId: 'enquire' },
+];
+
+export default function Navbar({
+  currentPage,
+  onNavigateHome,
+  onNavigateTraining,
+  onBookConsultation,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navLinks = currentPage === 'training' ? TRAINING_NAV_LINKS : HOME_NAV_LINKS;
+
+  const handleLinkClick = (item: NavItem) => {
+    setMobileOpen(false);
+    if (item.page === 'training') {
+      onNavigateTraining(item.sectionId);
+    } else {
+      onNavigateHome(item.sectionId);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#09124f] border-b border-white/15 shadow-sm">
-      <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 h-16 flex items-center justify-between gap-6 lg:gap-8">
+      <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16 h-16 flex items-center justify-between gap-4 lg:gap-6">
         {/* Zone 1: Single text element wordmark */}
-        <a
-          href="#top"
-          className="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0"
+        <button
+          type="button"
+          onClick={() => {
+            setMobileOpen(false);
+            onNavigateHome();
+          }}
+          className="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer"
         >
           Datics<span className="text-indigo-200">.co.uk</span>
-        </a>
+        </button>
 
         {/* Zone 2: concise single-line text links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-6 xl:gap-8 text-sm font-medium text-slate-200"
+          className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-slate-200"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-indigo-200"
+          {navLinks.map((link) => (
+            <button
+              key={`${link.page}-${link.label}`}
+              type="button"
+              onClick={() => handleLinkClick(link)}
+              className="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-indigo-200 cursor-pointer"
             >
               {link.label}
-            </a>
+            </button>
           ))}
         </nav>
 
-        {/* Zone 3: 1 primary action */}
-        <div className="hidden lg:flex items-center shrink-0">
+        {/* Zone 3: Training page button + primary consultation CTA */}
+        <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => onNavigateTraining()}
+            aria-current={currentPage === 'training' ? 'page' : undefined}
+            className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              currentPage === 'training'
+                ? 'bg-white/18 border-indigo-200 text-white shadow-xs'
+                : 'bg-transparent border-indigo-200/60 text-white hover:bg-white/10 hover:border-indigo-100'
+            }`}
+          >
+            <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Training</span>
+          </button>
           <button
             type="button"
             onClick={onBookConsultation}
@@ -71,17 +123,33 @@ export default function Navbar({ onBookConsultation }: NavbarProps) {
       {/* Mobile navigation panel */}
       {mobileOpen && (
         <div className="lg:hidden bg-[#0d1966] border-t border-white/10 px-6 py-4 space-y-1 shadow-md">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className="block py-2.5 text-sm font-medium text-slate-100 hover:text-indigo-200 border-b border-white/10 last:border-b-0"
+          {navLinks.map((link) => (
+            <button
+              key={`${link.page}-${link.label}`}
+              type="button"
+              onClick={() => handleLinkClick(link)}
+              className="w-full text-left block py-2.5 text-sm font-medium text-slate-100 hover:text-indigo-200 border-b border-white/10 last:border-b-0 cursor-pointer"
             >
               {link.label}
-            </a>
+            </button>
           ))}
-          <div className="pt-3">
+          <div className="pt-3 flex flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onNavigateTraining();
+              }}
+              aria-current={currentPage === 'training' ? 'page' : undefined}
+              className={`w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold rounded-lg border transition-colors cursor-pointer ${
+                currentPage === 'training'
+                  ? 'bg-white/18 border-indigo-200 text-white'
+                  : 'bg-transparent border-indigo-200/60 text-white hover:bg-white/10'
+              }`}
+            >
+              <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Training</span>
+            </button>
             <button
               type="button"
               onClick={() => {

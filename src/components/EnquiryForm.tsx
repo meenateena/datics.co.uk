@@ -1,25 +1,23 @@
 import { useEffect, useState, FormEvent } from 'react';
 import { AlertCircle, CheckCircle2, Clock, Loader2, Mail, MapPin, Phone, X } from 'lucide-react';
-import { COURSES, DELIVERY_OPTIONS, getFormspreeEndpoint } from '../data/trainingData';
+import { getFormspreeEndpoint } from '../data/trainingData';
 
 export interface EnquiryPayload {
   reference: string;
-  mode: 'individual' | 'team';
   fullName: string;
   email: string;
+  phone: string;
   company: string;
-  courseTitle: string;
-  cohortDate: string;
-  delegates: number;
-  deliveryFormat: string;
-  notes: string;
+  service: string;
+  timeline: string;
+  message: string;
   submittedAt: string;
 }
 
 interface EnquiryFormProps {
-  preselectedMode: 'individual' | 'team';
-  preselectedCourseId: string;
-  preselectedCohortLabel: string;
+  preselectedMode?: 'individual' | 'team';
+  preselectedCourseId?: string;
+  preselectedCohortLabel?: string;
   preselectedDelivery?: string;
 }
 
@@ -35,21 +33,40 @@ interface EnquiryModalProps extends EnquiryFormProps {
   onClose: () => void;
 }
 
-const STORAGE_KEY = 'datics_enquiries_v1';
+const STORAGE_KEY = 'datics_business_enquiries_v1';
 const RECIPIENT_EMAIL = 'info@datics.co.uk';
 
+const BUSINESS_SERVICES = [
+  'Power BI Development & Optimisation',
+  'Power BI Strategy & Governance',
+  'Power BI Migration',
+  'Intelligent Reporting Automation',
+  'Data Engineering & Integration',
+  'Microsoft Fabric Consultancy',
+  'AI, Copilot & Machine Learning',
+  'Training, Consultancy & Support',
+  'General Business Enquiry',
+] as const;
+
+const TIMELINE_OPTIONS = [
+  'Flexible / Exploring options',
+  'Immediate / ASAP',
+  'Within 1 month',
+  '1–3 months',
+  '3+ months / Planning',
+] as const;
+
 function buildMailtoUrl(record: EnquiryPayload): string {
-  const subject = `[${record.reference}] ${record.mode === 'team' ? 'Team Training Enquiry' : 'Course Booking Enquiry'} — ${record.courseTitle}`;
+  const subject = `[${record.reference}] Business Enquiry — ${record.service}`;
   const lines = [
     `Reference: ${record.reference}`,
-    `Enquiry type: ${record.mode === 'team' ? `Corporate Team Training (${record.delegates} delegates)` : `Individual Place (${record.delegates} delegate${record.delegates === 1 ? '' : 's'})`}`,
+    `Service: ${record.service}`,
     `Name: ${record.fullName}`,
     `Email: ${record.email}`,
-    record.company ? `Organisation: ${record.company}` : '',
-    `Course: ${record.courseTitle}`,
-    `Preferred date: ${record.cohortDate}`,
-    `Delivery format: ${record.deliveryFormat}`,
-    record.notes ? `\nGoals / notes:\n${record.notes}` : '',
+    record.phone ? `Phone: ${record.phone}` : '',
+    record.company ? `Company / Organisation: ${record.company}` : '',
+    `Estimated timeline: ${record.timeline}`,
+    record.message ? `\nProject details / message:\n${record.message}` : '',
   ].filter(Boolean);
 
   return `mailto:${RECIPIENT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
@@ -66,25 +83,20 @@ function readStoredEnquiries(): EnquiryPayload[] {
 
 export function EnquiryFormCard({
   preselectedMode,
-  preselectedCourseId,
-  preselectedCohortLabel,
-  preselectedDelivery,
   idPrefix = 'enq',
   embedded = false,
   onSaved,
   onClose,
 }: EnquiryFormCardProps) {
-  const [mode, setMode] = useState<'individual' | 'team'>(preselectedMode);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [company, setCompany] = useState('');
-  const [courseId, setCourseId] = useState(preselectedCourseId || COURSES[0].id);
-  const [cohortDate, setCohortDate] = useState(preselectedCohortLabel);
-  const [delegates, setDelegates] = useState(preselectedMode === 'team' ? 6 : 1);
-  const [deliveryFormat, setDeliveryFormat] = useState(
-    preselectedDelivery || 'Live Online Training (Microsoft Teams)'
+  const [service, setService] = useState<string>(
+    preselectedMode === 'team' ? 'Training, Consultancy & Support' : BUSINESS_SERVICES[0]
   );
-  const [notes, setNotes] = useState('');
+  const [timeline, setTimeline] = useState<string>(TIMELINE_OPTIONS[0]);
+  const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -95,23 +107,10 @@ export function EnquiryFormCard({
   const formspreeEndpoint = getFormspreeEndpoint();
 
   useEffect(() => {
-    setMode(preselectedMode);
-    setDelegates(preselectedMode === 'team' ? 6 : 1);
+    if (preselectedMode === 'team') {
+      setService('Training, Consultancy & Support');
+    }
   }, [preselectedMode]);
-
-  useEffect(() => {
-    if (preselectedCourseId) setCourseId(preselectedCourseId);
-  }, [preselectedCourseId]);
-
-  useEffect(() => {
-    setCohortDate(preselectedCohortLabel);
-  }, [preselectedCohortLabel]);
-
-  useEffect(() => {
-    if (preselectedDelivery) setDeliveryFormat(preselectedDelivery);
-  }, [preselectedDelivery]);
-
-  const selectedCourse = COURSES.find((c) => c.id === courseId) ?? COURSES[0];
 
   const validate = () => {
     const next: Record<string, string> = {};
@@ -120,10 +119,10 @@ export function EnquiryFormCard({
     }
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailPattern.test(email.trim())) {
-      next.email = 'Please enter a valid work or personal email address.';
+      next.email = 'Please enter a valid email address.';
     }
-    if (mode === 'team' && company.trim().length < 2) {
-      next.company = 'Please include your organisation name for team proposals.';
+    if (message.trim().length < 10) {
+      next.message = 'Please share a brief overview of your enquiry (at least 10 characters).';
     }
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -151,15 +150,13 @@ export function EnquiryFormCard({
     const refNumber = `DT-${String(Date.now()).slice(-5)}`;
     const record: EnquiryPayload = {
       reference: refNumber,
-      mode,
       fullName: fullName.trim(),
       email: email.trim(),
+      phone: phone.trim(),
       company: company.trim(),
-      courseTitle: selectedCourse.title,
-      cohortDate: cohortDate || 'Flexible / Next available date',
-      delegates,
-      deliveryFormat,
-      notes: notes.trim(),
+      service,
+      timeline,
+      message: message.trim(),
       submittedAt: new Date().toLocaleDateString('en-GB', {
         day: '2-digit',
         month: 'short',
@@ -183,18 +180,17 @@ export function EnquiryFormCard({
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `[${record.reference}] ${record.mode === 'team' ? 'Team Training Enquiry' : 'Course Enquiry'} — ${record.courseTitle}`,
+          _subject: `[${record.reference}] Business Enquiry — ${record.service}`,
           _replyto: record.email,
           reference: record.reference,
-          enquiryType: record.mode === 'team' ? 'Corporate Team Training' : 'Individual Place',
+          enquiryType: 'Business Enquiry',
+          service: record.service,
           fullName: record.fullName,
           email: record.email,
+          phone: record.phone || 'Not provided',
           company: record.company || 'Not provided',
-          course: record.courseTitle,
-          preferredDate: record.cohortDate,
-          delegates: record.delegates,
-          deliveryFormat: record.deliveryFormat,
-          notes: record.notes || 'None provided',
+          estimatedTimeline: record.timeline,
+          message: record.message,
           submittedAt: record.submittedAt,
         }),
       });
@@ -223,8 +219,11 @@ export function EnquiryFormCard({
     setPendingFallbackRecord(null);
     setFullName('');
     setEmail('');
+    setPhone('');
     setCompany('');
-    setNotes('');
+    setService(BUSINESS_SERVICES[0]);
+    setTimeline(TIMELINE_OPTIONS[0]);
+    setMessage('');
     setHoneypot('');
     setErrors({});
   };
@@ -263,22 +262,20 @@ export function EnquiryFormCard({
 
           <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-5 border-y border-slate-200 text-sm">
             <div>
-              <dt className="text-xs text-slate-600">Programme</dt>
-              <dd className="font-medium text-slate-900 mt-0.5">{submittedEnquiry.courseTitle}</dd>
+              <dt className="text-xs text-slate-600">Service</dt>
+              <dd className="font-medium text-slate-900 mt-0.5">{submittedEnquiry.service}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-600">Booking type</dt>
-              <dd className="font-medium text-slate-900 mt-0.5">
-                {submittedEnquiry.mode === 'team' ? `Private team (${submittedEnquiry.delegates} delegates)` : 'Individual public seat'}
-              </dd>
+              <dt className="text-xs text-slate-600">Company</dt>
+              <dd className="font-medium text-slate-900 mt-0.5">{submittedEnquiry.company || 'Not provided'}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-600">Preferred date</dt>
-              <dd className="font-medium text-slate-900 mt-0.5">{submittedEnquiry.cohortDate}</dd>
+              <dt className="text-xs text-slate-600">Estimated timeline</dt>
+              <dd className="font-medium text-slate-900 mt-0.5">{submittedEnquiry.timeline}</dd>
             </div>
             <div>
-              <dt className="text-xs text-slate-600">Delivery</dt>
-              <dd className="font-medium text-slate-900 mt-0.5">{submittedEnquiry.deliveryFormat}</dd>
+              <dt className="text-xs text-slate-600">Contact email</dt>
+              <dd className="font-medium text-slate-900 mt-0.5">{submittedEnquiry.email}</dd>
             </div>
           </dl>
 
@@ -311,7 +308,7 @@ export function EnquiryFormCard({
           </div>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} noValidate className="space-y-6">
+        <form onSubmit={handleSubmit} noValidate className="space-y-5">
           {/* Honeypot field to reduce automated spam */}
           <div className="hidden" aria-hidden="true">
             <label htmlFor={`${idPrefix}-website`}>Leave this field empty</label>
@@ -326,45 +323,10 @@ export function EnquiryFormCard({
             />
           </div>
 
-          {/* Booking mode toggle */}
-          <div>
-            <p className="text-xs font-semibold text-slate-600 mb-2">Enquiry type</p>
-            <div className="inline-flex p-1 bg-slate-100 border border-slate-200 rounded-lg" role="group" aria-label="Booking type">
-              <button
-                type="button"
-                onClick={() => {
-                  setMode('individual');
-                  setDelegates(1);
-                }}
-                className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  mode === 'individual'
-                    ? 'bg-[#09124f] text-white font-semibold shadow-xs'
-                    : 'text-slate-600 hover:text-[#09124f]'
-                }`}
-              >
-                Individual Place
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMode('team');
-                  setDelegates((d) => (d < 2 ? 6 : d));
-                }}
-                className={`px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  mode === 'team'
-                    ? 'bg-[#09124f] text-white font-semibold shadow-xs'
-                    : 'text-slate-600 hover:text-[#09124f]'
-                }`}
-              >
-                Corporate Team Training
-              </button>
-            </div>
-          </div>
-
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label htmlFor={`${idPrefix}-name`} className="block text-sm font-medium text-slate-700 mb-1.5">
-                Full name
+                Full name <span className="text-rose-600">*</span>
               </label>
               <input
                 id={`${idPrefix}-name`}
@@ -392,7 +354,7 @@ export function EnquiryFormCard({
 
             <div>
               <label htmlFor={`${idPrefix}-email`} className="block text-sm font-medium text-slate-700 mb-1.5">
-                Email address
+                Work email <span className="text-rose-600">*</span>
               </label>
               <input
                 id={`${idPrefix}-email`}
@@ -422,42 +384,63 @@ export function EnquiryFormCard({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div>
               <label htmlFor={`${idPrefix}-company`} className="block text-sm font-medium text-slate-700 mb-1.5">
-                Organisation {mode === 'individual' && <span className="text-slate-600 font-normal">(optional)</span>}
+                Company / Organisation <span className="text-slate-500 font-normal">(optional)</span>
               </label>
               <input
                 id={`${idPrefix}-company`}
                 type="text"
                 value={company}
-                onChange={(e) => {
-                  setCompany(e.target.value);
-                  if (errors.company) setErrors((prev) => ({ ...prev, company: '' }));
-                }}
+                onChange={(e) => setCompany(e.target.value)}
                 placeholder="Northern Logistics Ltd"
-                aria-invalid={Boolean(errors.company)}
-                aria-describedby={errors.company ? `${idPrefix}-company-error` : undefined}
-                className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-500 ${
-                  errors.company ? 'border-rose-600' : 'border-slate-300'
-                }`}
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-500"
               />
-              {errors.company && (
-                <p id={`${idPrefix}-company-error`} role="alert" className="flex items-center gap-1.5 text-xs font-medium text-rose-700 mt-1.5">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{errors.company}</span>
-                </p>
-              )}
             </div>
 
             <div>
-              <label htmlFor={`${idPrefix}-format`} className="block text-sm font-medium text-slate-700 mb-1.5">
-                Preferred delivery
+              <label htmlFor={`${idPrefix}-phone`} className="block text-sm font-medium text-slate-700 mb-1.5">
+                Phone number <span className="text-slate-500 font-normal">(optional)</span>
+              </label>
+              <input
+                id={`${idPrefix}-phone`}
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+44 7700 900077"
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-500"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label htmlFor={`${idPrefix}-service`} className="block text-sm font-medium text-slate-700 mb-1.5">
+                Service required
               </label>
               <select
-                id={`${idPrefix}-format`}
-                value={deliveryFormat}
-                onChange={(e) => setDeliveryFormat(e.target.value)}
+                id={`${idPrefix}-service`}
+                value={service}
+                onChange={(e) => setService(e.target.value)}
                 className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900"
               >
-                {DELIVERY_OPTIONS.map((option) => (
+                {BUSINESS_SERVICES.map((option) => (
+                  <option key={option} value={option}>
+                    {option}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor={`${idPrefix}-timeline`} className="block text-sm font-medium text-slate-700 mb-1.5">
+                Estimated timeline
+              </label>
+              <select
+                id={`${idPrefix}-timeline`}
+                value={timeline}
+                onChange={(e) => setTimeline(e.target.value)}
+                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900"
+              >
+                {TIMELINE_OPTIONS.map((option) => (
                   <option key={option} value={option}>
                     {option}
                   </option>
@@ -466,68 +449,32 @@ export function EnquiryFormCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
-            <div className="sm:col-span-8">
-              <label htmlFor={`${idPrefix}-course`} className="block text-sm font-medium text-slate-700 mb-1.5">
-                Course or track
-              </label>
-              <select
-                id={`${idPrefix}-course`}
-                value={courseId}
-                onChange={(e) => setCourseId(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900"
-              >
-                {COURSES.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.title} ({c.duration})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="sm:col-span-4">
-              <label htmlFor={`${idPrefix}-delegates`} className="block text-sm font-medium text-slate-700 mb-1.5">
-                Delegates
-              </label>
-              <input
-                id={`${idPrefix}-delegates`}
-                type="number"
-                min={1}
-                max={40}
-                value={delegates}
-                onChange={(e) => setDelegates(Math.max(1, Number(e.target.value) || 1))}
-                className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums bg-white border border-slate-300 rounded-lg text-slate-900"
-              />
-            </div>
-          </div>
-
-          {cohortDate && (
-            <div className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-indigo-50 border border-indigo-200 rounded-lg text-sm">
-              <span className="text-slate-700">
-                Selected cohort: <span className="font-semibold text-[#09124f]">{cohortDate}</span>
-              </span>
-              <button
-                type="button"
-                onClick={() => setCohortDate('')}
-                className="text-xs font-semibold text-[#24389c] hover:underline shrink-0 cursor-pointer"
-              >
-                Clear date
-              </button>
-            </div>
-          )}
-
           <div>
-            <label htmlFor={`${idPrefix}-notes`} className="block text-sm font-medium text-slate-700 mb-1.5">
-              Goals or current tools <span className="text-slate-600 font-normal">(optional)</span>
+            <label htmlFor={`${idPrefix}-message`} className="block text-sm font-medium text-slate-700 mb-1.5">
+              How can we help? <span className="text-rose-600">*</span>
             </label>
             <textarea
-              id={`${idPrefix}-notes`}
-              rows={3}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder="Tell us about your team's current experience with Excel, SQL Server, or Power BI..."
-              className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder:text-slate-500 resize-y"
+              id={`${idPrefix}-message`}
+              rows={4}
+              required
+              value={message}
+              onChange={(e) => {
+                setMessage(e.target.value);
+                if (errors.message) setErrors((prev) => ({ ...prev, message: '' }));
+              }}
+              placeholder="Tell us about your project, data sources, goals, or current reporting challenges..."
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? `${idPrefix}-message-error` : undefined}
+              className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-500 resize-y ${
+                errors.message ? 'border-rose-600' : 'border-slate-300'
+              }`}
             />
+            {errors.message && (
+              <p id={`${idPrefix}-message-error`} role="alert" className="flex items-center gap-1.5 text-xs font-medium text-rose-700 mt-1.5">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{errors.message}</span>
+              </p>
+            )}
           </div>
 
           {submitError && (
@@ -553,7 +500,7 @@ export function EnquiryFormCard({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
             <p className="text-xs text-slate-600">
-              All prices ex. VAT. UK purchase orders accepted.
+              All enquiries are treated confidentially. We respond within 1 business day.
             </p>
             <button
               type="submit"
@@ -574,9 +521,6 @@ export function EnquiryModal({
   isOpen,
   onClose,
   preselectedMode,
-  preselectedCourseId,
-  preselectedCohortLabel,
-  preselectedDelivery,
 }: EnquiryModalProps) {
   useEffect(() => {
     if (!isOpen) return;
@@ -608,20 +552,20 @@ export function EnquiryModal({
         <div className="bg-[#09124f] text-white px-5 sm:px-8 py-5 flex items-start justify-between gap-4 shrink-0">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-200">
-              Booking &amp; consultation
+              Business enquiry
             </p>
             <h2
               id="enquiry-modal-title"
               className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight mt-1"
             >
-              Speak directly with an instructor
+              Get in touch
             </h2>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close consultation form"
+            aria-label="Close business enquiry form"
             className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-indigo-100 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -633,9 +577,6 @@ export function EnquiryModal({
             idPrefix="enq-modal"
             embedded
             preselectedMode={preselectedMode}
-            preselectedCourseId={preselectedCourseId}
-            preselectedCohortLabel={preselectedCohortLabel}
-            preselectedDelivery={preselectedDelivery}
             onClose={onClose}
           />
         </div>
@@ -646,9 +587,6 @@ export function EnquiryModal({
 
 export default function EnquiryForm({
   preselectedMode,
-  preselectedCourseId,
-  preselectedCohortLabel,
-  preselectedDelivery,
 }: EnquiryFormProps) {
   const [recentEnquiries, setRecentEnquiries] = useState<EnquiryPayload[]>(() => readStoredEnquiries());
 
@@ -656,9 +594,9 @@ export default function EnquiryForm({
     <section id="enquire" className="bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2] py-20 lg:py-24">
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
         <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Booking &amp; consultation</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Business enquiry</p>
           <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.75rem,3.3vw,3.8rem)] w-full">
-            Speak directly with an instructor
+            Get in touch
           </h2>
         </div>
 
@@ -666,7 +604,7 @@ export default function EnquiryForm({
           {/* Left column: direct details */}
           <div className="lg:col-span-5">
             <p className="text-[16px] leading-relaxed text-slate-700">
-              Reserve a place on an upcoming public cohort, request a VAT invoice or purchase order quote, or arrange a 20-minute scoping call for your team.
+              Discuss your Power BI project, data migration, reporting automation, Microsoft Fabric architecture, or corporate training requirements directly with our Senior experts
             </p>
 
             <div className="mt-10 space-y-5 pt-8 border-t border-[#CFD6F0]">
@@ -682,7 +620,7 @@ export default function EnquiryForm({
               <div className="flex items-start gap-3.5">
                 <Phone className="w-5 h-5 text-[#24389c] mt-0.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-700">UK Training Desk</p>
+                  <p className="text-xs font-semibold text-slate-700">UK Consultancy Desk</p>
                   <a href="tel:07519084587" className="text-sm font-medium text-[#09124f] font-mono tabular-nums hover:text-[#24389c]">
                     07519084587
                   </a>
@@ -691,15 +629,15 @@ export default function EnquiryForm({
               <div className="flex items-start gap-3.5">
                 <MapPin className="w-5 h-5 text-[#24389c] mt-0.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-semibold text-slate-700">Mode of training</p>
-                  <p className="text-sm text-slate-700">On-Site and Live Online Training (Microsoft Teams or Zoom).</p>
+                  <p className="text-xs font-semibold text-slate-700">Delivery</p>
+                  <p className="text-sm text-slate-700">Remote (UK &amp; Global) and On-Site Consultancy.</p>
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
                 <Clock className="w-5 h-5 text-[#24389c] mt-0.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
                 <div>
                   <p className="text-xs font-semibold text-slate-700">Response time</p>
-                  <p className="text-sm text-slate-700">Proposals and joining instructions sent within 1 business day.</p>
+                  <p className="text-sm text-slate-700">Initial response and scoping details within 1 business day.</p>
                 </div>
               </div>
             </div>
@@ -713,7 +651,7 @@ export default function EnquiryForm({
                       <span className="truncate">
                         <span className="font-mono font-semibold text-[#24389c]">{item.reference}</span>
                         <span aria-hidden="true" className="mx-1.5 text-slate-500">·</span>
-                        {item.courseTitle}
+                        {item.service}
                       </span>
                       <span className="font-mono text-slate-600 shrink-0 tabular-nums">{item.submittedAt}</span>
                     </li>
@@ -723,14 +661,11 @@ export default function EnquiryForm({
             )}
           </div>
 
-          {/* Right column: validated form */}
+          {/* Right column: validated business enquiry form */}
           <div className="lg:col-span-7">
             <EnquiryFormCard
               idPrefix="enq"
               preselectedMode={preselectedMode}
-              preselectedCourseId={preselectedCourseId}
-              preselectedCohortLabel={preselectedCohortLabel}
-              preselectedDelivery={preselectedDelivery}
               onSaved={(updated) => setRecentEnquiries(updated)}
             />
           </div>

@@ -4,7 +4,7 @@ import { AlertCircle, ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
 interface FeedbackItem {
   id: string;
   company: string;
-  logoType: 'dorset-nhs' | 'aecom' | 'good-energy' | 'custom';
+  logoType: 'dorset-nhs' | 'aecom' | 'good-energy' | 'sse' | 'custom';
   customLogoUrl?: string;
   quote: string;
   author: string;
@@ -17,6 +17,30 @@ interface FeedbackItem {
 const STORAGE_KEY = 'datics_customer_feedback_v1';
 
 const DEFAULT_FEEDBACK: FeedbackItem[] = [
+  {
+    id: 'fb-ekram-jafri',
+    company: 'SSE',
+    logoType: 'sse',
+    quote:
+      'I worked closely with Teena on a project for a leading UK energy company, and I can confidently say that she is an exceptional Business Intelligence Consultant. Teena\'s expertise in Power BI and Databricks Data Modelling is truly impressive, and her ability to translate complex data into actionable insights made a significant impact on our project. One of Teena\'s standout qualities is her meticulous attention to detail. She consistently ensured that every aspect of the data was accurate, relevant, and presented in a way that was easy for stakeholders to understand. Her analytical skills, combined with her commitment to excellence, allowed our team to make informed decisions that drove real business value. Beyond her technical skills, Teena is also a great collaborator. She communicates clearly, listens actively, and is always willing to go the extra mile to ensure the success of the team. Her positive attitude and proactive approach made working with her not only productive but also enjoyable. I highly recommend Teena to any organization looking for a top-tier BI consultant who delivers results with precision and professionalism.',
+    author: 'Ekram Jafri',
+    role: 'Data & AI Engineer (Capgemini UK)',
+    location: 'UK Energy Project',
+    date: 'September 2024',
+    course: 'Power BI & Databricks Data Modelling',
+  },
+  {
+    id: 'fb-sse-hector',
+    company: 'SSE',
+    logoType: 'sse',
+    quote:
+      'Teena is a dedicated and knowledgeable Business Intelligence Consultant. I’ve worked with her in different projects for SSE and she has always been supportive and reliable. She is proficient with PowerBI and SQL and has outstanding data modelling and problem-solving skills. She has been a dependable team member and with a proven track record of project delivery. I definitely recommend her.',
+    author: 'Héctor Martínez',
+    role: 'Data Analyst',
+    location: 'SSE Projects',
+    date: 'October 2024',
+    course: 'Power BI & SQL Delivery',
+  },
   {
     id: 'fb-dorset-nhs-paula',
     company: 'Dorset NHS Trust',
@@ -68,6 +92,18 @@ function CompanyLogo({ item }: { item: FeedbackItem }) {
         <span className="font-display font-bold text-base tracking-tight text-[#09124f] truncate">
           {item.company}
         </span>
+      </div>
+    );
+  }
+
+  if (item.logoType === 'sse') {
+    return (
+      <div className="w-full flex-1 flex items-center justify-center min-h-[52px]">
+        <img
+          src="/assets/logos/sse.svg"
+          alt="SSE"
+          className="w-full max-w-[145px] h-auto max-h-[48px] object-contain object-center"
+        />
       </div>
     );
   }
@@ -259,11 +295,11 @@ export default function CustomerFeedback() {
             Customer feedback
           </p>
           <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.65rem,3vw,3.55rem)] w-full">
-            Client testimonial
+            Client testimonial &amp; recommendation
           </h2>
           <div className="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-[15px] leading-snug text-slate-700">
-              Verified feedback from professionals and teams trained in Power BI, DAX, and SQL.
+              Verified professional recommendations and feedback from colleagues and clients.
             </p>
             <button
               type="button"
@@ -515,7 +551,7 @@ export default function CustomerFeedback() {
                         {/* Right Editorial Quote Panel */}
                         <div className="lg:col-span-9 bg-white flex flex-col justify-between relative">
                           <div className="px-6 sm:px-9 lg:px-11 py-5 flex-1 flex flex-col items-center justify-center text-center gap-4">
-                            <blockquote className="font-display text-[15.5px] sm:text-[17px] lg:text-[18px] leading-[1.48] tracking-[-0.012em] font-semibold text-[#09124f] max-w-[78ch] [text-wrap:balance]">
+                            <blockquote className="text-sm sm:text-[15px] leading-[1.6] text-slate-700 max-w-[78ch] [text-wrap:balance]">
                               “{item.quote}”
                             </blockquote>
 
