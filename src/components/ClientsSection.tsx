@@ -213,11 +213,11 @@ export default function ClientsSection() {
   return (
     <section
       id="clients"
-      className="bg-white border-b border-[#D1D8F2] py-14 lg:py-16 overflow-hidden"
+      className="bg-white border-b border-[#D1D8F2] py-12 lg:py-16 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 mb-8">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 mb-7 sm:mb-8">
         <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#D1D8F2]">
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,2.8vw,3.15rem)]">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.4rem,2.8vw,3.15rem)]">
             Clients we have worked with
           </h2>
 
@@ -227,7 +227,7 @@ export default function ClientsSection() {
               type="button"
               onClick={handleScrollLeft}
               aria-label="Scroll clients left"
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95"
+              className="w-11 h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -235,7 +235,7 @@ export default function ClientsSection() {
               type="button"
               onClick={handleScrollRight}
               aria-label="Scroll clients right"
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95"
+              className="w-11 h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-all cursor-pointer shadow-xs active:scale-95"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -244,7 +244,7 @@ export default function ClientsSection() {
       </div>
 
       {/* Horizontal Scrollable Track */}
-      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
         <div
           className="relative"
           onPointerEnter={(e) => {
@@ -286,7 +286,7 @@ export default function ClientsSection() {
           {tripledClients.map((client, idx) => (
             <div
               key={`${client.name}-${idx}`}
-              className="group w-[225px] sm:w-[275px] bg-[#F7F8FE] border border-[#D1D8F2] rounded-xl px-5 py-6 flex flex-col items-center justify-center text-center shrink-0 transition-all hover:border-[#283eb0]/60 hover:bg-[#EEF1FD] hover:shadow-sm"
+              className="group w-[205px] sm:w-[275px] bg-[#F7F8FE] border border-[#D1D8F2] rounded-xl px-4 sm:px-5 py-5 sm:py-6 flex flex-col items-center justify-center text-center shrink-0 transition-all hover:border-[#283eb0]/60 hover:bg-[#EEF1FD] hover:shadow-sm"
             >
               <div className="h-[64px] w-full flex items-center justify-center">
                 {client.isBadge ? (

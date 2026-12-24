@@ -4,13 +4,13 @@ export default function HeroAnalyticsPreview() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-[68%] xl:w-[66%] overflow-hidden select-none"
     >
-      {/* Wide, silky horizontal & vertical feathering so charts emerge invisibly from the #071336 hero */}
-      <div className="relative w-full h-full [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.1)_16%,rgba(0,0,0,0.52)_38%,black_66%,black_94%,rgba(0,0,0,0.72)_100%)] [-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.1)_16%,rgba(0,0,0,0.52)_38%,black_66%,black_94%,rgba(0,0,0,0.72)_100%)]">
+      {/* Wide, silky horizontal & vertical feathering on desktop; soft full-bleed atmosphere on mobile */}
+      <div className="relative w-full h-full lg:[mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.1)_16%,rgba(0,0,0,0.52)_38%,black_66%,black_94%,rgba(0,0,0,0.72)_100%)] lg:[-webkit-mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.1)_16%,rgba(0,0,0,0.52)_38%,black_66%,black_94%,rgba(0,0,0,0.72)_100%)]">
         <div className="relative w-full h-full [mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)]">
           <img
             src="/assets/aistudio/image_a448473f.png"
             alt=""
-            className="w-full h-full object-cover object-center opacity-45 sm:opacity-60 lg:opacity-85 contrast-[1.03]"
+            className="w-full h-full object-cover object-center opacity-35 sm:opacity-48 lg:opacity-85 contrast-[1.03]"
             loading="eager"
             decoding="async"
           />

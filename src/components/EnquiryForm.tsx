@@ -505,7 +505,7 @@ export function EnquiryFormCard({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] disabled:opacity-70 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[46px] py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] disabled:opacity-70 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
             >
               {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
               <span>{isSubmitting ? 'Submitting…' : 'Submit'}</span>
@@ -591,16 +591,16 @@ export default function EnquiryForm({
   const [recentEnquiries, setRecentEnquiries] = useState<EnquiryPayload[]>(() => readStoredEnquiries());
 
   return (
-    <section id="enquire" className="bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2] py-20 lg:py-24">
-      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
-        <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
+    <section id="enquire" className="bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2] py-14 sm:py-20 lg:py-24">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
+        <div className="w-full mb-8 sm:mb-10 pb-5 sm:pb-6 border-b border-[#BAC4EB]">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Business enquiry</p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.75rem,3.3vw,3.8rem)] w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.6rem,3.3vw,3.8rem)] w-full">
             Get in touch
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
           {/* Left column: direct details */}
           <div className="lg:col-span-5">
             <p className="text-[16px] leading-relaxed text-slate-700">

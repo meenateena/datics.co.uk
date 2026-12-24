@@ -13,7 +13,14 @@
     color: #0f172a;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: 4.5rem;
+    overflow-x: clip;
     color-scheme: light;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1,

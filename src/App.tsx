@@ -362,9 +362,9 @@ export default function App() {
               className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[56%] bg-gradient-to-r from-[#071336]/95 via-[#071336]/68 to-transparent"
             />
 
-            <div className="relative z-10 pointer-events-none max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
+            <div className="relative z-10 pointer-events-none max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-24">
               <div className="max-w-2xl">
-                <h1 className="font-display font-extrabold tracking-[-0.03em] text-white leading-[1.08] text-4xl sm:text-5xl lg:text-[54px] drop-shadow-[0_2px_14px_rgba(4,9,38,0.6)]">
+                <h1 className="font-display font-extrabold tracking-[-0.03em] text-white leading-[1.08] text-[30px] sm:text-5xl lg:text-[54px] drop-shadow-[0_2px_14px_rgba(4,9,38,0.6)]">
                   Transform Your Data.
                   <br />
                   Automate Your Reporting.
@@ -372,15 +372,15 @@ export default function App() {
                   Empower Your Business.
                 </h1>
 
-                <p className="mt-6 text-[15.5px] sm:text-base leading-relaxed text-slate-100/95 max-w-xl drop-shadow-[0_1px_8px_rgba(4,9,38,0.55)]">
+                <p className="mt-5 sm:mt-6 text-[15px] sm:text-base leading-relaxed text-slate-100/95 max-w-xl drop-shadow-[0_1px_8px_rgba(4,9,38,0.55)]">
                   Datics Analytics Ltd is a UK-based data and analytics consultancy specialising in Power BI, Microsoft Fabric, Azure and Databricks. We help organisations eliminate manual reporting, modernise legacy systems, automate data processes and build scalable analytics solutions that drive business growth.
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center gap-3.5 pointer-events-auto">
+                <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pointer-events-auto">
                   <button
                     type="button"
                     onClick={() => navigateToHome('services')}
-                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-bold text-[#09124f] bg-[#E7C77A] hover:bg-[#f2da9a] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[46px] py-3 text-sm font-bold text-[#09124f] bg-[#6EC6C1] hover:bg-[#8FD6D2] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
                   >
                     <span>Explore Services</span>
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -388,35 +388,35 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setConsultationModalOpen(true)}
-                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-white/8 hover:bg-white/16 border border-white/30 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer backdrop-blur-[2px]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[46px] py-3 text-sm font-semibold text-white bg-white/8 hover:bg-white/16 border border-white/30 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer backdrop-blur-[2px]"
                   >
                     <span>Book a Consultation</span>
                   </button>
                 </div>
 
                 {/* Grounded Credentials Row */}
-                <div className="mt-10 flex flex-wrap items-center gap-x-10 gap-y-5">
+                <div className="mt-8 sm:mt-10 grid grid-cols-3 sm:flex sm:flex-wrap items-start sm:items-center gap-3 sm:gap-x-10 sm:gap-y-5">
                   <div>
-                    <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#E7C77A]">
+                    <p className="font-mono tabular-nums text-xl sm:text-3xl font-bold text-[#6EC6C1]">
                       12+
                     </p>
-                    <p className="text-xs text-slate-200 mt-0.5">
+                    <p className="text-[11px] sm:text-xs text-slate-200 mt-0.5 leading-snug">
                       Years Enterprise Experience
                     </p>
                   </div>
                   <div>
-                    <p className="font-mono tabular-nums text-2xl sm:text-3xl font-bold text-[#E7C77A]">
+                    <p className="font-mono tabular-nums text-xl sm:text-3xl font-bold text-[#6EC6C1]">
                       10+
                     </p>
-                    <p className="text-xs text-slate-200 mt-0.5">
+                    <p className="text-[11px] sm:text-xs text-slate-200 mt-0.5 leading-snug">
                       UK Enterprise Clients
                     </p>
                   </div>
                   <div>
-                    <p className="font-display text-2xl sm:text-3xl font-bold text-[#E7C77A]">
+                    <p className="font-display text-xl sm:text-3xl font-bold text-[#6EC6C1] leading-tight sm:leading-normal">
                       End-to-End
                     </p>
-                    <p className="text-xs text-slate-200 mt-0.5">
+                    <p className="text-[11px] sm:text-xs text-slate-200 mt-0.5 leading-snug">
                       Strategy to Implementation
                     </p>
                   </div>
@@ -427,9 +427,9 @@ export default function App() {
 
           {/* Core Capabilities & Why Datics Analytics Ltd? Band */}
           <div className="bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] text-slate-900">
-            <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 py-12 lg:py-14 space-y-8">
+            <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 py-10 sm:py-12 lg:py-14 space-y-8">
               {/* 8 capability tiles in a compact icon-led 4x2 grid */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {CONSULTANCY_CAPABILITIES.map((item) => {
                   const Icon = item.icon;
                   return (
@@ -437,7 +437,7 @@ export default function App() {
                       key={item.title}
                       className="group bg-white/75 border border-[#C4CCF0] rounded-xl px-4 py-3.5 hover:bg-white hover:border-[#283eb0]/60 hover:shadow-xs transition-all flex items-center gap-3.5"
                     >
-                      <span className="w-11 h-11 rounded-xl bg-[#09124f] text-[#E7C77A] group-hover:bg-[#24389c] transition-colors flex items-center justify-center shrink-0 shadow-2xs">
+                      <span className="w-11 h-11 rounded-xl bg-[#09124f] text-[#6EC6C1] group-hover:bg-[#24389c] transition-colors flex items-center justify-center shrink-0 shadow-2xs">
                         <Icon className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
                       </span>
                       <div className="min-w-0">
@@ -465,10 +465,10 @@ export default function App() {
                     return (
                       <div
                         key={item.title}
-                        className="bg-[#09124f] border border-[#E7C77A]/45 rounded-lg px-2.5 py-3 text-center flex flex-col items-center justify-center shadow-xs"
+                        className="bg-[#09124f] border border-[#6EC6C1]/45 rounded-lg px-2.5 py-3 text-center flex flex-col items-center justify-center shadow-xs"
                       >
-                        <Icon className="w-5 h-5 text-[#E7C77A] mb-1.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                        <span className="font-display text-[13.5px] xl:text-sm font-extrabold tracking-tight text-[#E7C77A] leading-tight">
+                        <Icon className="w-5 h-5 text-[#6EC6C1] mb-1.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                        <span className="font-display text-[13.5px] xl:text-sm font-extrabold tracking-tight text-[#6EC6C1] leading-tight">
                           {item.title}
                         </span>
                         <p className="text-[11px] font-medium text-slate-200 leading-snug mt-0.5">
@@ -484,8 +484,8 @@ export default function App() {
         </section>
 
         {/* Our Data & Analytics Services section */}
-        <section id="services" className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
-          <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
+        <section id="services" className="py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
+          <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
             <div className="w-full mb-12 pb-6 border-b border-[#BAC4EB]">
               <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.5rem)] w-full">
                 Our Data &amp; Analytics Services
@@ -562,12 +562,12 @@ export default function App() {
       </main>
 
       {/* Executive Navy Footer */}
-      <footer className="bg-[#09124f] text-slate-200 py-14 border-t border-white/15">
-        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
+      <footer className="bg-[#09124f] text-slate-200 py-12 sm:py-14 border-t border-white/15">
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
             <div className="md:col-span-5">
               <p className="font-display text-xl font-bold text-white tracking-tight">
-                Datics<span className="text-[#E7C77A]">.co.uk</span>
+                Datics<span className="text-[#6EC6C1]">.co.uk</span>
               </p>
               <p className="text-sm text-slate-300 mt-3 max-w-sm leading-relaxed">
                 Independent Power BI, SQL Server, and Microsoft Fabric training for UK organisations. Practical workshops delivered on-site and live online.
@@ -577,22 +577,22 @@ export default function App() {
             <div className="md:col-span-3">
               <p className="text-xs font-semibold text-white mb-3">Programmes</p>
               <ul className="space-y-2 text-sm text-slate-300">
-                <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Power BI Courses</button></li>
-                <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">DAX Courses</button></li>
-                <li><button type="button" onClick={() => navigateToTraining('teams')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Bespoke Power BI Training</button></li>
-                <li><button type="button" onClick={() => navigateToTraining('schedule')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Public Cohort Dates</button></li>
-                <li><button type="button" onClick={() => navigateToHome('case-studies')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Case Studies</button></li>
-                <li><button type="button" onClick={() => navigateToHome('consultant')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Senior Power BI Consultant</button></li>
-                <li><button type="button" onClick={() => navigateToHome('blogs')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Blogs &amp; Guides</button></li>
-                <li><button type="button" onClick={() => navigateToHome('forum')} className="hover:text-[#E7C77A] transition-colors cursor-pointer">Community Forum</button></li>
+                <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Power BI Courses</button></li>
+                <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">DAX Courses</button></li>
+                <li><button type="button" onClick={() => navigateToTraining('teams')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Bespoke Power BI Training</button></li>
+                <li><button type="button" onClick={() => navigateToTraining('schedule')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Public Cohort Dates</button></li>
+                <li><button type="button" onClick={() => navigateToHome('case-studies')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Case Studies</button></li>
+                <li><button type="button" onClick={() => navigateToHome('consultant')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Senior Power BI Consultant</button></li>
+                <li><button type="button" onClick={() => navigateToHome('blogs')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Blogs &amp; Guides</button></li>
+                <li><button type="button" onClick={() => navigateToHome('forum')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Community Forum</button></li>
               </ul>
             </div>
 
             <div className="md:col-span-4">
               <p className="text-xs font-semibold text-white mb-3">Contact</p>
               <ul className="space-y-2 text-sm text-slate-300">
-                <li><a href="mailto:info@datics.co.uk" className="hover:text-[#E7C77A] transition-colors">info@datics.co.uk</a></li>
-                <li><a href="tel:07519084587" className="font-mono tabular-nums hover:text-[#E7C77A] transition-colors">07519084587</a></li>
+                <li><a href="mailto:info@datics.co.uk" className="hover:text-[#6EC6C1] transition-colors">info@datics.co.uk</a></li>
+                <li><a href="tel:07519084587" className="font-mono tabular-nums hover:text-[#6EC6C1] transition-colors">07519084587</a></li>
                 <li>On-Site &amp; Live Online (Teams &amp; Zoom)</li>
               </ul>
             </div>

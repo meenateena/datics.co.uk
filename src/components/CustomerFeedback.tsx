@@ -1,4 +1,4 @@
-import { FormEvent, KeyboardEvent, useCallback, useEffect, useState } from 'react';
+import { FormEvent, KeyboardEvent, TouchEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { AlertCircle, ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
 
 interface FeedbackItem {
@@ -214,6 +214,30 @@ export default function CustomerFeedback() {
     setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
   }, [maxIndex]);
 
+  const touchStartXRef = useRef<number | null>(null);
+
+  const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    if (e.touches.length === 1) {
+      touchStartXRef.current = e.touches[0].clientX;
+      setIsPaused(true);
+    }
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const startX = touchStartXRef.current;
+    touchStartXRef.current = null;
+    setIsPaused(false);
+    if (startX === null || e.changedTouches.length === 0) return;
+    const deltaX = e.changedTouches[0].clientX - startX;
+    if (Math.abs(deltaX) >= 45) {
+      if (deltaX < 0) {
+        handleNext();
+      } else {
+        handlePrev();
+      }
+    }
+  };
+
   const handleKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'ArrowRight') {
       e.preventDefault();
@@ -288,23 +312,23 @@ export default function CustomerFeedback() {
       id="feedback"
       className="bg-[#E4E8FA] border-b border-[#C7CFF0] py-9 lg:py-11"
     >
-      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
         {/* Full-width unified section header */}
         <div className="w-full mb-5 pb-3.5 border-b border-[#BAC4EB]">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-1.5">
             Customer feedback
           </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.65rem,3vw,3.55rem)] w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.5rem,3vw,3.55rem)] w-full">
             Client testimonial &amp; recommendation
           </h2>
           <div className="mt-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-[15px] leading-snug text-slate-700">
+            <p className="text-sm sm:text-[15px] leading-snug text-slate-700">
               Verified professional recommendations and feedback from colleagues and clients.
             </p>
             <button
               type="button"
               onClick={() => setFormOpen((prev) => !prev)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#09124f] bg-white rounded-lg shadow-[0_6px_16px_-6px_rgba(9,18,79,0.2)] hover:bg-[#09124f] hover:text-white transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 text-sm font-semibold text-[#09124f] bg-white rounded-lg shadow-[0_6px_16px_-6px_rgba(9,18,79,0.2)] hover:bg-[#09124f] hover:text-white transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer"
             >
               {formOpen ? (
                 <>
@@ -495,7 +519,11 @@ export default function CustomerFeedback() {
           </button>
 
           {/* Single-slide viewport */}
-          <div className="flex-1 overflow-hidden py-4 -my-4">
+          <div
+            className="flex-1 overflow-hidden py-4 -my-4 touch-pan-y"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
             <div
               className="flex items-stretch transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
               style={{
@@ -555,23 +583,26 @@ export default function CustomerFeedback() {
                               “{item.quote}”
                             </blockquote>
 
-                            {/* Mobile inline arrows */}
-                            <div className="flex sm:hidden items-center gap-2 shrink-0">
+                            {/* Mobile inline arrows & slide counter */}
+                            <div className="flex sm:hidden items-center gap-3 shrink-0 pt-1">
                               <button
                                 type="button"
                                 onClick={handlePrev}
                                 aria-label="Previous feedback"
-                                className="w-9 h-9 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-11 h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
                               >
-                                <ChevronLeft className="w-4 h-4" />
+                                <ChevronLeft className="w-5 h-5" />
                               </button>
+                              <span className="font-mono text-xs font-semibold text-slate-600 tabular-nums min-w-[3.2rem]">
+                                {currentIndex + 1} / {items.length}
+                              </span>
                               <button
                                 type="button"
                                 onClick={handleNext}
                                 aria-label="Next feedback"
-                                className="w-9 h-9 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-11 h-11 rounded-full bg-[#09124f] text-white hover:bg-[#283eb0] active:scale-95 flex items-center justify-center transition-all cursor-pointer"
                               >
-                                <ChevronRight className="w-4 h-4" />
+                                <ChevronRight className="w-5 h-5" />
                               </button>
                             </div>
                           </div>

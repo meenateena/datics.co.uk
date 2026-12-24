@@ -251,25 +251,25 @@ export default function BlogSection() {
   return (
     <section
       id="blogs"
-      className="py-16 lg:py-20 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]"
+      className="py-12 sm:py-16 lg:py-20 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]"
     >
-      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
         {/* Full-width unified section header */}
-        <div className="w-full mb-9 pb-5 border-b border-[#BAC4EB]">
+        <div className="w-full mb-8 sm:mb-9 pb-5 border-b border-[#BAC4EB]">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2">
             Articles &amp; guides
           </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,2.9vw,3.45rem)] w-full">
             Practical guides on Power BI, DAX, and SQL
           </h2>
           <div className="mt-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <p className="text-[16px] leading-relaxed text-slate-700">
+            <p className="text-[15px] sm:text-[16px] leading-relaxed text-slate-700">
               Step-by-step tutorials published by Teena Meena on Power BI visuals, DAX, and SQL joins.
             </p>
             <div
               role="tablist"
               aria-label="Filter articles by topic"
-              className="flex flex-wrap items-center gap-1 p-1 bg-white/85 border border-[#C5CEF0] rounded-lg w-fit shrink-0"
+              className="flex flex-nowrap sm:flex-wrap items-center gap-1 p-1 bg-white/85 border border-[#C5CEF0] rounded-lg w-full sm:w-fit overflow-x-auto [&::-webkit-scrollbar]:hidden shrink-0"
             >
               {BLOG_CATEGORIES.map((item) => {
                 const active = category === item;
@@ -280,7 +280,7 @@ export default function BlogSection() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setCategory(item)}
-                    className={`px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`px-3.5 min-h-[40px] py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       active
                         ? 'bg-[#09124f] text-white font-semibold shadow-xs'
                         : 'text-slate-600 hover:text-[#09124f]'

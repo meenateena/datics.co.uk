@@ -18,13 +18,13 @@ const CONSULTANT_BULLETS = [
 
 export default function MeetOurTeam({ onBookConsultation }: MeetOurTeamProps) {
   return (
-    <section id="consultant" className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
-      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
-        <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.5rem)] w-full">
+    <section id="consultant" className="py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
+        <div className="w-full mb-8 sm:mb-10 pb-5 sm:pb-6 border-b border-[#BAC4EB]">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,3vw,3.5rem)] w-full">
             Meet our Senior Power BI Consultant
           </h2>
-          <p className="mt-3 text-[16.5px] leading-relaxed text-slate-700 w-full xl:whitespace-nowrap">
+          <p className="mt-3 text-[15px] sm:text-[16.5px] leading-relaxed text-slate-700 w-full xl:whitespace-nowrap">
             Work directly with our lead practitioner to design, modernise, and scale your organisation’s reporting architecture.
           </p>
         </div>
@@ -33,8 +33,8 @@ export default function MeetOurTeam({ onBookConsultation }: MeetOurTeamProps) {
         <div className="bg-white border-2 border-[#09124f]/20 rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(9,18,79,0.07)]">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-0 items-stretch">
             {/* Left section: Picture ONLY with soft curved border */}
-            <div className="md:col-span-5 lg:col-span-5 p-6 sm:p-8 lg:p-10 bg-gradient-to-b from-slate-50 to-[#F2F4FD] border-b md:border-b-0 md:border-r border-[#C4CCF0] flex items-center justify-center">
-              <div className="relative w-full max-w-[300px] sm:max-w-[340px] rounded-2xl overflow-hidden border-2 border-[#09124f]/15 shadow-md ring-1 ring-black/5 bg-slate-50">
+            <div className="md:col-span-5 lg:col-span-5 p-5 sm:p-8 lg:p-10 bg-gradient-to-b from-slate-50 to-[#F2F4FD] border-b md:border-b-0 md:border-r border-[#C4CCF0] flex items-center justify-center">
+              <div className="relative w-full max-w-[260px] sm:max-w-[340px] rounded-2xl overflow-hidden border-2 border-[#09124f]/15 shadow-md ring-1 ring-black/5 bg-slate-50">
                 <SafeImage
                   src="/src/assets/images/teena_meena_executive.jpg"
                   alt="Teena Meena - Senior Power BI Consultant and Founder at Datics Analytics Ltd"
@@ -45,7 +45,7 @@ export default function MeetOurTeam({ onBookConsultation }: MeetOurTeamProps) {
             </div>
 
             {/* Right section: Header and 8 Core Expertise Bullets */}
-            <div className="md:col-span-7 lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+            <div className="md:col-span-7 lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-between">
               <div>
                 <div className="pb-5 border-b border-slate-100">
                   <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#09124f] tracking-tight">

@@ -66,7 +66,7 @@ export default function TrainingPage({
     <>
       {/* Training workshops hero section */}
       <section id="training" className="bg-[#E4E8FA] border-b border-[#C7CFF0]">
-        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 pt-8 pb-14 lg:pt-10 lg:pb-20">
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 pt-6 pb-12 lg:pt-10 lg:pb-20">
           <div className="mb-6">
             <button
               type="button"
@@ -152,13 +152,13 @@ export default function TrainingPage({
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center gap-6">
+              <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 sm:gap-6">
                 <button
                   type="button"
                   onClick={() =>
                     onEnquire(COURSES[0].id, trainingMode === 'on-site' ? 'team' : 'individual')
                   }
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[46px] py-3 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
                 >
                   <span>
                     {trainingMode === 'on-site'
@@ -172,7 +172,7 @@ export default function TrainingPage({
                   onClick={() =>
                     document.getElementById('courses')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                   }
-                  className="text-sm font-semibold text-[#24389c] hover:text-[#09124f] underline underline-offset-4 decoration-indigo-300 hover:decoration-[#09124f] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="min-h-[44px] sm:min-h-0 text-sm font-semibold text-[#24389c] hover:text-[#09124f] underline underline-offset-4 decoration-indigo-300 hover:decoration-[#09124f] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Explore courses
                 </button>
@@ -257,24 +257,24 @@ export default function TrainingPage({
       {/* Course catalogue */}
       <section
         id="courses"
-        className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]"
+        className="py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]"
       >
-        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
-          <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
+          <div className="w-full mb-8 sm:mb-10 pb-5 sm:pb-6 border-b border-[#BAC4EB]">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">
               Training catalogue
             </p>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.6rem,2.9vw,3.45rem)] w-full">
+            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,2.9vw,3.45rem)] w-full">
               Focused courses for analysts, finance/operations teams, and BI leads
             </h2>
             <div className="mt-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <p className="text-[16px] leading-relaxed text-slate-700">
+              <p className="text-[15px] sm:text-[16px] leading-relaxed text-slate-700">
                 Practical, instructor-led Power BI, DAX, certification, and bespoke team programmes.
               </p>
               <div
                 role="tablist"
                 aria-label="Filter courses by track"
-                className="flex flex-wrap items-center gap-1 p-1 bg-white/85 border border-[#C3CCF0] rounded-lg w-fit shrink-0"
+                className="flex flex-nowrap sm:flex-wrap items-center gap-1 p-1 bg-white/85 border border-[#C3CCF0] rounded-lg w-full sm:w-fit overflow-x-auto [&::-webkit-scrollbar]:hidden shrink-0"
               >
                 {COURSE_FILTERS.map((item) => {
                   const isActive = courseFilter === item.id;
@@ -285,7 +285,7 @@ export default function TrainingPage({
                       type="button"
                       aria-selected={isActive}
                       onClick={() => setCourseFilter(item.id)}
-                      className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`px-3.5 min-h-[40px] py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
                           ? 'bg-[#09124f] text-white font-semibold shadow-xs'
                           : 'text-slate-600 hover:text-[#09124f]'
@@ -406,8 +406,8 @@ export default function TrainingPage({
       </section>
 
       {/* Corporate Team Training */}
-      <section id="teams" className="py-20 lg:py-24 bg-[#E4E8FA] border-b border-[#C7CFF0]">
-        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
+      <section id="teams" className="py-14 sm:py-20 lg:py-24 bg-[#E4E8FA] border-b border-[#C7CFF0]">
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
           <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">
               Private team delivery
@@ -479,18 +479,18 @@ export default function TrainingPage({
       {/* Upcoming Public Cohort Schedule */}
       <section
         id="schedule"
-        className="py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]"
+        className="py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]"
       >
-        <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
-          <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
+          <div className="w-full mb-8 sm:mb-10 pb-5 sm:pb-6 border-b border-[#BAC4EB]">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">
               Public schedule
             </p>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.85rem,3.2vw,3.75rem)] w-full">
+            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.6rem,3.2vw,3.75rem)] w-full">
               Upcoming cohort dates
             </h2>
             <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              <p className="text-[16px] text-slate-700">
+              <p className="text-[15px] sm:text-[16px] text-slate-700">
                 Upcoming Power BI &amp; DAX cohorts run 09:30–16:30 GMT/BST with regular lab breaks. Seats are capped at 10 delegates.
               </p>
 
@@ -504,7 +504,7 @@ export default function TrainingPage({
                   onChange={(e) =>
                     setScheduleFormat(e.target.value as (typeof SCHEDULE_FORMATS)[number])
                   }
-                  className="text-xs sm:text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg px-3 py-2 cursor-pointer"
+                  className="w-full sm:w-auto min-h-[44px] text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-lg px-3.5 py-2 cursor-pointer"
                 >
                   {SCHEDULE_FORMATS.map((fmt) => (
                     <option key={fmt} value={fmt}>
@@ -516,7 +516,55 @@ export default function TrainingPage({
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+          {/* Mobile cohort cards (zero horizontal table scrolling on phones) */}
+          <div className="md:hidden space-y-3">
+            {filteredCohorts.length === 0 ? (
+              <div className="bg-white border border-slate-200 rounded-xl p-6 text-center text-sm text-slate-600 shadow-xs">
+                No cohorts match that combination. Reset filters or request a private team date.
+              </div>
+            ) : (
+              filteredCohorts.map((cohort) => (
+                <div
+                  key={cohort.id}
+                  className="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-mono text-xs font-semibold text-[#24389c] tabular-nums">
+                        {cohort.dateRange}
+                      </p>
+                      <h3 className="font-display text-base font-bold text-[#09124f] mt-1 leading-snug">
+                        {cohort.courseTitle}
+                      </h3>
+                      <p className="text-xs text-slate-600 mt-0.5">{cohort.trackLabel}</p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className="font-mono text-base font-bold text-[#09124f] tabular-nums">
+                        £{cohort.priceGbp.toLocaleString('en-GB')}
+                      </p>
+                      <p className="text-[11px] text-slate-500">ex. VAT</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between text-xs text-slate-600 pt-2 border-t border-slate-100">
+                    <span>{cohort.format}</span>
+                    <span className="font-mono tabular-nums font-medium">
+                      {cohort.seatsLeft} / 10 seats left
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onReserveCohort(cohort)}
+                    className="w-full min-h-[44px] px-4 py-2.5 text-sm font-semibold text-white bg-[#09124f] hover:bg-[#142282] rounded-lg transition-colors cursor-pointer"
+                  >
+                    Reserve Place
+                  </button>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Tablet & Desktop cohort table */}
+          <div className="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>

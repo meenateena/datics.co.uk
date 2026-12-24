@@ -53,7 +53,7 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full bg-[#09124f] border-b border-white/15 shadow-sm">
-      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
         {/* Zone 1: Single text element wordmark */}
         <button
           type="button"
@@ -61,9 +61,9 @@ export default function Navbar({
             setMobileOpen(false);
             onNavigateHome();
           }}
-          className="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer"
+          className="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer py-2"
         >
-          Datics<span className="text-[#E7C77A]">.co.uk</span>
+          Datics<span className="text-[#6EC6C1]">.co.uk</span>
         </button>
 
         {/* Right-aligned menu links + Training button */}
@@ -77,7 +77,7 @@ export default function Navbar({
                 key={`${link.page}-${link.label}`}
                 type="button"
                 onClick={() => handleLinkClick(link)}
-                className="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#E7C77A] cursor-pointer"
+                className="hover:text-white transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:border-[#6EC6C1] cursor-pointer"
               >
                 {link.label}
               </button>
@@ -90,8 +90,8 @@ export default function Navbar({
             aria-current={currentPage === 'training' ? 'page' : undefined}
             className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               currentPage === 'training'
-                ? 'bg-[#E7C77A] border-[#E7C77A] text-[#09124f] shadow-xs'
-                : 'bg-transparent border-[#E7C77A]/70 text-white hover:bg-[#E7C77A] hover:border-[#E7C77A] hover:text-[#09124f]'
+                ? 'bg-[#6EC6C1] border-[#6EC6C1] text-[#09124f] shadow-xs'
+                : 'bg-transparent border-[#6EC6C1]/70 text-white hover:bg-[#6EC6C1] hover:border-[#6EC6C1] hover:text-[#09124f]'
             }`}
           >
             <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -105,7 +105,7 @@ export default function Navbar({
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
-          className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-100 hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
+          className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-100 hover:bg-white/10 active:bg-white/15 transition-colors shrink-0 cursor-pointer"
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -113,36 +113,48 @@ export default function Navbar({
 
       {/* Mobile navigation panel */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#0d1966] border-t border-white/10 px-6 py-4 space-y-1 shadow-md">
-          {navLinks.map((link) => (
-            <button
-              key={`${link.page}-${link.label}`}
-              type="button"
-              onClick={() => handleLinkClick(link)}
-              className="w-full text-left block py-2.5 text-sm font-medium text-slate-100 hover:text-[#E7C77A] border-b border-white/10 last:border-b-0 cursor-pointer"
-            >
-              {link.label}
-            </button>
-          ))}
-          <div className="pt-3">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onNavigateTraining();
-              }}
-              aria-current={currentPage === 'training' ? 'page' : undefined}
-              className={`w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 text-sm font-semibold rounded-lg border transition-colors cursor-pointer ${
-                currentPage === 'training'
-                  ? 'bg-[#E7C77A] border-[#E7C77A] text-[#09124f]'
-                  : 'bg-transparent border-[#E7C77A]/70 text-white hover:bg-[#E7C77A] hover:border-[#E7C77A] hover:text-[#09124f]'
-              }`}
-            >
-              <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Training</span>
-            </button>
-          </div>
-        </div>
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            className="lg:hidden fixed inset-0 top-16 bg-[#071336]/55 backdrop-blur-[2px] z-30"
+          />
+          <nav
+            aria-label="Mobile navigation"
+            className="lg:hidden relative z-40 bg-[#0d1966] border-t border-white/10 px-4 sm:px-8 py-3 pb-5 max-h-[calc(100dvh-4rem)] overflow-y-auto shadow-xl"
+          >
+            <div className="divide-y divide-white/10">
+              {navLinks.map((link) => (
+                <button
+                  key={`${link.page}-${link.label}`}
+                  type="button"
+                  onClick={() => handleLinkClick(link)}
+                  className="w-full text-left flex items-center min-h-[46px] text-[15px] font-medium text-slate-100 hover:text-[#6EC6C1] active:text-[#6EC6C1] cursor-pointer"
+                >
+                  {link.label}
+                </button>
+              ))}
+            </div>
+            <div className="pt-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onNavigateTraining();
+                }}
+                aria-current={currentPage === 'training' ? 'page' : undefined}
+                className={`w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-4 text-sm font-semibold rounded-lg border transition-colors cursor-pointer ${
+                  currentPage === 'training'
+                    ? 'bg-[#6EC6C1] border-[#6EC6C1] text-[#09124f]'
+                    : 'bg-transparent border-[#6EC6C1]/70 text-white hover:bg-[#6EC6C1] hover:border-[#6EC6C1] hover:text-[#09124f]'
+                }`}
+              >
+                <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Training</span>
+              </button>
+            </div>
+          </nav>
+        </>
       )}
     </header>
   );

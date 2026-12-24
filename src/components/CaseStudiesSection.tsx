@@ -267,7 +267,7 @@ const TECH_STACK: TechStackItem[] = [
 
 function ExcelToPowerBIIllustration() {
   return (
-    <div className="w-full max-w-[460px] shrink-0">
+    <div className="w-full max-w-[460px] mx-auto lg:mx-0 shrink-0">
       <svg
         viewBox="0 0 460 170"
         fill="none"
@@ -486,11 +486,11 @@ export default function CaseStudiesSection({
   return (
     <section
       id="case-studies"
-      className="py-16 lg:py-20 bg-[#E4E8FA] border-b border-[#C7CFF0] scroll-mt-16"
+      className="py-12 sm:py-16 lg:py-20 bg-[#E4E8FA] border-b border-[#C7CFF0] scroll-mt-16"
     >
-      <div className="max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-12">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-9">
           <div className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#24389c] mb-2">
               Case Study · Reporting Automation
@@ -498,7 +498,7 @@ export default function CaseStudiesSection({
             <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
               From Excel to Power BI
             </h2>
-            <p className="text-base text-slate-700 mt-2 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-700 mt-2 leading-relaxed">
               Transforming manual reporting into intelligent, automated insights.
             </p>
           </div>
@@ -506,7 +506,7 @@ export default function CaseStudiesSection({
           <a
             href={PDF_PATH}
             download="Datics_Analytics_Excel_to_Power_BI_Case_Study.pdf"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#09124f] bg-white border border-[#C7CFF0] hover:border-[#24389c] rounded-lg transition-colors whitespace-nowrap self-start sm:self-auto shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 text-sm font-semibold text-[#09124f] bg-white border border-[#C7CFF0] hover:border-[#24389c] rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" aria-hidden="true" />
             <span>Download Case Study PDF</span>
@@ -516,8 +516,8 @@ export default function CaseStudiesSection({
         {/* Main Case Study Showcase Card */}
         <article className="bg-white border border-[#C7CFF0] rounded-xl overflow-hidden">
           {/* Top Visual Hero Strip: Stacked Excel Sheets -> Interactive Power BI Dashboard */}
-          <div className="bg-[#09124f] px-6 py-7 lg:px-10 lg:py-9 text-white">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="bg-[#09124f] px-4 py-6 sm:px-6 sm:py-7 lg:px-10 lg:py-9 text-white">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
               <div className="max-w-xl">
                 <h3 className="font-display text-xl sm:text-2xl lg:text-[26px] font-bold text-white leading-snug">
                   Less manual work. More business insights.
@@ -535,7 +535,7 @@ export default function CaseStudiesSection({
           </div>
 
           {/* Section 1: The Business Challenge (Exact PDF 2-col unboxed layout) */}
-          <div className="px-6 py-8 lg:px-10 lg:py-9 border-b border-slate-200">
+          <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-9 border-b border-slate-200">
             <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight mb-6">
               The business challenge
             </h4>
@@ -568,18 +568,18 @@ export default function CaseStudiesSection({
           </div>
 
           {/* Section 2: Visual Reporting Transformation + Visual Proposed Solution Architecture */}
-          <div className="px-6 py-8 lg:px-10 lg:py-10 bg-[#FAFBFD] border-b border-slate-200">
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-10 xl:gap-12 items-start">
+          <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10 bg-[#FAFBFD] border-b border-slate-200">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 sm:gap-10 xl:gap-12 items-start">
               {/* Left Diagram: Visually Appealing Manual Process Flow */}
               <div>
                 <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight">
                   Manual process
                 </h4>
-                <p className="text-sm text-slate-600 mt-1 mb-6">
+                <p className="text-sm text-slate-600 mt-1 mb-5 sm:mb-6">
                   Legacy spreadsheet-heavy weekly workflow before automation.
                 </p>
 
-                <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+                <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6">
                   <div className="bg-[#9E593F] text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-lg text-center mb-4">
                     Manual Process
                   </div>
@@ -651,7 +651,7 @@ export default function CaseStudiesSection({
                   a validated Power BI semantic model.
                 </p>
 
-                <div className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
+                <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6">
                   {/* Layer 1: Source systems */}
                   <div className="bg-[#F3F6F9] border border-slate-200/90 rounded-xl px-4 py-3.5 flex items-center gap-3.5">
                     <Database
@@ -851,7 +851,7 @@ export default function CaseStudiesSection({
           </div>
 
           {/* Section 3: Expected Business Impact (Left) + Technology Stack (Right) */}
-          <div className="px-6 py-8 lg:px-10 lg:py-9">
+          <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-9">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
               {/* Left: Expected Business Impact */}
               <div className="lg:col-span-7">
@@ -912,7 +912,7 @@ export default function CaseStudiesSection({
           </div>
 
           {/* Bottom CTA & Download Banner */}
-          <div className="px-6 py-6 lg:px-10 bg-[#F8F9FE] border-t border-slate-200">
+          <div className="px-4 py-5 sm:px-6 sm:py-6 lg:px-10 bg-[#F8F9FE] border-t border-slate-200">
             <div className="rounded-xl bg-[#09124f] text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
               <div className="max-w-2xl">
                 <h4 className="font-display text-lg sm:text-xl font-bold text-white">
@@ -925,11 +925,11 @@ export default function CaseStudiesSection({
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
                 <a
                   href={PDF_PATH}
                   download="Datics_Analytics_Excel_to_Power_BI_Case_Study.pdf"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-white border border-[#E7C77A]/65 hover:bg-[#E7C77A]/12 rounded-lg transition-colors whitespace-nowrap"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 text-sm font-semibold text-white border border-[#6EC6C1]/65 hover:bg-[#6EC6C1]/12 rounded-lg transition-colors whitespace-nowrap"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
                   <span>Download PDF</span>
@@ -937,7 +937,7 @@ export default function CaseStudiesSection({
                 <button
                   type="button"
                   onClick={onDiscussProject}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-bold text-[#09124f] bg-[#E7C77A] hover:bg-[#f2da9a] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[44px] py-2.5 text-sm font-bold text-[#09124f] bg-[#6EC6C1] hover:bg-[#8FD6D2] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>Discuss Your Project</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
