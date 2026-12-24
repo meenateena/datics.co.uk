@@ -6,6 +6,7 @@ import {
   BadgeCheck,
   BarChart3,
   Bot,
+  Check,
   Compass,
   Database,
   FileSpreadsheet,
@@ -364,17 +365,47 @@ export default function App() {
 
             <div className="relative z-10 pointer-events-none max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-24">
               <div className="max-w-2xl">
-                <h1 className="font-display font-extrabold tracking-[-0.03em] text-white leading-[1.08] text-[30px] sm:text-5xl lg:text-[54px] drop-shadow-[0_2px_14px_rgba(4,9,38,0.6)]">
-                  Transform Your Data.
-                  <br />
-                  Automate Your Reporting.
-                  <br />
-                  Empower Your Business.
+                <h1 className="font-display font-extrabold tracking-[-0.03em] text-white leading-[1.08] text-[32px] sm:text-5xl lg:text-[56px] drop-shadow-[0_2px_14px_rgba(4,9,38,0.6)]">
+                  Power BI Consultancy
                 </h1>
 
-                <p className="mt-5 sm:mt-6 text-[15px] sm:text-base leading-relaxed text-slate-100/95 max-w-xl drop-shadow-[0_1px_8px_rgba(4,9,38,0.55)]">
-                  Datics Analytics Ltd is a UK-based data and analytics consultancy specialising in Power BI, Microsoft Fabric, Azure and Databricks. We help organisations eliminate manual reporting, modernise legacy systems, automate data processes and build scalable analytics solutions that drive business growth.
+                <p className="mt-4 sm:mt-5 text-[15px] sm:text-[16.5px] leading-relaxed text-slate-100/95 max-w-xl drop-shadow-[0_1px_8px_rgba(4,9,38,0.55)]">
+                  Datics Analytics Ltd specialises in designing and delivering enterprise-grade Power BI solutions that simplify complex data, deliver trusted insights and empower organisations to make informed, data-driven decisions.
                 </p>
+
+                <ul className="mt-5 space-y-2.5 text-[14.5px] sm:text-[15.5px] text-slate-100/95 drop-shadow-[0_1px_6px_rgba(4,9,38,0.5)]">
+                  {[
+                    'Custom dashboards and interactive reporting',
+                    'Data integration and automation',
+                    'Scalable semantic models and data architecture',
+                    'Power BI governance and security',
+                    'Performance optimisation and ongoing support',
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <Check
+                        className="w-4 h-4 sm:w-[18px] sm:h-[18px] text-[#6EC6C1] shrink-0 mt-1"
+                        strokeWidth={2.5}
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <ul className="mt-6 flex flex-wrap lg:flex-nowrap items-center gap-x-4 lg:gap-x-6 gap-y-2 font-display text-[17px] sm:text-[18px] lg:text-[21px] font-bold tracking-[-0.015em] text-white drop-shadow-[0_2px_10px_rgba(4,9,38,0.65)]">
+                  <li className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                    <span className="w-2 h-2 rounded-full bg-[#6EC6C1] shrink-0" aria-hidden="true" />
+                    <span>Transform your data.</span>
+                  </li>
+                  <li className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                    <span className="w-2 h-2 rounded-full bg-[#6EC6C1] shrink-0" aria-hidden="true" />
+                    <span>Automate your reporting.</span>
+                  </li>
+                  <li className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                    <span className="w-2 h-2 rounded-full bg-[#6EC6C1] shrink-0" aria-hidden="true" />
+                    <span>Empower your business.</span>
+                  </li>
+                </ul>
 
                 <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 pointer-events-auto">
                   <button
