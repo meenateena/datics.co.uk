@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AlertCircle,
   ArrowDown,
@@ -9,12 +9,12 @@ import {
   Clock,
   Database,
   Download,
+  FileText,
   Files,
-  FileSpreadsheet,
   Layers,
-  ListChecks,
+  Users,
+  X,
 } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
 
 interface CaseStudiesSectionProps {
   onDiscussProject: () => void;
@@ -23,122 +23,361 @@ interface CaseStudiesSectionProps {
 const PDF_PATH =
   '/assets/aistudio/Datics_Analytics_Excel_to_Power_BI_Case_Study_f2492060.pdf';
 
-interface IconItem {
+type ChallengeIconKey =
+  | 'clock'
+  | 'files'
+  | 'calculator'
+  | 'alert'
+  | 'database'
+  | 'check'
+  | 'users'
+  | 'layers';
+
+interface ChallengeItem {
   title: string;
   description: string;
-  icon: LucideIcon;
+  iconKey: ChallengeIconKey;
 }
 
-const BUSINESS_CHALLENGES: IconItem[] = [
-  {
-    title: 'Time-consuming',
-    description: 'Lengthy weekly reporting cycles.',
-    icon: Clock,
-  },
-  {
-    title: 'Fragmented data',
-    description: 'Multiple disconnected Excel files.',
-    icon: Files,
-  },
-  {
-    title: 'Complex calculations',
-    description: 'Slow workbook performance.',
-    icon: Calculator,
-  },
-  {
-    title: 'Manual errors',
-    description: 'Risk from manual processing.',
-    icon: AlertCircle,
-  },
-  {
-    title: 'Lost historical data',
-    description: 'Existing records overwritten weekly.',
-    icon: Database,
-  },
-  {
-    title: 'Limited governance',
-    description: 'Restricted audit trail and reporting.',
-    icon: CheckCircle2,
-  },
-];
-
-interface ManualStep {
-  step: string;
+interface ProcessColumn {
   title: string;
-  detail: string;
-  icon: LucideIcon;
+  subtitle: string;
+  headerBg: string;
+  stepBg: string;
+  stepBorder: string;
+  arrowColor: string;
+  steps: string[];
 }
 
-const MANUAL_PROCESS_STEPS: ManualStep[] = [
+interface SolutionPhase {
+  title: string;
+  description: string;
+  headerBg: string;
+  cardBorder: string;
+  checkColor: string;
+  points: { label: string; detail: string }[];
+}
+
+interface ImpactItem {
+  title: string;
+  description: string;
+}
+
+type TechLogoKey = 'powerbi' | 'sharepoint' | 'powerquery' | 'dax' | 'generic';
+
+interface TechItem {
+  title: string;
+  description: string;
+  logoKey: TechLogoKey;
+}
+
+interface CaseStudy {
+  id: string;
+  isCustom?: boolean;
+  title: string;
+  tags: string[];
+  pdfPath?: string;
+  pdfDownloadName?: string;
+  hasExcelIllustration?: boolean;
+  clientOverview: string;
+  businessChallengesIntro?: string;
+  businessChallenges: ChallengeItem[];
+  solutionIntro?: string;
+  solutionPhases: SolutionPhase[];
+  solutionOutro?: string;
+  roadmapTitle?: string;
+  roadmapSubtitle?: string;
+  roadmapColumns?: ProcessColumn[];
+  expectedImpactSubtitle?: string;
+  expectedImpact: ImpactItem[];
+  techStack: TechItem[];
+}
+
+const DEFAULT_CASE_STUDIES: CaseStudy[] = [
   {
-    step: '01',
-    title: 'Weekly manual data export',
-    detail: 'Source data extracted manually each reporting cycle',
-    icon: Database,
-  },
-  {
-    step: '02',
-    title: 'Multiple Excel files',
-    detail: 'Inputs collected across disconnected spreadsheets',
-    icon: Files,
-  },
-  {
-    step: '03',
-    title: 'Manual consolidation',
-    detail: 'Copy-and-paste merging into local and shared templates',
-    icon: Layers,
-  },
-  {
-    step: '04',
-    title: 'Complex Excel formulas',
-    detail: 'Slow recalculations and fragile workbook links',
-    icon: Calculator,
-  },
-  {
-    step: '05',
-    title: 'Manual report updates',
-    detail: 'Repeated edits overwriting prior week figures',
-    icon: Clock,
-  },
-  {
-    step: '06',
-    title: 'Static Excel reports',
-    detail: 'Limited interactivity, history, and audit trail',
-    icon: FileSpreadsheet,
+    id: 'excel-to-power-bi',
+    title:
+      'Transforming Manual Excel Reporting into Automated Power BI Reporting',
+    tags: [
+      'Reporting Automation',
+      'Digital Transformation',
+      'Operational Efficiency',
+    ],
+    pdfPath: PDF_PATH,
+    pdfDownloadName: 'Datics_Analytics_Excel_to_Power_BI_Case_Study.pdf',
+    hasExcelIllustration: true,
+    clientOverview:
+      'One of our clients relied heavily on manual Excel-based processes to manage recruitment, resource capacity and operational performance reporting. Multiple data sources, complex calculations and manual interventions made the reporting process increasingly inefficient and difficult to scale.',
+    businessChallengesIntro:
+      'The existing reporting process involved weekly data exports, manual data consolidation and updates across multiple Excel workbooks.',
+    businessChallenges: [
+      {
+        title: 'Time-consuming and resource-intensive',
+        description: 'Lengthy weekly reporting cycles.',
+        iconKey: 'clock',
+      },
+      {
+        title: 'Fragmented data',
+        description: 'Multiple disconnected Excel files.',
+        iconKey: 'files',
+      },
+      {
+        title: 'Complex calculations',
+        description: 'Slow workbook performance.',
+        iconKey: 'calculator',
+      },
+      {
+        title: 'Manual errors',
+        description: 'Risk from manual processing.',
+        iconKey: 'alert',
+      },
+      {
+        title: 'Lost historical data',
+        description: 'Existing records overwritten weekly.',
+        iconKey: 'database',
+      },
+      {
+        title: 'Limited governance',
+        description: 'Restricted audit trail and reporting.',
+        iconKey: 'check',
+      },
+      {
+        title: 'Heavy reliance on individual team members',
+        description: 'Key reporting knowledge held by a few people.',
+        iconKey: 'users',
+      },
+      {
+        title: 'Lack of a single source of truth',
+        description: 'No unified, governed reporting dataset.',
+        iconKey: 'layers',
+      },
+    ],
+    solutionIntro:
+      'Datics Analytics designed a two-phase Power BI transformation roadmap to streamline reporting, automate manual processes and establish a scalable data management architecture.',
+    solutionPhases: [
+      {
+        title: 'Phase 1: SharePoint Data Integration and Reporting Automation',
+        description:
+          'The first phase focuses on delivering immediate business value by leveraging existing Microsoft technologies and minimising manual intervention.',
+        headerBg: 'bg-[#0B7268]',
+        cardBorder: 'border-[#D4EAE4]',
+        checkColor: 'text-[#0B7268]',
+        points: [
+          {
+            label: 'Centralised Data Management',
+            detail: 'SharePoint integration to store and manage source data.',
+          },
+          {
+            label: 'Structured Data Collection',
+            detail:
+              'Standardised data capture through SharePoint Lists or Microsoft Forms.',
+          },
+          {
+            label: 'Automated Data Consolidation',
+            detail:
+              'Integration of multiple data sources into a centralised Power BI semantic model.',
+          },
+          {
+            label: 'Business Logic Automation',
+            detail:
+              'Replacement of complex Excel formulas with Power Query and DAX calculations.',
+          },
+          {
+            label: 'Historical Data Retention',
+            detail:
+              'Preservation of weekly data for trend analysis and historical reporting.',
+          },
+          {
+            label: 'Interactive Reporting',
+            detail:
+              'Power BI dashboards with scheduled refresh, drill-through capabilities and report sharing.',
+          },
+          {
+            label: 'Quality Assurance',
+            detail:
+              'Data validation and testing to ensure reporting accuracy.',
+          },
+        ],
+      },
+      {
+        title: 'Phase 2: Database Integration and Scalable Data Management',
+        description:
+          'The second phase focuses on transitioning from SharePoint-based data storage to a robust, database-driven architecture that supports long-term business growth.',
+        headerBg: 'bg-[#1C5E96]',
+        cardBorder: 'border-[#D5E3F1]',
+        checkColor: 'text-[#1C5E96]',
+        points: [
+          {
+            label: 'Centralised Database',
+            detail:
+              'Migration of source and historical data into a structured database.',
+          },
+          {
+            label: 'Data Integration',
+            detail:
+              'Establishment of scalable data pipelines between source systems and the database.',
+          },
+          {
+            label: 'Data Quality and Integrity',
+            detail:
+              'Implementation of validation rules, data consistency checks and duplicate prevention.',
+          },
+          {
+            label: 'Enhanced Data Governance',
+            detail:
+              'Improved security, access controls, auditability and data management.',
+          },
+          {
+            label: 'Performance Optimisation',
+            detail:
+              'Efficient data processing and retrieval to support Power BI reporting.',
+          },
+          {
+            label: 'Scalable Architecture',
+            detail:
+              'A future-ready data platform capable of accommodating increasing data volumes and evolving business requirements.',
+          },
+        ],
+      },
+    ],
+    solutionOutro:
+      'This phased approach is designed to deliver immediate reporting efficiencies while establishing a sustainable foundation for long-term data transformation.',
+    roadmapTitle: 'From Manual Reporting to a Two-Phase Automation Roadmap',
+    roadmapSubtitle:
+      'Phased transition from spreadsheet-heavy weekly workflows to a governed Power BI and database-backed platform.',
+    roadmapColumns: [
+      {
+        title: 'Manual Process',
+        subtitle: 'Current state',
+        headerBg: 'bg-[#8E4B3C]',
+        stepBg: 'bg-[#FCF2EE]',
+        stepBorder: 'border-[#F2DFD6]',
+        arrowColor: 'text-[#8E4B3C]',
+        steps: [
+          'Manual data export',
+          'Multiple Excel files',
+          'Manual consolidation',
+          'Complex formulas',
+          'Manual updates',
+          'Static reports',
+        ],
+      },
+      {
+        title: 'Phase 1',
+        subtitle: 'SharePoint integration',
+        headerBg: 'bg-[#0B7268]',
+        stepBg: 'bg-[#EDF7F4]',
+        stepBorder: 'border-[#D4EAE4]',
+        arrowColor: 'text-[#0B7268]',
+        steps: [
+          'Weekly data export',
+          'SharePoint folders & lists',
+          'Power BI semantic model',
+          'Power Query & DAX',
+          'Scheduled refresh',
+          'Interactive reports',
+        ],
+      },
+      {
+        title: 'Phase 2',
+        subtitle: 'Database management',
+        headerBg: 'bg-[#1C5E96]',
+        stepBg: 'bg-[#EEF4FA]',
+        stepBorder: 'border-[#D5E3F1]',
+        arrowColor: 'text-[#1C5E96]',
+        steps: [
+          'Source data ingestion',
+          'Centralised database',
+          'Structured data management',
+          'Power BI semantic model',
+          'Scheduled refresh',
+          'Interactive reports',
+        ],
+      },
+    ],
+    expectedImpactSubtitle:
+      'A more reliable, scalable reporting process that frees teams to focus on decision-making instead of spreadsheet preparation.',
+    expectedImpact: [
+      {
+        title: 'Time savings',
+        description:
+          'Reduced weekly reporting workload and less time spent recalculating workbooks.',
+      },
+      {
+        title: 'Process automation',
+        description:
+          'Automated consolidation and business logic reduce manual handling.',
+      },
+      {
+        title: 'Data reliability',
+        description:
+          'Consistent calculations, improved validation and better governance.',
+      },
+      {
+        title: 'Data centralisation',
+        description: 'A trusted semantic model for operational reporting.',
+      },
+      {
+        title: 'Historical insights',
+        description:
+          'Weekly records retained for trend and performance analysis.',
+      },
+      {
+        title: 'Scalability',
+        description:
+          'A reporting architecture designed to support future requirements.',
+      },
+    ],
+    techStack: [
+      {
+        title: 'Power BI',
+        description: 'Interactive reports',
+        logoKey: 'powerbi',
+      },
+      {
+        title: 'SharePoint',
+        description: 'Data collection and storage',
+        logoKey: 'sharepoint',
+      },
+      {
+        title: 'Power Query',
+        description: 'Data transformation',
+        logoKey: 'powerquery',
+      },
+      {
+        title: 'DAX',
+        description: 'Business calculations',
+        logoKey: 'dax',
+      },
+    ],
   },
 ];
 
-const EXPECTED_IMPACT = [
-  {
-    title: 'Time savings',
-    description:
-      'Reduced weekly reporting workload and less time spent recalculating workbooks.',
-  },
-  {
-    title: 'Process automation',
-    description:
-      'Automated consolidation and business logic reduce manual handling.',
-  },
-  {
-    title: 'Data reliability',
-    description:
-      'Consistent calculations, improved validation and better governance.',
-  },
-  {
-    title: 'Data centralisation',
-    description: 'A trusted semantic model for operational reporting.',
-  },
-  {
-    title: 'Historical insights',
-    description:
-      'Weekly records retained for trend and performance analysis.',
-  },
-  {
-    title: 'Scalability',
-    description:
-      'A reporting architecture designed to support future requirements.',
-  },
-];
+function renderChallengeIcon(iconKey: ChallengeIconKey) {
+  const props = {
+    className: 'w-7 h-7 text-[#A45D43] shrink-0 mt-0.5',
+    strokeWidth: 1.65,
+    'aria-hidden': true as const,
+  };
+  switch (iconKey) {
+    case 'clock':
+      return <Clock {...props} />;
+    case 'files':
+      return <Files {...props} />;
+    case 'calculator':
+      return <Calculator {...props} />;
+    case 'alert':
+      return <AlertCircle {...props} />;
+    case 'database':
+      return <Database {...props} />;
+    case 'check':
+      return <CheckCircle2 {...props} />;
+    case 'users':
+      return <Users {...props} />;
+    case 'layers':
+      return <Layers {...props} />;
+  }
+}
 
 function PowerBILogo() {
   return (
@@ -186,8 +425,20 @@ function PowerQueryLogo() {
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
     >
-      <rect x="4" y="6" width="24" height="28" rx="3" fill="#E6F4EC" stroke="#107C41" strokeWidth="1.8" />
-      <path d="M4 9C4 7.34315 5.34315 6 7 6H25C26.6569 6 28 7.34315 28 9V13H4V9Z" fill="#107C41" />
+      <rect
+        x="4"
+        y="6"
+        width="24"
+        height="28"
+        rx="3"
+        fill="#E6F4EC"
+        stroke="#107C41"
+        strokeWidth="1.8"
+      />
+      <path
+        d="M4 9C4 7.34315 5.34315 6 7 6H25C26.6569 6 28 7.34315 28 9V13H4V9Z"
+        fill="#107C41"
+      />
       <line x1="4" y1="20" x2="28" y2="20" stroke="#A7D7BD" strokeWidth="1.4" />
       <line x1="4" y1="27" x2="28" y2="27" stroke="#A7D7BD" strokeWidth="1.4" />
       <line x1="14" y1="13" x2="14" y2="34" stroke="#A7D7BD" strokeWidth="1.4" />
@@ -236,38 +487,42 @@ function DaxLogo() {
   );
 }
 
-interface TechStackItem {
-  title: string;
-  description: string;
-  renderLogo: () => ReactNode;
+function renderTechLogo(logoKey: TechLogoKey, label: string) {
+  switch (logoKey) {
+    case 'powerbi':
+      return <PowerBILogo />;
+    case 'sharepoint':
+      return <SharePointLogo />;
+    case 'powerquery':
+      return <PowerQueryLogo />;
+    case 'dax':
+      return <DaxLogo />;
+    default: {
+      const initials = label
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((word) => word[0]?.toUpperCase() ?? '')
+        .join('');
+      return (
+        <div
+          className="w-11 h-11 rounded-lg bg-[#09124f] text-[#6EC6C1] flex items-center justify-center font-display text-xs font-extrabold shrink-0"
+          aria-hidden="true"
+        >
+          {initials || 'BI'}
+        </div>
+      );
+    }
+  }
 }
 
-const TECH_STACK: TechStackItem[] = [
-  {
-    title: 'Power BI',
-    description: 'Interactive reports',
-    renderLogo: () => <PowerBILogo />,
-  },
-  {
-    title: 'SharePoint',
-    description: 'Data collection and storage',
-    renderLogo: () => <SharePointLogo />,
-  },
-  {
-    title: 'Power Query',
-    description: 'Data transformation',
-    renderLogo: () => <PowerQueryLogo />,
-  },
-  {
-    title: 'DAX',
-    description: 'Business calculations',
-    renderLogo: () => <DaxLogo />,
-  },
-];
-
-function ExcelToPowerBIIllustration() {
+function ExcelToPowerBIIllustration({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="w-full max-w-[460px] mx-auto lg:mx-0 shrink-0">
+    <div
+      className={`w-full ${
+        compact ? 'max-w-[380px]' : 'max-w-[460px]'
+      } mx-auto lg:mx-0 shrink-0`}
+    >
       <svg
         viewBox="0 0 460 170"
         fill="none"
@@ -276,7 +531,6 @@ function ExcelToPowerBIIllustration() {
         aria-label="Diagram transforming manual Excel spreadsheets into interactive Power BI dashboards"
         className="w-full h-auto"
       >
-        {/* Stacked Excel Workbook 1 (Back) */}
         <rect
           x="10"
           y="14"
@@ -303,7 +557,6 @@ function ExcelToPowerBIIllustration() {
           EXCEL
         </text>
 
-        {/* Stacked Excel Workbook 2 (Middle) */}
         <rect
           x="22"
           y="24"
@@ -330,7 +583,6 @@ function ExcelToPowerBIIllustration() {
           EXCEL
         </text>
 
-        {/* Stacked Excel Workbook 3 (Front with grid) */}
         <rect
           x="34"
           y="34"
@@ -356,7 +608,6 @@ function ExcelToPowerBIIllustration() {
         >
           EXCEL
         </text>
-        {/* Grid lines */}
         <g stroke="#BBDAC7" strokeWidth="1">
           <line x1="34" y1="68" x2="132" y2="68" />
           <line x1="34" y1="84" x2="132" y2="84" />
@@ -367,7 +618,6 @@ function ExcelToPowerBIIllustration() {
           <line x1="99" y1="52" x2="99" y2="146" />
         </g>
 
-        {/* Connecting Flow Arrow */}
         <line
           x1="150"
           y1="86"
@@ -385,15 +635,7 @@ function ExcelToPowerBIIllustration() {
           strokeLinejoin="round"
         />
 
-        {/* Interactive Power BI Dashboard Card */}
-        <rect
-          x="224"
-          y="16"
-          width="226"
-          height="130"
-          rx="8"
-          fill="#FFFFFF"
-        />
+        <rect x="224" y="16" width="226" height="130" rx="8" fill="#FFFFFF" />
         <path
           d="M224 24C224 19.5817 227.582 16 232 16H442C446.418 16 450 19.5817 450 24V37H224V24Z"
           fill="#E5ECF4"
@@ -410,7 +652,6 @@ function ExcelToPowerBIIllustration() {
           PERFORMANCE OVERVIEW
         </text>
 
-        {/* Top 3 KPI mini-cards */}
         <rect x="234" y="45" width="62" height="22" rx="4" fill="#F1F5F9" />
         <rect x="240" y="51" width="26" height="4" rx="2" fill="#47668F" />
         <rect x="240" y="59" width="38" height="3" rx="1.5" fill="#CBD5E1" />
@@ -423,7 +664,6 @@ function ExcelToPowerBIIllustration() {
         <rect x="380" y="51" width="28" height="4" rx="2" fill="#47668F" />
         <rect x="380" y="59" width="40" height="3" rx="1.5" fill="#CBD5E1" />
 
-        {/* Bar Chart */}
         <rect x="238" y="110" width="9" height="24" rx="2" fill="#E0A100" />
         <rect x="252" y="92" width="9" height="42" rx="2" fill="#1C3D7A" />
         <rect x="266" y="102" width="9" height="32" rx="2" fill="#E0A100" />
@@ -432,7 +672,6 @@ function ExcelToPowerBIIllustration() {
         <rect x="308" y="76" width="9" height="58" rx="2" fill="#1C3D7A" />
         <rect x="322" y="86" width="9" height="48" rx="2" fill="#E0A100" />
 
-        {/* Donut Chart */}
         <circle
           cx="396"
           cy="104"
@@ -452,7 +691,6 @@ function ExcelToPowerBIIllustration() {
           fill="none"
         />
 
-        {/* Bottom labels */}
         <text
           x="74"
           y="164"
@@ -480,9 +718,42 @@ function ExcelToPowerBIIllustration() {
   );
 }
 
+const PLACEHOLDER_CASE_STUDIES = [
+  {
+    id: 'placeholder-1',
+    label: 'Case Study 02',
+    title: 'Coming soon',
+    description:
+      'Another Power BI delivery story will be added here shortly.',
+  },
+  {
+    id: 'placeholder-2',
+    label: 'Case Study 03',
+    title: 'Coming soon',
+    description:
+      'Another Power BI delivery story will be added here shortly.',
+  },
+];
+
 export default function CaseStudiesSection({
   onDiscussProject,
 }: CaseStudiesSectionProps) {
+  const [activeStudy, setActiveStudy] = useState<CaseStudy | null>(null);
+
+  useEffect(() => {
+    if (!activeStudy) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveStudy(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeStudy]);
+
   return (
     <section
       id="case-studies"
@@ -490,463 +761,511 @@ export default function CaseStudiesSection({
     >
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 sm:mb-9">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#24389c] mb-2">
-              Case Study · Reporting Automation
-            </p>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
-              From Excel to Power BI
-            </h2>
-            <p className="text-sm sm:text-base text-slate-700 mt-2 leading-relaxed">
-              Transforming manual reporting into intelligent, automated insights.
-            </p>
-          </div>
-
-          <a
-            href={PDF_PATH}
-            download="Datics_Analytics_Excel_to_Power_BI_Case_Study.pdf"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 text-sm font-semibold text-[#09124f] bg-white border border-[#C7CFF0] hover:border-[#24389c] rounded-lg transition-colors whitespace-nowrap shrink-0"
-          >
-            <Download className="w-4 h-4" aria-hidden="true" />
-            <span>Download Case Study PDF</span>
-          </a>
+        <div className="max-w-3xl mb-7 sm:mb-9">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#24389c] mb-2">
+            Case Studies
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
+            Real-world Power BI transformations
+          </h2>
+          <p className="text-sm sm:text-base text-slate-700 mt-2 leading-relaxed">
+            Click any case study below to read the full project overview,
+            business challenges, solution roadmap, and expected impact.
+          </p>
         </div>
 
-        {/* Main Case Study Showcase Card */}
-        <article className="bg-white border border-[#C7CFF0] rounded-xl overflow-hidden">
-          {/* Top Visual Hero Strip: Stacked Excel Sheets -> Interactive Power BI Dashboard */}
-          <div className="bg-[#09124f] px-4 py-6 sm:px-6 sm:py-7 lg:px-10 lg:py-9 text-white">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
-              <div className="max-w-xl">
-                <h3 className="font-display text-xl sm:text-2xl lg:text-[26px] font-bold text-white leading-snug">
-                  Less manual work. More business insights.
-                </h3>
-                <p className="text-sm sm:text-[15px] text-slate-200 mt-3 leading-relaxed">
-                  An organisation relied on complex Excel workbooks to manage
-                  regular operational reporting. Recurring manual exports and
-                  spreadsheet calculations made reporting inefficient, difficult
-                  to audit and hard to scale.
-                </p>
+        {/* Clickable Case Studies Card Grid + Upcoming Placeholders */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          {DEFAULT_CASE_STUDIES.map((study) => (
+            <article
+              key={study.id}
+              className="group bg-white border border-[#C7CFF0] hover:border-[#6EC6C1] rounded-2xl overflow-hidden shadow-[0_6px_22px_-12px_rgba(9,18,79,0.16)] hover:shadow-[0_18px_36px_-16px_rgba(9,18,79,0.22)] transition-all duration-200 flex flex-col justify-between"
+            >
+              {/* Navy card banner */}
+              <div className="bg-[#09124f] p-5 sm:p-6 text-white">
+                <div className="flex flex-col gap-5">
+                  <div>
+                    <h3 className="font-display text-lg sm:text-[19px] font-bold text-white leading-snug [text-wrap:balance]">
+                      <button
+                        type="button"
+                        onClick={() => setActiveStudy(study)}
+                        className="text-left hover:text-[#8FD6D2] transition-colors cursor-pointer"
+                      >
+                        {study.title}
+                      </button>
+                    </h3>
+                    <p className="text-xs font-medium text-[#6EC6C1] mt-2 leading-relaxed">
+                      {study.tags.map((tag, idx) => (
+                        <span key={tag}>
+                          {tag}
+                          {idx < study.tags.length - 1 && (
+                            <span className="text-white/40 mx-1.5">|</span>
+                          )}
+                        </span>
+                      ))}
+                    </p>
+                  </div>
+
+                  {study.hasExcelIllustration && (
+                    <ExcelToPowerBIIllustration compact />
+                  )}
+                </div>
               </div>
 
-              <ExcelToPowerBIIllustration />
-            </div>
-          </div>
+              {/* Concise preview body */}
+              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#1F8A82] mb-1.5">
+                    Client Overview
+                  </p>
+                  <p className="text-sm text-slate-600 leading-relaxed text-justify line-clamp-3">
+                    {study.clientOverview}
+                  </p>
 
-          {/* Section 1: The Business Challenge (Exact PDF 2-col unboxed layout) */}
-          <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-9 border-b border-slate-200">
-            <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight mb-6">
-              The business challenge
-            </h4>
+                  {/* Quiet unboxed metadata summary */}
+                  <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
+                    {study.businessChallenges.length > 0 && (
+                      <span>
+                        {study.businessChallenges.length} business challenges
+                      </span>
+                    )}
+                    {study.businessChallenges.length > 0 &&
+                      study.solutionPhases.length > 0 && (
+                        <span aria-hidden="true">·</span>
+                      )}
+                    {study.solutionPhases.length > 0 && (
+                      <span>{study.solutionPhases.length}-phase roadmap</span>
+                    )}
+                    {(study.businessChallenges.length > 0 ||
+                      study.solutionPhases.length > 0) &&
+                      study.expectedImpact.length > 0 && (
+                        <span aria-hidden="true">·</span>
+                      )}
+                    {study.expectedImpact.length > 0 && (
+                      <span>{study.expectedImpact.length} key outcomes</span>
+                    )}
+                  </div>
+                </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
-              {BUSINESS_CHALLENGES.map((challenge) => {
-                const Icon = challenge.icon;
-                return (
-                  <div
-                    key={challenge.title}
-                    className="flex items-start gap-4"
+                {/* Card footer actions */}
+                <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveStudy(study)}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[42px] py-2 text-sm font-bold text-[#09124f] bg-[#6EC6C1] hover:bg-[#8FD6D2] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                   >
-                    <Icon
-                      className="w-7 h-7 text-[#A45D43] shrink-0 mt-0.5"
-                      strokeWidth={1.65}
+                    <span>Read full case study</span>
+                    <ArrowRight
+                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
-                    <div>
-                      <h5 className="font-display text-[15px] font-bold text-[#14253B] leading-snug">
-                        {challenge.title}
-                      </h5>
-                      <p className="text-sm text-slate-600 mt-0.5 leading-relaxed">
-                        {challenge.description}
-                      </p>
-                    </div>
+                  </button>
+
+                  <div className="flex items-center gap-3 justify-end">
+                    {study.pdfPath && (
+                      <a
+                        href={study.pdfPath}
+                        download={
+                          study.pdfDownloadName ?? 'Datics_Case_Study.pdf'
+                        }
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#09124f] hover:text-[#1F8A82] transition-colors whitespace-nowrap"
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Download PDF</span>
+                      </a>
+                    )}
                   </div>
-                );
-              })}
+                </div>
+              </div>
+            </article>
+          ))}
+
+          {PLACEHOLDER_CASE_STUDIES.map((slot) => (
+            <div
+              key={slot.id}
+              className="bg-white/65 border border-dashed border-[#B2BEEB] rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[340px]"
+            >
+              <div className="w-12 h-12 rounded-xl bg-[#E8F6F4] flex items-center justify-center mb-4">
+                <FileText
+                  className="w-5 h-5 text-[#1F8A82]"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#1F8A82] mb-1.5">
+                {slot.label}
+              </p>
+              <h3 className="font-display text-lg sm:text-xl font-bold text-[#09124f]">
+                {slot.title}
+              </h3>
+              <p className="text-sm text-slate-600 mt-2 max-w-[26ch] leading-relaxed">
+                {slot.description}
+              </p>
             </div>
-          </div>
+          ))}
+        </div>
+      </div>
 
-          {/* Section 2: Visual Reporting Transformation + Visual Proposed Solution Architecture */}
-          <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10 bg-[#FAFBFD] border-b border-slate-200">
-            <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 sm:gap-10 xl:gap-12 items-start">
-              {/* Left Diagram: Visually Appealing Manual Process Flow */}
-              <div>
-                <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight">
-                  Manual process
+      {/* Full Case Study Reader Modal */}
+      {activeStudy && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-study-modal-title"
+        >
+          <div
+            className="fixed inset-0 bg-[#071336]/65 backdrop-blur-[2px]"
+            onClick={() => setActiveStudy(null)}
+            aria-hidden="true"
+          />
+
+          <article className="relative z-10 w-full max-w-5xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#C7CFF0]">
+            {/* Sticky top bar inside modal */}
+            <div className="sticky top-0 z-20 bg-[#09124f]/95 backdrop-blur-sm px-4 sm:px-6 lg:px-10 py-3 border-b border-white/10 flex items-center justify-between gap-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6EC6C1] truncate">
+                Full Case Study
+              </p>
+              <button
+                type="button"
+                onClick={() => setActiveStudy(null)}
+                aria-label="Close case study"
+                className="w-9 h-9 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Navy Hero Banner */}
+            <div className="bg-[#09124f] px-4 py-6 sm:px-6 sm:py-7 lg:px-10 lg:py-9 text-white">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
+                <div className="max-w-xl">
+                  <h3
+                    id="case-study-modal-title"
+                    className="font-display text-xl sm:text-2xl lg:text-[26px] font-bold text-white leading-snug [text-wrap:balance]"
+                  >
+                    {activeStudy.title}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] font-medium text-[#6EC6C1] mt-2.5 tracking-[0.01em]">
+                    {activeStudy.tags.map((tag, idx) => (
+                      <span key={tag}>
+                        {tag}
+                        {idx < activeStudy.tags.length - 1 && (
+                          <span className="text-white/40 mx-1.5">|</span>
+                        )}
+                      </span>
+                    ))}
+                  </p>
+                </div>
+
+                {activeStudy.hasExcelIllustration && (
+                  <ExcelToPowerBIIllustration />
+                )}
+              </div>
+            </div>
+
+            {/* Client Overview */}
+            <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-10 lg:py-8 bg-[#FAFBFD] border-b border-slate-200">
+              <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight mb-2">
+                Client Overview
+              </h4>
+              <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed text-justify">
+                {activeStudy.clientOverview}
+              </p>
+            </div>
+
+            {/* Business Challenges */}
+            {activeStudy.businessChallenges.length > 0 && (
+              <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-9 border-b border-slate-200 bg-white">
+                <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight mb-2">
+                  Business Challenges
                 </h4>
-                <p className="text-sm text-slate-600 mt-1 mb-5 sm:mb-6">
-                  Legacy spreadsheet-heavy weekly workflow before automation.
-                </p>
+                {activeStudy.businessChallengesIntro && (
+                  <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed text-justify mb-6">
+                    {activeStudy.businessChallengesIntro}
+                  </p>
+                )}
 
-                <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6">
-                  <div className="bg-[#9E593F] text-white text-xs font-bold uppercase tracking-wider px-4 py-2.5 rounded-lg text-center mb-4">
-                    Manual Process
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-6">
+                  {activeStudy.businessChallenges.map((challenge) => (
+                    <div
+                      key={challenge.title}
+                      className="flex items-start gap-4"
+                    >
+                      {renderChallengeIcon(challenge.iconKey)}
+                      <div>
+                        <h5 className="font-display text-[15px] font-bold text-[#14253B] leading-snug">
+                          {challenge.title}
+                        </h5>
+                        {challenge.description && (
+                          <p className="text-sm text-slate-600 mt-0.5 leading-relaxed">
+                            {challenge.description}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Our Solution */}
+            {(activeStudy.solutionIntro ||
+              activeStudy.solutionPhases.length > 0) && (
+              <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10 bg-[#FAFBFD] border-b border-slate-200">
+                <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight mb-2">
+                  Our Solution
+                </h4>
+                {activeStudy.solutionIntro && (
+                  <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed text-justify mb-6">
+                    {activeStudy.solutionIntro}
+                  </p>
+                )}
+
+                {activeStudy.solutionPhases.length > 0 && (
+                  <div
+                    className={`grid grid-cols-1 ${
+                      activeStudy.solutionPhases.length > 1
+                        ? 'lg:grid-cols-2'
+                        : ''
+                    } gap-6 items-stretch`}
+                  >
+                    {activeStudy.solutionPhases.map((phase) => (
+                      <div
+                        key={phase.title}
+                        className={`bg-white border ${phase.cardBorder} rounded-xl overflow-hidden flex flex-col`}
+                      >
+                        <div className={`${phase.headerBg} text-white px-5 py-4`}>
+                          <h5 className="font-display text-base sm:text-[17px] font-bold leading-snug">
+                            {phase.title}
+                          </h5>
+                        </div>
+
+                        <div className="p-5 sm:p-6 flex-1 flex flex-col">
+                          {phase.description && (
+                            <p className="text-sm text-slate-600 leading-relaxed mb-5">
+                              {phase.description}
+                            </p>
+                          )}
+
+                          <ul className="space-y-3">
+                            {phase.points.map((point) => (
+                              <li
+                                key={point.label}
+                                className="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed"
+                              >
+                                <CheckCircle2
+                                  className={`w-4.5 h-4.5 ${phase.checkColor} shrink-0 mt-0.5`}
+                                  strokeWidth={2}
+                                  aria-hidden="true"
+                                />
+                                <span>
+                                  <strong className="font-semibold text-[#14253B]">
+                                    {point.label}
+                                    {point.detail ? ':' : ''}
+                                  </strong>{' '}
+                                  {point.detail}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    ))}
                   </div>
+                )}
 
-                  <div>
-                    {MANUAL_PROCESS_STEPS.map((item, idx) => {
-                      const Icon = item.icon;
-                      return (
-                        <div key={item.step}>
-                          <div className="bg-[#FAF0EB] border border-[#EED9CE] rounded-xl px-4 py-3 flex items-center justify-between gap-3">
-                            <div className="flex items-center gap-3.5 min-w-0">
-                              <Icon
-                                className="w-5 h-5 text-[#A45D43] shrink-0"
-                                strokeWidth={1.7}
-                                aria-hidden="true"
-                              />
-                              <div className="min-w-0">
-                                <p className="font-display text-sm font-bold text-[#2B2420] leading-snug">
-                                  {item.title}
-                                </p>
-                                <p className="text-xs text-[#6B574E] mt-0.5 leading-snug">
-                                  {item.detail}
-                                </p>
-                              </div>
-                            </div>
-                            <span className="font-mono text-xs font-semibold text-[#A45D43]/75 tabular-nums shrink-0">
-                              {item.step}
-                            </span>
+                {activeStudy.solutionOutro && (
+                  <p className="text-sm sm:text-[15px] font-medium text-[#14253B] leading-relaxed text-justify mt-6">
+                    {activeStudy.solutionOutro}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {/* Roadmap Diagram */}
+            {activeStudy.roadmapColumns &&
+              activeStudy.roadmapColumns.length > 0 && (
+                <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-10 bg-white border-b border-slate-200">
+                  <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight">
+                    {activeStudy.roadmapTitle}
+                  </h4>
+                  {activeStudy.roadmapSubtitle && (
+                    <p className="text-sm text-slate-600 mt-1 mb-6 max-w-3xl">
+                      {activeStudy.roadmapSubtitle}
+                    </p>
+                  )}
+
+                  <div className="bg-[#FAFBFD] border border-slate-200 rounded-xl p-4 sm:p-6">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-4">
+                      {activeStudy.roadmapColumns.map((col) => (
+                        <div key={col.title} className="flex flex-col">
+                          <div
+                            className={`${col.headerBg} text-white rounded-lg px-4 py-3 text-center mb-3`}
+                          >
+                            <p className="font-display text-base font-bold leading-tight">
+                              {col.title}
+                            </p>
+                            <p className="text-xs text-white/90 mt-0.5 leading-tight">
+                              {col.subtitle}
+                            </p>
                           </div>
 
-                          {idx < MANUAL_PROCESS_STEPS.length - 1 && (
-                            <svg
-                              viewBox="0 0 400 20"
-                              className="w-full h-5 block"
-                              fill="none"
-                              aria-hidden="true"
-                            >
-                              <line
-                                x1="200"
-                                y1="1"
-                                x2="200"
-                                y2="16"
-                                stroke="#A45D43"
-                                strokeWidth="1.75"
-                              />
-                              <path
-                                d="M195 11.5L200 17L205 11.5"
-                                stroke="#A45D43"
-                                strokeWidth="1.75"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                          )}
+                          <div className="flex flex-col">
+                            {col.steps.map((step, idx) => (
+                              <div
+                                key={`${col.title}-${step}`}
+                                className="flex flex-col items-center"
+                              >
+                                <div
+                                  className={`w-full ${col.stepBg} border ${col.stepBorder} rounded-lg px-4 py-3.5 text-center text-sm font-medium text-[#14253B] leading-snug`}
+                                >
+                                  {step}
+                                </div>
+                                {idx < col.steps.length - 1 && (
+                                  <ArrowDown
+                                    className={`w-4 h-4 my-1.5 ${col.arrowColor}`}
+                                    strokeWidth={2}
+                                    aria-hidden="true"
+                                  />
+                                )}
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                      );
-                    })}
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
 
-              {/* Right Diagram: Visual Proposed Solution Architecture with SVG Branch/Merge Connectors */}
-              <div>
-                <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight">
-                  Proposed solution architecture
-                </h4>
-                <p className="text-sm text-slate-600 mt-1 mb-6">
-                  End-to-end flow from source export and SharePoint capture into
-                  a validated Power BI semantic model.
-                </p>
-
-                <div className="bg-white border border-slate-200 rounded-xl p-4 sm:p-6">
-                  {/* Layer 1: Source systems */}
-                  <div className="bg-[#F3F6F9] border border-slate-200/90 rounded-xl px-4 py-3.5 flex items-center gap-3.5">
-                    <Database
-                      className="w-6 h-6 text-[#14253B] shrink-0"
-                      strokeWidth={1.65}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="font-display text-sm font-bold text-[#14253B]">
-                        Source systems
-                      </p>
-                      <p className="text-xs sm:text-[13px] text-slate-600">
-                        Weekly operational data export (manual)
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* SVG Connector: Down arrow from Source Systems */}
-                  <svg
-                    viewBox="0 0 400 28"
-                    className="w-full h-7 block"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <line
-                      x1="200"
-                      y1="2"
-                      x2="200"
-                      y2="23"
-                      stroke="#0F6A63"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M194 17L200 24L206 17"
-                      stroke="#0F6A63"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-
-                  {/* Layer 2: SharePoint folder + SharePoint Lists */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="bg-[#EDF7F6] border border-[#CFE6E3] rounded-xl px-4 py-3.5 flex items-center gap-3">
-                      <Files
-                        className="w-6 h-6 text-[#0F6A63] shrink-0"
-                        strokeWidth={1.65}
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <p className="font-display text-sm font-bold text-[#14253B]">
-                          SharePoint folder
-                        </p>
-                        <p className="text-xs text-slate-600">
-                          Centralised file storage
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="bg-[#EDF7F6] border border-[#CFE6E3] rounded-xl px-4 py-3.5 flex items-center gap-3">
-                      <ListChecks
-                        className="w-6 h-6 text-[#0F6A63] shrink-0"
-                        strokeWidth={1.65}
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <p className="font-display text-sm font-bold text-[#14253B]">
-                          SharePoint Lists
-                        </p>
-                        <p className="text-xs text-slate-600">
-                          Targets &amp; additional data capture
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* SVG Connector: U-Bracket Merge from both SharePoint boxes into Semantic Model */}
-                  <svg
-                    viewBox="0 0 400 36"
-                    className="w-full h-9 hidden sm:block"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M100 2V16H300V2"
-                      stroke="#0F6A63"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                    <line
-                      x1="200"
-                      y1="16"
-                      x2="200"
-                      y2="32"
-                      stroke="#0F6A63"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M194 26L200 33L206 26"
-                      stroke="#0F6A63"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  {/* Mobile fallback arrow */}
-                  <div className="flex sm:hidden justify-center py-1.5 text-[#0F6A63]">
-                    <ArrowDown className="w-4 h-4" aria-hidden="true" />
-                  </div>
-
-                  {/* Layer 3: Power BI Semantic Model */}
-                  <div className="bg-[#F3F6F9] border border-slate-200/90 rounded-xl px-4 py-3.5 flex items-center gap-3.5">
-                    <Calculator
-                      className="w-6 h-6 text-[#14253B] shrink-0"
-                      strokeWidth={1.65}
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <p className="font-display text-sm font-bold text-[#14253B]">
-                        Power BI semantic model
-                      </p>
-                      <p className="text-xs sm:text-[13px] text-slate-600">
-                        Power Query: data transformation | DAX: business
-                        calculations
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* SVG Connector: Down arrow into QA */}
-                  <svg
-                    viewBox="0 0 400 26"
-                    className="w-full h-6.5 block"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <line
-                      x1="200"
-                      y1="2"
-                      x2="200"
-                      y2="21"
-                      stroke="#0F6A63"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M194 15L200 22L206 15"
-                      stroke="#0F6A63"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-
-                  {/* Layer 4: Data Validation & QA */}
-                  <div className="bg-[#E5F4F1] border border-[#C6E4DE] rounded-lg px-4 py-2.5 text-center">
-                    <p className="text-xs sm:text-sm font-semibold text-[#0F6A63]">
-                      Data validation and quality assurance
-                    </p>
-                  </div>
-
-                  {/* SVG Connector: Down arrow into Power BI Reports */}
-                  <svg
-                    viewBox="0 0 400 26"
-                    className="w-full h-6.5 block"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <line
-                      x1="200"
-                      y1="2"
-                      x2="200"
-                      y2="21"
-                      stroke="#0F6A63"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M194 15L200 22L206 15"
-                      stroke="#0F6A63"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-
-                  {/* Layer 5: Power BI Reports Output */}
-                  <div className="bg-[#09124f] text-white rounded-xl px-4 py-3.5 text-center">
-                    <p className="font-display text-xs sm:text-sm font-bold">
-                      Power BI reports{' '}
-                      <span className="font-normal text-indigo-200">
-                        | Scheduled refresh and historical insights
-                      </span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Section 3: Expected Business Impact (Left) + Technology Stack (Right) */}
-          <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-9">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-              {/* Left: Expected Business Impact */}
-              <div className="lg:col-span-7">
-                <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight">
-                  Expected business impact
-                </h4>
-                <p className="text-sm text-slate-600 mt-1 mb-5">
-                  A more reliable, scalable reporting process that frees teams
-                  to focus on decision-making instead of spreadsheet
-                  preparation.
-                </p>
-
-                <ul className="space-y-3.5">
-                  {EXPECTED_IMPACT.map((item) => (
-                    <li
-                      key={item.title}
-                      className="flex items-start gap-3 text-sm text-slate-700 leading-relaxed"
-                    >
-                      <CheckSquare
-                        className="w-5 h-5 text-[#006600] shrink-0 mt-0.5"
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      />
-                      <span>
-                        <strong className="font-semibold text-[#14253B]">
-                          {item.title}:
-                        </strong>{' '}
-                        {item.description}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Right: Technology Stack (Unboxed with Brand Logos) */}
-              <div className="lg:col-span-5 pt-6 border-t border-slate-200 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-10">
-                <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight mb-6">
-                  Technology stack
-                </h4>
-                <div className="grid grid-cols-2 gap-x-6 gap-y-7">
-                  {TECH_STACK.map((tech) => (
+            {/* Expected Business Impact & Technology Stack */}
+            {(activeStudy.expectedImpact.length > 0 ||
+              activeStudy.techStack.length > 0) && (
+              <div className="px-4 py-6 sm:px-6 sm:py-8 lg:px-10 lg:py-9 bg-[#FAFBFD]">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+                  {activeStudy.expectedImpact.length > 0 && (
                     <div
-                      key={tech.title}
-                      className="flex flex-col items-center text-center"
+                      className={
+                        activeStudy.techStack.length > 0
+                          ? 'lg:col-span-7'
+                          : 'lg:col-span-12'
+                      }
                     >
-                      <div className="mb-2.5">{tech.renderLogo()}</div>
-                      <p className="font-display text-sm sm:text-[15px] font-bold text-[#14253B]">
-                        {tech.title}
-                      </p>
-                      <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-                        {tech.description}
-                      </p>
+                      <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight">
+                        Expected business impact
+                      </h4>
+                      {activeStudy.expectedImpactSubtitle && (
+                        <p className="text-sm text-slate-600 mt-1 mb-5">
+                          {activeStudy.expectedImpactSubtitle}
+                        </p>
+                      )}
+
+                      <ul className="space-y-3.5 mt-4">
+                        {activeStudy.expectedImpact.map((item) => (
+                          <li
+                            key={item.title}
+                            className="flex items-start gap-3 text-sm text-slate-700 leading-relaxed"
+                          >
+                            <CheckSquare
+                              className="w-5 h-5 text-[#1F8A82] shrink-0 mt-0.5"
+                              strokeWidth={2}
+                              aria-hidden="true"
+                            />
+                            <span>
+                              <strong className="font-semibold text-[#14253B]">
+                                {item.title}
+                                {item.description ? ':' : ''}
+                              </strong>{' '}
+                              {item.description}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                  ))}
+                  )}
+
+                  {activeStudy.techStack.length > 0 && (
+                    <div
+                      className={`${
+                        activeStudy.expectedImpact.length > 0
+                          ? 'lg:col-span-5 pt-6 border-t border-slate-200 lg:pt-0 lg:border-t-0 lg:border-l lg:pl-10'
+                          : 'lg:col-span-12'
+                      }`}
+                    >
+                      <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight mb-6">
+                        Technology stack
+                      </h4>
+                      <div className="grid grid-cols-2 gap-x-6 gap-y-7">
+                        {activeStudy.techStack.map((tech) => (
+                          <div
+                            key={tech.title}
+                            className="flex flex-col items-center text-center"
+                          >
+                            <div className="mb-2.5">
+                              {renderTechLogo(tech.logoKey, tech.title)}
+                            </div>
+                            <p className="font-display text-sm sm:text-[15px] font-bold text-[#14253B]">
+                              {tech.title}
+                            </p>
+                            {tech.description && (
+                              <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
+                                {tech.description}
+                              </p>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Bottom CTA Banner */}
+            <div className="px-4 py-5 sm:px-6 sm:py-6 lg:px-10 bg-[#F8F9FE] border-t border-slate-200">
+              <div className="rounded-xl bg-[#09124f] text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div className="max-w-2xl">
+                  <h4 className="font-display text-lg sm:text-xl font-bold text-white">
+                    Transform. Automate. Simplify.
+                  </h4>
+                  <p className="text-sm text-slate-200 mt-1 leading-relaxed">
+                    Datics Analytics helps organisations move beyond complex
+                    spreadsheets and unlock the value of their data through
+                    intelligent reporting solutions.
+                  </p>
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
+                  {activeStudy.pdfPath && (
+                    <a
+                      href={activeStudy.pdfPath}
+                      download={
+                        activeStudy.pdfDownloadName ?? 'Datics_Case_Study.pdf'
+                      }
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 text-sm font-semibold text-white border border-[#6EC6C1]/65 hover:bg-[#6EC6C1]/12 rounded-lg transition-colors whitespace-nowrap"
+                    >
+                      <Download className="w-4 h-4" aria-hidden="true" />
+                      <span>Download PDF</span>
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveStudy(null);
+                      onDiscussProject();
+                    }}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[44px] py-2.5 text-sm font-bold text-[#09124f] bg-[#6EC6C1] hover:bg-[#8FD6D2] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <span>Discuss Your Project</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Bottom CTA & Download Banner */}
-          <div className="px-4 py-5 sm:px-6 sm:py-6 lg:px-10 bg-[#F8F9FE] border-t border-slate-200">
-            <div className="rounded-xl bg-[#09124f] text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-              <div className="max-w-2xl">
-                <h4 className="font-display text-lg sm:text-xl font-bold text-white">
-                  Transform. Automate. Simplify.
-                </h4>
-                <p className="text-sm text-slate-200 mt-1 leading-relaxed">
-                  Datics Analytics helps organisations move beyond complex
-                  spreadsheets and unlock the value of their data through
-                  intelligent reporting solutions.
-                </p>
-              </div>
-
-              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
-                <a
-                  href={PDF_PATH}
-                  download="Datics_Analytics_Excel_to_Power_BI_Case_Study.pdf"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 text-sm font-semibold text-white border border-[#6EC6C1]/65 hover:bg-[#6EC6C1]/12 rounded-lg transition-colors whitespace-nowrap"
-                >
-                  <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>Download PDF</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={onDiscussProject}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[44px] py-2.5 text-sm font-bold text-[#09124f] bg-[#6EC6C1] hover:bg-[#8FD6D2] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  <span>Discuss Your Project</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
+          </article>
+        </div>
+      )}
     </section>
   );
 }

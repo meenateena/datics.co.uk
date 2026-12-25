@@ -56,18 +56,18 @@ export default function MeetOurTeam({ onBookConsultation }: MeetOurTeamProps) {
                   </p>
                 </div>
 
-                {/* The 8 Bullets with #006600 Checkmarks */}
+                {/* The 8 Bullets with sea-glass teal checkmarks matching .co.uk */}
                 <ul className="mt-6 space-y-3.5">
                   {CONSULTANT_BULLETS.map((bullet, idx) => (
                     <li
                       key={bullet}
                       className="flex items-start gap-3 text-[15px] sm:text-[15.5px] text-slate-800 leading-relaxed font-medium"
                     >
-                      <Check className="w-5 h-5 text-[#006600] shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
+                      <Check className="w-5 h-5 text-[#6EC6C1] shrink-0 mt-0.5" strokeWidth={2.5} aria-hidden="true" />
                       <span>
                         {idx === 0 ? (
                           <>
-                            <strong className="font-bold text-[#006600]">12+ years</strong> of enterprise-level Power BI project delivery experience.
+                            <strong className="font-bold text-[#1F8A82]">12+ years</strong> of enterprise-level Power BI project delivery experience.
                           </>
                         ) : (
                           bullet
