@@ -33,6 +33,8 @@ const TRAINING_NAV_LINKS: NavItem[] = [
   { label: 'Contact', page: 'home', sectionId: 'enquire' },
 ];
 
+const SHOW_TRAINING_BUTTON = false;
+
 export default function Navbar({
   currentPage,
   onNavigateHome,
@@ -84,19 +86,21 @@ export default function Navbar({
             ))}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => onNavigateTraining()}
-            aria-current={currentPage === 'training' ? 'page' : undefined}
-            className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              currentPage === 'training'
-                ? 'bg-[#6EC6C1] border-[#6EC6C1] text-[#09124f] shadow-xs'
-                : 'bg-transparent border-[#6EC6C1]/70 text-white hover:bg-[#6EC6C1] hover:border-[#6EC6C1] hover:text-[#09124f]'
-            }`}
-          >
-            <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Training</span>
-          </button>
+          {SHOW_TRAINING_BUTTON && (
+            <button
+              type="button"
+              onClick={() => onNavigateTraining()}
+              aria-current={currentPage === 'training' ? 'page' : undefined}
+              className={`inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                currentPage === 'training'
+                  ? 'bg-[#6EC6C1] border-[#6EC6C1] text-[#09124f] shadow-xs'
+                  : 'bg-transparent border-[#6EC6C1]/70 text-white hover:bg-[#6EC6C1] hover:border-[#6EC6C1] hover:text-[#09124f]'
+              }`}
+            >
+              <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>Training</span>
+            </button>
+          )}
         </div>
 
         {/* Mobile menu trigger */}
@@ -135,24 +139,26 @@ export default function Navbar({
                 </button>
               ))}
             </div>
-            <div className="pt-4">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onNavigateTraining();
-                }}
-                aria-current={currentPage === 'training' ? 'page' : undefined}
-                className={`w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-4 text-sm font-semibold rounded-lg border transition-colors cursor-pointer ${
-                  currentPage === 'training'
-                    ? 'bg-[#6EC6C1] border-[#6EC6C1] text-[#09124f]'
-                    : 'bg-transparent border-[#6EC6C1]/70 text-white hover:bg-[#6EC6C1] hover:border-[#6EC6C1] hover:text-[#09124f]'
-                }`}
-              >
-                <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Training</span>
-              </button>
-            </div>
+            {SHOW_TRAINING_BUTTON && (
+              <div className="pt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onNavigateTraining();
+                  }}
+                  aria-current={currentPage === 'training' ? 'page' : undefined}
+                  className={`w-full inline-flex items-center justify-center gap-2 min-h-[48px] px-4 text-sm font-semibold rounded-lg border transition-colors cursor-pointer ${
+                    currentPage === 'training'
+                      ? 'bg-[#6EC6C1] border-[#6EC6C1] text-[#09124f]'
+                      : 'bg-transparent border-[#6EC6C1]/70 text-white hover:bg-[#6EC6C1] hover:border-[#6EC6C1] hover:text-[#09124f]'
+                  }`}
+                >
+                  <GraduationCap className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>Training</span>
+                </button>
+              </div>
+            )}
           </nav>
         </>
       )}
