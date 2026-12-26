@@ -20,7 +20,6 @@ const HOME_NAV_LINKS: NavItem[] = [
   { label: 'Clients', page: 'home', sectionId: 'clients' },
   { label: 'Testimonials', page: 'home', sectionId: 'feedback' },
   { label: 'Blogs', page: 'home', sectionId: 'blogs' },
-  { label: 'Forum', page: 'home', sectionId: 'forum' },
   { label: 'Our Power BI Expert', page: 'home', sectionId: 'consultant' },
   { label: 'Contact', page: 'home', sectionId: 'enquire' },
 ];

@@ -42,6 +42,8 @@ import {
   getFormspreeEndpoint,
 } from './data/trainingData';
 
+const SHOW_FORUM_SECTION = false;
+
 type PageRoute = 'home' | 'training';
 
 function getPageFromHash(): PageRoute {
@@ -516,7 +518,7 @@ export default function App() {
         <BlogSection />
 
         {/* Community Q&A Forum Section */}
-        <ForumSection />
+        {SHOW_FORUM_SECTION && <ForumSection />}
 
         {/* Meet Our Senior Power BI Consultant Section */}
         <MeetOurTeam onBookConsultation={() => setConsultationModalOpen(true)} />
@@ -559,7 +561,9 @@ export default function App() {
                 <li><button type="button" onClick={() => navigateToHome('case-studies')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Case Studies</button></li>
                 <li><button type="button" onClick={() => navigateToHome('consultant')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Senior Power BI Consultant</button></li>
                 <li><button type="button" onClick={() => navigateToHome('blogs')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Blogs &amp; Guides</button></li>
-                <li><button type="button" onClick={() => navigateToHome('forum')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Community Forum</button></li>
+                {SHOW_FORUM_SECTION && (
+                  <li><button type="button" onClick={() => navigateToHome('forum')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Community Forum</button></li>
+                )}
               </ul>
             </div>
 
