@@ -323,7 +323,7 @@ export default function App() {
             {/* Subtle left readability scrim in the exact same #071336 tone so left and right blend invisibly */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[56%] bg-gradient-to-r from-[#071336]/95 via-[#071336]/68 to-transparent"
+              className="pointer-events-none absolute inset-y-0 left-0 w-full lg:w-[50%] bg-gradient-to-r from-[#071336]/96 via-[#071336]/58 to-transparent"
             />
 
             <div className="relative z-10 pointer-events-none max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 py-12 sm:py-20 lg:py-24">
