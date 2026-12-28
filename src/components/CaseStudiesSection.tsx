@@ -22,6 +22,12 @@ import PowerBIAdoptionCaseStudyContent, {
 import SupplyChainCaseStudyContent, {
   SupplyChainIllustration,
 } from './SupplyChainCaseStudyContent';
+import DatabricksMedallionCaseStudyContent, {
+  DatabricksMedallionIllustration,
+} from './DatabricksMedallionCaseStudyContent';
+import AzurePaymentCaseStudyContent, {
+  AzurePaymentIllustration,
+} from './AzurePaymentCaseStudyContent';
 
 interface CaseStudiesSectionProps {
   onDiscussProject: () => void;
@@ -85,10 +91,14 @@ interface CaseStudy {
   hasMedallionIllustration?: boolean;
   hasHierarchyIllustration?: boolean;
   hasSupplyChainIllustration?: boolean;
+  hasDatabricksMedallionIllustration?: boolean;
+  hasAzurePaymentIllustration?: boolean;
   useCustomContent?:
     | 'enterprise-warehouse'
     | 'power-bi-adoption'
-    | 'supply-chain';
+    | 'supply-chain'
+    | 'databricks-medallion'
+    | 'azure-payment';
   cardOverviewLabel?: string;
   cardSummary?: string;
   bottomHeading?: string;
@@ -426,6 +436,49 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
       'Datics Analytics helps organisations transform fragmented reporting processes into centralised, governed and scalable analytics solutions.',
     clientOverview:
       'An organisation operating within the supply chain and logistics sector relied on multiple Excel-based reporting processes to monitor business performance and support operational decision-making.',
+    businessChallenges: [],
+    solutionPhases: [],
+    expectedImpact: [],
+    techStack: [],
+  },
+  {
+    id: 'databricks-medallion-architecture',
+    title: 'Databricks Medallion Architecture Implementation',
+    subtitle:
+      'Transforming fragmented data into a scalable, reliable enterprise data platform.',
+    tags: ['Databricks', 'Delta Lake', 'PySpark & SQL', 'Power BI'],
+    hasDatabricksMedallionIllustration: true,
+    useCustomContent: 'databricks-medallion',
+    cardOverviewLabel: 'Case Study Overview',
+    bottomHeading:
+      'Build a scalable, governed enterprise data platform.',
+    bottomDescription:
+      'Datics designs and implements Databricks Medallion Architectures that turn fragmented systems into automated, analytics-ready datasets.',
+    clientOverview:
+      'An enterprise organisation required a modern data architecture to consolidate information from multiple business systems, improve data quality and establish a reliable foundation for enterprise analytics and Power BI reporting.',
+    businessChallenges: [],
+    solutionPhases: [],
+    expectedImpact: [],
+    techStack: [],
+  },
+  {
+    id: 'azure-data-warehouse-customer-payment',
+    title: 'Azure Data Warehouse & Customer Payment Reporting Solution',
+    tags: [
+      'Azure SQL Database',
+      'Dimensional Modelling',
+      'Power BI',
+      'Power BI Apps',
+    ],
+    hasAzurePaymentIllustration: true,
+    useCustomContent: 'azure-payment',
+    cardOverviewLabel: 'Case Study Overview',
+    bottomHeading:
+      'Turn complex business rules into trusted, automated reporting.',
+    bottomDescription:
+      'Datics combines Azure SQL dimensional modelling with Power BI to deliver accurate, auditable and automated enterprise reporting.',
+    clientOverview:
+      'Datics designed and implemented an end-to-end reporting solution to support accurate customer payments across eight complex business scenarios, combining Azure SQL Database with Power BI.',
     businessChallenges: [],
     solutionPhases: [],
     expectedImpact: [],
@@ -804,6 +857,12 @@ export default function CaseStudiesSection({
                     {study.hasSupplyChainIllustration && (
                       <SupplyChainIllustration compact />
                     )}
+                    {study.hasDatabricksMedallionIllustration && (
+                      <DatabricksMedallionIllustration compact />
+                    )}
+                    {study.hasAzurePaymentIllustration && (
+                      <AzurePaymentIllustration compact />
+                    )}
                   </div>
                 </div>
               </div>
@@ -896,6 +955,12 @@ export default function CaseStudiesSection({
                 {activeStudy.hasSupplyChainIllustration && (
                   <SupplyChainIllustration />
                 )}
+                {activeStudy.hasDatabricksMedallionIllustration && (
+                  <DatabricksMedallionIllustration />
+                )}
+                {activeStudy.hasAzurePaymentIllustration && (
+                  <AzurePaymentIllustration />
+                )}
               </div>
             </div>
 
@@ -905,6 +970,10 @@ export default function CaseStudiesSection({
               <PowerBIAdoptionCaseStudyContent />
             ) : activeStudy.useCustomContent === 'supply-chain' ? (
               <SupplyChainCaseStudyContent />
+            ) : activeStudy.useCustomContent === 'databricks-medallion' ? (
+              <DatabricksMedallionCaseStudyContent />
+            ) : activeStudy.useCustomContent === 'azure-payment' ? (
+              <AzurePaymentCaseStudyContent />
             ) : (
               <>
             {/* Case Study Overview */}
