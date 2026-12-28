@@ -19,6 +19,9 @@ import EnterpriseWarehouseCaseStudyContent, {
 import PowerBIAdoptionCaseStudyContent, {
   PowerBIAdoptionIllustration,
 } from './PowerBIAdoptionCaseStudyContent';
+import SupplyChainCaseStudyContent, {
+  SupplyChainIllustration,
+} from './SupplyChainCaseStudyContent';
 
 interface CaseStudiesSectionProps {
   onDiscussProject: () => void;
@@ -81,7 +84,11 @@ interface CaseStudy {
   hasExcelIllustration?: boolean;
   hasMedallionIllustration?: boolean;
   hasHierarchyIllustration?: boolean;
-  useCustomContent?: 'enterprise-warehouse' | 'power-bi-adoption';
+  hasSupplyChainIllustration?: boolean;
+  useCustomContent?:
+    | 'enterprise-warehouse'
+    | 'power-bi-adoption'
+    | 'supply-chain';
   cardOverviewLabel?: string;
   cardSummary?: string;
   bottomHeading?: string;
@@ -112,13 +119,13 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
     ],
     hasExcelIllustration: true,
     clientOverview:
-      'One of our clients relied heavily on manual Excel-based processes to manage recruitment, resource capacity and operational performance reporting. Multiple data sources, complex calculations and manual interventions made the reporting process increasingly inefficient and difficult to scale.',
+      'An organisation relied heavily on manual Excel-based processes to manage operational and business performance reporting. Multiple data sources, complex calculations and manual interventions made the reporting process increasingly inefficient and difficult to scale.',
     businessChallengesIntro:
-      'The existing reporting process involved weekly data exports, manual data consolidation and updates across multiple Excel workbooks.',
+      'The existing reporting process involved recurring data exports, manual data consolidation and updates across multiple Excel workbooks.',
     businessChallenges: [
       {
         title: 'Time-consuming and resource-intensive',
-        description: 'Lengthy weekly reporting cycles.',
+        description: 'Lengthy recurring reporting cycles.',
         iconKey: 'clock',
       },
       {
@@ -138,7 +145,7 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
       },
       {
         title: 'Lost historical data',
-        description: 'Existing records overwritten weekly.',
+        description: 'Existing records overwritten regularly.',
         iconKey: 'database',
       },
       {
@@ -190,7 +197,7 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
           {
             label: 'Historical Data Retention',
             detail:
-              'Preservation of weekly data for trend analysis and historical reporting.',
+              'Preservation of historical data for trend analysis and ongoing reporting.',
           },
           {
             label: 'Interactive Reporting',
@@ -249,7 +256,7 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
       'This phased approach is designed to deliver immediate reporting efficiencies while establishing a sustainable foundation for long-term data transformation.',
     roadmapTitle: 'From Manual Reporting to a Two-Phase Automation Roadmap',
     roadmapSubtitle:
-      'Phased transition from spreadsheet-heavy weekly workflows to a governed Power BI and database-backed platform.',
+      'Phased transition from spreadsheet-heavy recurring workflows to a governed Power BI and database-backed platform.',
     roadmapColumns: [
       {
         title: 'Manual Process',
@@ -275,7 +282,7 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
         stepBorder: 'border-[#D4EAE4]',
         arrowColor: 'text-[#0B7268]',
         steps: [
-          'Weekly data export',
+          'Recurring data export',
           'SharePoint folders & lists',
           'Power BI semantic model',
           'Power Query & DAX',
@@ -306,7 +313,7 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
       {
         title: 'Time savings',
         description:
-          'Reduced weekly reporting workload and less time spent recalculating workbooks.',
+          'Reduced recurring reporting workload and less time spent recalculating workbooks.',
       },
       {
         title: 'Process automation',
@@ -325,7 +332,7 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
       {
         title: 'Historical insights',
         description:
-          'Weekly records retained for trend and performance analysis.',
+          'Historical records retained for trend and performance analysis.',
       },
       {
         title: 'Scalability',
@@ -364,7 +371,7 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
     tags: ['End-to-End Analytics', 'Databricks', 'Microsoft Power BI'],
     hasMedallionIllustration: true,
     useCustomContent: 'enterprise-warehouse',
-    cardOverviewLabel: 'Project Overview',
+    cardOverviewLabel: 'Case Study Overview',
     cardSummary: '7 business challenges · Medallion architecture · 6 key outcomes',
     bottomHeading:
       'Transform your data. Automate your reporting. Empower your business.',
@@ -388,7 +395,7 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
     ],
     hasHierarchyIllustration: true,
     useCustomContent: 'power-bi-adoption',
-    cardOverviewLabel: 'Business Overview',
+    cardOverviewLabel: 'Case Study Overview',
     cardSummary: '7 business challenges · 3-tier hierarchy · 7 outcomes',
     bottomHeading:
       'Scale Power BI adoption with a governed reporting framework.',
@@ -396,6 +403,29 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
       'Datics Analytics designs centralised Power BI Apps, standardised KPI governance and executive reporting hierarchies built for enterprise-wide adoption.',
     clientOverview:
       'A large enterprise required a structured and scalable reporting framework to drive Power BI adoption across the organisation. Existing reports were fragmented across business functions, resulting in inconsistent KPIs, duplicated reporting efforts and limited visibility of overall business performance.',
+    businessChallenges: [],
+    solutionPhases: [],
+    expectedImpact: [],
+    techStack: [],
+  },
+  {
+    id: 'enterprise-supply-chain-logistics',
+    title: 'Supply Chain & Logistics Reporting Transformation',
+    tags: [
+      'Supply Chain Analytics',
+      'Business Intelligence',
+      'Reporting Automation',
+      'Digital Transformation',
+    ],
+    hasSupplyChainIllustration: true,
+    useCustomContent: 'supply-chain',
+    cardOverviewLabel: 'Case Study Overview',
+    cardSummary: '7 business challenges · 2-phase roadmap · 7 outcomes',
+    bottomHeading: 'From Manual Reporting to Enterprise Analytics.',
+    bottomDescription:
+      'Datics Analytics helps organisations transform fragmented reporting processes into centralised, governed and scalable analytics solutions.',
+    clientOverview:
+      'An organisation operating within the supply chain and logistics sector relied on multiple Excel-based reporting processes to monitor business performance and support operational decision-making.',
     businessChallenges: [],
     solutionPhases: [],
     expectedImpact: [],
@@ -720,15 +750,16 @@ export default function CaseStudiesSection({
             Case Studies
           </p>
           <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
-            Real-world Power BI transformations
+            Real-world Power BI &amp; analytics transformations
           </h2>
           <p className="text-sm sm:text-base text-slate-700 mt-2 leading-relaxed">
-            Click any case study below to read the full project overview,
-            business challenges, solution roadmap, and expected impact.
+            Anonymised case studies reflecting our delivery approach across
+            Power BI, Databricks and Microsoft Fabric. Select any card below to
+            explore the full case study.
           </p>
         </div>
 
-        {/* Clickable Case Studies Card Grid + Upcoming Placeholders */}
+        {/* Clickable Case Studies Card Grid (3 per row on desktop) */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {DEFAULT_CASE_STUDIES.map((study) => (
             <article
@@ -736,7 +767,7 @@ export default function CaseStudiesSection({
               className="group bg-white border border-[#C7CFF0] hover:border-[#6EC6C1] rounded-2xl overflow-hidden shadow-[0_6px_22px_-12px_rgba(9,18,79,0.16)] hover:shadow-[0_18px_36px_-16px_rgba(9,18,79,0.22)] transition-all duration-200 flex flex-col justify-between"
             >
               {/* Navy card banner */}
-              <div className="bg-[#09124f] p-5 sm:p-6 text-white md:min-h-[390px] flex flex-col">
+              <div className="bg-[#09124f] p-5 sm:p-6 text-white md:min-h-[382px] flex-1 flex flex-col">
                 <div className="flex-1 flex flex-col justify-between gap-5">
                   <div>
                     <h3 className="font-display text-lg sm:text-[19px] font-bold text-white leading-snug [text-wrap:balance]">
@@ -770,67 +801,26 @@ export default function CaseStudiesSection({
                     {study.hasHierarchyIllustration && (
                       <PowerBIAdoptionIllustration compact />
                     )}
+                    {study.hasSupplyChainIllustration && (
+                      <SupplyChainIllustration compact />
+                    )}
                   </div>
                 </div>
               </div>
 
-              {/* Concise preview body */}
-              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#1F8A82] mb-1.5">
-                    {study.cardOverviewLabel ?? 'Client Overview'}
-                  </p>
-                  <p className="text-sm text-slate-600 leading-relaxed text-justify line-clamp-3">
-                    {study.clientOverview}
-                  </p>
-
-                  {/* Quiet unboxed metadata summary */}
-                  <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
-                    {study.cardSummary ? (
-                      <span>{study.cardSummary}</span>
-                    ) : (
-                      <>
-                        {study.businessChallenges.length > 0 && (
-                          <span>
-                            {study.businessChallenges.length} business challenges
-                          </span>
-                        )}
-                        {study.businessChallenges.length > 0 &&
-                          study.solutionPhases.length > 0 && (
-                            <span aria-hidden="true">·</span>
-                          )}
-                        {study.solutionPhases.length > 0 && (
-                          <span>
-                            {study.solutionPhases.length}-phase roadmap
-                          </span>
-                        )}
-                        {(study.businessChallenges.length > 0 ||
-                          study.solutionPhases.length > 0) &&
-                          study.expectedImpact.length > 0 && (
-                            <span aria-hidden="true">·</span>
-                          )}
-                        {study.expectedImpact.length > 0 && (
-                          <span>{study.expectedImpact.length} key outcomes</span>
-                        )}
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {/* Card footer actions */}
-                <div className="mt-6 pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setActiveStudy(study)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[42px] py-2 text-sm font-bold text-[#09124f] bg-[#6EC6C1] hover:bg-[#8FD6D2] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
-                  >
-                    <span>Read full case study</span>
-                    <ArrowRight
-                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </button>
-                </div>
+              {/* Compact CTA strip */}
+              <div className="px-5 py-4 sm:px-6 bg-white flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => setActiveStudy(study)}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[42px] py-2 text-sm font-bold text-[#09124f] bg-[#6EC6C1] hover:bg-[#8FD6D2] rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  <span>Read full case study</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </button>
               </div>
             </article>
           ))}
@@ -903,6 +893,9 @@ export default function CaseStudiesSection({
                 {activeStudy.hasHierarchyIllustration && (
                   <PowerBIAdoptionIllustration />
                 )}
+                {activeStudy.hasSupplyChainIllustration && (
+                  <SupplyChainIllustration />
+                )}
               </div>
             </div>
 
@@ -910,12 +903,14 @@ export default function CaseStudiesSection({
               <EnterpriseWarehouseCaseStudyContent />
             ) : activeStudy.useCustomContent === 'power-bi-adoption' ? (
               <PowerBIAdoptionCaseStudyContent />
+            ) : activeStudy.useCustomContent === 'supply-chain' ? (
+              <SupplyChainCaseStudyContent />
             ) : (
               <>
-            {/* Client Overview */}
+            {/* Case Study Overview */}
             <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-10 lg:py-8 bg-[#FAFBFD] border-b border-slate-200">
               <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight mb-2">
-                Client Overview
+                Case Study Overview
               </h4>
               <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed text-justify">
                 {activeStudy.clientOverview}

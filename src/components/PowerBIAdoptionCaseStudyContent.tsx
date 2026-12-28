@@ -72,7 +72,7 @@ const HIERARCHY_TIERS = [
     tintBg: 'bg-[#F1F6FA]',
     border: 'border-[#C8DAEC]',
     dotBg: 'bg-[#1C5E96]',
-    topics: ['Monthly Trends', 'KPI Deep Dives', 'Functional Reports'],
+    topics: ['Performance Trends', 'Detailed Analysis', 'Functional Reports'],
     widthClass: 'lg:w-[91%] lg:mx-auto',
   },
   {
@@ -83,7 +83,7 @@ const HIERARCHY_TIERS = [
     tintBg: 'bg-[#EEF7F6]',
     border: 'border-[#BCE0DC]',
     dotBg: 'bg-[#1F8A82]',
-    topics: ['Daily Performance', 'Granular Analysis', 'Exception Reporting'],
+    topics: ['Operational Performance', 'Granular Analysis', 'Exception Reporting'],
     widthClass: 'lg:w-full',
   },
 ];
@@ -97,10 +97,10 @@ const TIER_DETAILS = [
     description:
       'A consolidated executive summary dashboard designed to provide senior leadership with a high-level view of organisational performance.',
     bullets: [
-      'Enterprise-wide strategic KPIs.',
+      'Enterprise-wide strategic indicators.',
       'Performance against corporate targets.',
-      'Cross-functional performance indicators.',
-      'RAG status and performance exceptions.',
+      'Cross-functional performance views.',
+      'High-level status and performance exceptions.',
       'Navigation to Level 1 reports for further analysis.',
     ],
   },
@@ -112,10 +112,10 @@ const TIER_DETAILS = [
     description:
       'Detailed performance dashboards aligned with each business area represented within the Level 0 executive dashboard.',
     bullets: [
-      'Monthly performance trends.',
+      'Periodic performance trends.',
       'Actual performance against targets.',
       'Historical performance comparisons.',
-      'Department-level KPI analysis.',
+      'Function-level performance analysis.',
       'Identification of performance gaps and underlying drivers.',
       'Navigation to Level 2 reports for further analysis.',
     ],
@@ -128,20 +128,20 @@ const TIER_DETAILS = [
     description:
       'Granular reporting designed to support day-to-day operational activities and informed decision-making.',
     bullets: [
-      'Daily operational performance.',
-      'Transaction-level reporting.',
-      'Detailed business metrics.',
+      'Day-to-day operational performance.',
+      'Detailed record-level reporting.',
+      'Granular business metrics.',
       'Exception monitoring.',
-      'Operational workload and productivity analysis.',
+      'Detailed operational performance analysis.',
     ],
   },
 ];
 
 const SOURCE_WORKSPACES = [
-  { name: 'Finance Workspace', role: 'Business Reports' },
-  { name: 'Operations Workspace', role: 'Business Reports' },
-  { name: 'Commercial Workspace', role: 'Business Reports' },
-  { name: 'HR Workspace', role: 'Business Reports' },
+  { name: 'Department Workspace 1', role: 'Business Reports' },
+  { name: 'Department Workspace 2', role: 'Business Reports' },
+  { name: 'Department Workspace 3', role: 'Business Reports' },
+  { name: 'Department Workspace 4', role: 'Business Reports' },
 ];
 
 const APP_LEVELS = [
@@ -448,10 +448,10 @@ export default function PowerBIAdoptionCaseStudyContent() {
         </div>
       </div>
 
-      {/* Business Overview */}
+      {/* Case Study Overview */}
       <section className="px-4 py-6 sm:px-6 sm:py-7 lg:px-10 lg:py-8 bg-[#FAFBFD] border-b border-slate-200">
         <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight mb-3">
-          Business Overview
+          Case Study Overview
         </h4>
         <div className="space-y-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed text-justify">
           <p>

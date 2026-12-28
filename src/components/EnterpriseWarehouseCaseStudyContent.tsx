@@ -537,10 +537,10 @@ export default function EnterpriseWarehouseCaseStudyContent() {
         </div>
       </div>
 
-      {/* Project Overview */}
+      {/* Case Study Overview */}
       <section className="px-4 py-6 sm:px-6 sm:py-7 lg:px-10 lg:py-8 bg-[#FAFBFD] border-b border-slate-200">
         <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight mb-3">
-          Project Overview
+          Case Study Overview
         </h4>
         <div className="space-y-3 text-sm sm:text-[15px] text-slate-600 leading-relaxed text-justify">
           <p>
@@ -907,7 +907,7 @@ export default function EnterpriseWarehouseCaseStudyContent() {
                 Automated Databricks Workflow
               </p>
               <p className="text-xs text-slate-500 mt-0.5">
-                Illustrative notebook execution and dependency structure.
+                Representative notebook execution and dependency structure.
               </p>
             </div>
             <div className="text-xs font-medium text-[#1F8A82] flex items-center gap-1.5">
