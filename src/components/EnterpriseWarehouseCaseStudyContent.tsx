@@ -217,11 +217,11 @@ const BUSINESS_IMPACT = [
   },
 ];
 
-function DatabricksLogo() {
+function DatabricksLogo({ className = 'w-11 h-11 shrink-0' }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 40 40"
-      className="w-11 h-11 shrink-0"
+      className={className}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
@@ -305,211 +305,201 @@ export function EnterpriseWarehouseIllustration({
 }: {
   compact?: boolean;
 }) {
+  const heightClass = compact ? 'h-[112px]' : 'h-[130px]';
   return (
     <div
       className={`w-full ${
-        compact ? 'max-w-[380px]' : 'max-w-[460px]'
-      } mx-auto lg:mx-0 shrink-0`}
+        compact ? 'max-w-[392px]' : 'max-w-[476px]'
+      } mx-auto lg:mx-0 shrink-0 select-none antialiased`}
+      role="img"
+      aria-label="Diagram transforming enterprise data through Databricks Bronze, Silver and Gold medallion layers into Power BI executive reporting"
     >
-      <svg
-        viewBox="0 0 460 170"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label="Diagram transforming enterprise data through Databricks Bronze, Silver and Gold medallion layers into executive Power BI reporting"
-        className="w-full h-auto"
-      >
-        {/* Bronze Layer */}
-        <rect
-          x="10"
-          y="28"
-          width="88"
-          height="104"
-          rx="8"
-          fill="#FCF2EE"
-          stroke="#C27D65"
-          strokeWidth="1.5"
-        />
-        <rect x="10" y="28" width="88" height="24" rx="8" fill="#8E4B3C" />
-        <rect x="10" y="42" width="88" height="10" fill="#8E4B3C" />
-        <text
-          x="54"
-          y="44"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize="9"
-          fontWeight="700"
-          fontFamily="sans-serif"
-        >
-          BRONZE
-        </text>
-        <rect x="20" y="64" width="68" height="11" rx="3" fill="#EBD0C6" />
-        <rect x="20" y="82" width="68" height="11" rx="3" fill="#EBD0C6" />
-        <rect x="20" y="100" width="52" height="11" rx="3" fill="#EBD0C6" />
+      <div className="flex items-stretch gap-1 sm:gap-1.5">
+        {/* Left track: Bronze / Silver / Gold + crisp curly brace + Databricks label */}
+        <div className="flex-[3.1] min-w-0 flex flex-col">
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            {[
+              {
+                label: 'Bronze',
+                stage: 'Raw',
+                cardBg: 'bg-white',
+                tintBg: 'bg-[#FDF4F0]',
+                headerBg: 'bg-[#8E4B3C]',
+                iconColor: 'text-[#8E4B3C]',
+                accentBg: 'bg-[#E3BCB0]',
+                ring: 'ring-[#8E4B3C]/20',
+                labelColor: 'text-[#6E362A]',
+              },
+              {
+                label: 'Silver',
+                stage: 'Clean',
+                cardBg: 'bg-white',
+                tintBg: 'bg-[#F3F6FA]',
+                headerBg: 'bg-[#475569]',
+                iconColor: 'text-[#475569]',
+                accentBg: 'bg-[#C4CFDC]',
+                ring: 'ring-[#475569]/20',
+                labelColor: 'text-[#334155]',
+              },
+              {
+                label: 'Gold',
+                stage: 'Ready',
+                cardBg: 'bg-white',
+                tintBg: 'bg-[#FEF9E8]',
+                headerBg: 'bg-[#A6780E]',
+                iconColor: 'text-[#A6780E]',
+                accentBg: 'bg-[#E8CE7A]',
+                ring: 'ring-[#A6780E]/20',
+                labelColor: 'text-[#7C5908]',
+              },
+            ].map((tier, idx) => (
+              <div key={tier.label} className="contents">
+                <div
+                  className={`flex-1 min-w-0 ${heightClass} ${tier.cardBg} rounded-lg overflow-hidden flex flex-col shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] ring-1 ${tier.ring}`}
+                >
+                  <div
+                    className={`${tier.headerBg} px-1 py-1.5 text-center border-b border-black/10`}
+                  >
+                    <span className="font-display text-[11px] font-bold text-white tracking-[0.01em] leading-none block">
+                      {tier.label}
+                    </span>
+                  </div>
+                  <div
+                    className={`flex-1 ${tier.tintBg} px-1.5 py-2 flex flex-col items-center justify-between`}
+                  >
+                    <Database
+                      className={`w-5 h-5 ${tier.iconColor} shrink-0`}
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                    />
+                    <div className="w-full space-y-1">
+                      <div className={`h-[3px] w-full rounded-full ${tier.accentBg}`} />
+                      <div className={`h-[3px] w-3/4 mx-auto rounded-full ${tier.accentBg}`} />
+                    </div>
+                    <span
+                      className={`font-display text-[10px] font-bold tracking-[0.02em] leading-none ${tier.labelColor}`}
+                    >
+                      {tier.stage}
+                    </span>
+                  </div>
+                </div>
+                {idx < 2 && (
+                  <ArrowRight
+                    className="w-3.5 h-3.5 text-[#6EC6C1] shrink-0"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
 
-        {/* Arrow 1 */}
-        <line
-          x1="104"
-          y1="80"
-          x2="119"
-          y2="80"
-          stroke="#6ED0C1"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M115 75L121 80L115 85"
-          stroke="#6ED0C1"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+          {/* Razor-sharp CSS + fixed-ratio SVG curly brace */}
+          <div
+            className="h-[18px] w-full flex items-start pt-[2px] px-0.5"
+            aria-hidden="true"
+          >
+            <div className="flex-1 h-[8px] border-l-[1.5px] border-b-[1.5px] border-[#6EC6C1]/90 rounded-bl-[5px]" />
+            <svg
+              viewBox="0 0 16 14"
+              className="w-4 h-[14px] shrink-0 text-[#6EC6C1]"
+              fill="none"
+            >
+              <path
+                d="M0 7.25 C4 7.25 7.2 9 8 13 C8.8 9 12 7.25 16 7.25"
+                stroke="currentColor"
+                strokeOpacity="0.9"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <div className="flex-1 h-[8px] border-r-[1.5px] border-b-[1.5px] border-[#6EC6C1]/90 rounded-br-[5px]" />
+          </div>
 
-        {/* Silver Layer */}
-        <rect
-          x="126"
-          y="28"
-          width="88"
-          height="104"
-          rx="8"
-          fill="#F1F5F9"
-          stroke="#94A3B8"
-          strokeWidth="1.5"
-        />
-        <rect x="126" y="28" width="88" height="24" rx="8" fill="#475569" />
-        <rect x="126" y="42" width="88" height="10" fill="#475569" />
-        <text
-          x="170"
-          y="44"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize="9"
-          fontWeight="700"
-          fontFamily="sans-serif"
-        >
-          SILVER
-        </text>
-        <rect x="136" y="64" width="68" height="11" rx="3" fill="#CBD5E1" />
-        <rect x="136" y="82" width="68" height="11" rx="3" fill="#CBD5E1" />
-        <rect x="136" y="100" width="58" height="11" rx="3" fill="#CBD5E1" />
+          {/* Databricks icon & crisp caption centered under brace tip */}
+          <div
+            className={`${
+              compact ? 'h-[34px]' : 'mt-0.5'
+            } flex flex-col items-center justify-start text-center leading-none`}
+          >
+            <div className="h-[16px] inline-flex items-center justify-center gap-1.5">
+              <DatabricksLogo className="w-4 h-4 shrink-0" />
+              <span className="font-display text-[11.5px] font-semibold text-white tracking-[0.01em] leading-none">
+                Databricks
+              </span>
+            </div>
+            <p className="h-[14px] flex items-center justify-center text-[10.5px] font-medium text-slate-200 tracking-[0.01em] leading-none mt-[2px] whitespace-nowrap">
+              Medallion Architecture
+            </p>
+          </div>
+        </div>
 
-        {/* Arrow 2 */}
-        <line
-          x1="220"
-          y1="80"
-          x2="235"
-          y2="80"
-          stroke="#6ED0C1"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M231 75L237 80L231 85"
-          stroke="#6ED0C1"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        {/* Connector arrow aligned to card center */}
+        <div className={`${heightClass} flex items-center shrink-0`}>
+          <ArrowRight
+            className="w-3.5 h-3.5 text-[#6EC6C1]"
+            strokeWidth={2.5}
+            aria-hidden="true"
+          />
+        </div>
 
-        {/* Gold Layer */}
-        <rect
-          x="242"
-          y="28"
-          width="88"
-          height="104"
-          rx="8"
-          fill="#FEF9E7"
-          stroke="#D4A62A"
-          strokeWidth="1.5"
-        />
-        <rect x="242" y="28" width="88" height="24" rx="8" fill="#9A7110" />
-        <rect x="242" y="42" width="88" height="10" fill="#9A7110" />
-        <text
-          x="286"
-          y="44"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize="9"
-          fontWeight="700"
-          fontFamily="sans-serif"
-        >
-          GOLD
-        </text>
-        <rect x="252" y="64" width="68" height="11" rx="3" fill="#F2E2AC" />
-        <rect x="252" y="82" width="68" height="11" rx="3" fill="#F2E2AC" />
-        <rect x="252" y="100" width="64" height="11" rx="3" fill="#F2E2AC" />
-
-        {/* Arrow 3 */}
-        <line
-          x1="336"
-          y1="80"
-          x2="351"
-          y2="80"
-          stroke="#6ED0C1"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M347 75L353 80L347 85"
-          stroke="#6ED0C1"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        {/* Executive Power BI card */}
-        <rect
-          x="358"
-          y="28"
-          width="92"
-          height="104"
-          rx="8"
-          fill="#FFFFFF"
-        />
-        <rect x="358" y="28" width="92" height="24" rx="8" fill="#E5ECF4" />
-        <rect x="358" y="42" width="92" height="10" fill="#E5ECF4" />
-        <text
-          x="404"
-          y="43.5"
-          textAnchor="middle"
-          fill="#09124f"
-          fontSize="8.5"
-          fontWeight="700"
-          fontFamily="sans-serif"
-        >
-          POWER BI
-        </text>
-        <rect x="368" y="62" width="33" height="16" rx="3" fill="#E8F6F4" />
-        <rect x="406" y="62" width="34" height="16" rx="3" fill="#EEF2FF" />
-        <rect x="370" y="104" width="9" height="18" rx="1.5" fill="#1C3D7A" />
-        <rect x="383" y="96" width="9" height="26" rx="1.5" fill="#1F8A82" />
-        <rect x="396" y="90" width="9" height="32" rx="1.5" fill="#E0A100" />
-        <rect x="409" y="84" width="9" height="38" rx="1.5" fill="#1C3D7A" />
-        <rect x="422" y="92" width="9" height="30" rx="1.5" fill="#6EC6C1" />
-
-        <text
-          x="170"
-          y="154"
-          textAnchor="middle"
-          fill="#CBD5E1"
-          fontSize="10.5"
-          fontWeight="600"
-          fontFamily="sans-serif"
-        >
-          Databricks Medallion Architecture
-        </text>
-        <text
-          x="404"
-          y="154"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize="10.5"
-          fontWeight="600"
-          fontFamily="sans-serif"
-        >
-          Executive KPIs
-        </text>
-      </svg>
+        {/* Right track: Power BI card + Fabric Apps caption */}
+        <div className="flex-[1.2] min-w-0 flex flex-col">
+          <div
+            className={`w-full ${heightClass} bg-white rounded-lg overflow-hidden flex flex-col shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] ring-1 ring-white/25`}
+          >
+            <div className="bg-[#EDF2F8] px-2 py-1.5 border-b border-slate-200/80 flex items-center justify-center gap-1">
+              <svg
+                viewBox="0 0 40 40"
+                className="w-3 h-3 shrink-0"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect x="23" y="4" width="11" height="32" rx="2.5" fill="#E6AD10" />
+                <rect x="14.5" y="12" width="11" height="24" rx="2.5" fill="#F2C811" />
+                <rect x="6" y="20" width="11" height="16" rx="2.5" fill="#F9E589" />
+              </svg>
+              <span className="font-display text-[11px] font-bold text-[#09124f] tracking-[0.01em] leading-none whitespace-nowrap">
+                Power BI
+              </span>
+            </div>
+            <div className="flex-1 p-2 flex flex-col justify-between gap-2">
+              <div className="grid grid-cols-2 gap-1.5">
+                <div className="rounded-[3px] bg-[#F1F7F6] border-t-2 border-[#1F8A82] px-1 py-1">
+                  <div className="h-[3px] w-3/4 rounded-full bg-[#1F8A82]/55" />
+                </div>
+                <div className="rounded-[3px] bg-[#F2F5FC] border-t-2 border-[#09124f] px-1 py-1">
+                  <div className="h-[3px] w-3/4 rounded-full bg-[#09124f]/45" />
+                </div>
+              </div>
+              <div className="flex-1 flex items-end gap-[3px] min-h-0 border-b border-slate-200 pb-[1px]">
+                {[42, 64, 78, 96, 72].map((pct, i) => (
+                  <div
+                    key={i}
+                    className={`flex-1 rounded-t-[2px] ${
+                      i === 0 || i === 3
+                        ? 'bg-[#09124f]'
+                        : i === 2
+                          ? 'bg-[#E0A100]'
+                          : 'bg-[#1F8A82]'
+                    }`}
+                    style={{ height: `${pct}%` }}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+          <div
+            className={`${
+              compact ? 'h-[52px] pt-[18px]' : 'mt-2'
+            } flex items-start justify-center`}
+          >
+            <p className="h-[16px] flex items-center justify-center font-display text-[11.5px] font-semibold text-white tracking-[0.01em] leading-none whitespace-nowrap">
+              Fabric Apps
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

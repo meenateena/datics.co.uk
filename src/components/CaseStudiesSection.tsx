@@ -8,8 +8,6 @@ import {
   CheckSquare,
   Clock,
   Database,
-  Download,
-  FileText,
   Files,
   Layers,
   Users,
@@ -18,13 +16,13 @@ import {
 import EnterpriseWarehouseCaseStudyContent, {
   EnterpriseWarehouseIllustration,
 } from './EnterpriseWarehouseCaseStudyContent';
+import PowerBIAdoptionCaseStudyContent, {
+  PowerBIAdoptionIllustration,
+} from './PowerBIAdoptionCaseStudyContent';
 
 interface CaseStudiesSectionProps {
   onDiscussProject: () => void;
 }
-
-const PDF_PATH =
-  '/assets/aistudio/Datics_Analytics_Excel_to_Power_BI_Case_Study_f2492060.pdf';
 
 type ChallengeIconKey =
   | 'clock'
@@ -80,11 +78,10 @@ interface CaseStudy {
   title: string;
   subtitle?: string;
   tags: string[];
-  pdfPath?: string;
-  pdfDownloadName?: string;
   hasExcelIllustration?: boolean;
   hasMedallionIllustration?: boolean;
-  useCustomContent?: 'enterprise-warehouse';
+  hasHierarchyIllustration?: boolean;
+  useCustomContent?: 'enterprise-warehouse' | 'power-bi-adoption';
   cardOverviewLabel?: string;
   cardSummary?: string;
   bottomHeading?: string;
@@ -113,8 +110,6 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
       'Digital Transformation',
       'Operational Efficiency',
     ],
-    pdfPath: PDF_PATH,
-    pdfDownloadName: 'Datics_Analytics_Excel_to_Power_BI_Case_Study.pdf',
     hasExcelIllustration: true,
     clientOverview:
       'One of our clients relied heavily on manual Excel-based processes to manage recruitment, resource capacity and operational performance reporting. Multiple data sources, complex calculations and manual interventions made the reporting process increasingly inefficient and difficult to scale.',
@@ -382,6 +377,30 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
     expectedImpact: [],
     techStack: [],
   },
+  {
+    id: 'enterprise-power-bi-adoption',
+    title: 'Enterprise Power BI Adoption & Centralised Reporting Framework',
+    tags: [
+      'Enterprise Business Intelligence',
+      'Reporting Governance',
+      'Executive Dashboards',
+      'Power BI Apps',
+    ],
+    hasHierarchyIllustration: true,
+    useCustomContent: 'power-bi-adoption',
+    cardOverviewLabel: 'Business Overview',
+    cardSummary: '7 business challenges · 3-tier hierarchy · 7 outcomes',
+    bottomHeading:
+      'Scale Power BI adoption with a governed reporting framework.',
+    bottomDescription:
+      'Datics Analytics designs centralised Power BI Apps, standardised KPI governance and executive reporting hierarchies built for enterprise-wide adoption.',
+    clientOverview:
+      'A large enterprise required a structured and scalable reporting framework to drive Power BI adoption across the organisation. Existing reports were fragmented across business functions, resulting in inconsistent KPIs, duplicated reporting efforts and limited visibility of overall business performance.',
+    businessChallenges: [],
+    solutionPhases: [],
+    expectedImpact: [],
+    techStack: [],
+  },
 ];
 
 function renderChallengeIcon(iconKey: ChallengeIconKey) {
@@ -548,216 +567,127 @@ function renderTechLogo(logoKey: TechLogoKey, label: string) {
 }
 
 function ExcelToPowerBIIllustration({ compact = false }: { compact?: boolean }) {
+  const heightClass = compact ? 'h-[112px]' : 'h-[130px]';
   return (
     <div
       className={`w-full ${
-        compact ? 'max-w-[380px]' : 'max-w-[460px]'
-      } mx-auto lg:mx-0 shrink-0`}
+        compact ? 'max-w-[392px]' : 'max-w-[476px]'
+      } mx-auto lg:mx-0 shrink-0 select-none antialiased`}
+      role="img"
+      aria-label="Diagram transforming manual Excel spreadsheets into interactive Power BI dashboards"
     >
-      <svg
-        viewBox="0 0 460 170"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        role="img"
-        aria-label="Diagram transforming manual Excel spreadsheets into interactive Power BI dashboards"
-        className="w-full h-auto"
+      <div className="grid grid-cols-[92px_auto_minmax(0,1fr)] sm:grid-cols-[108px_auto_minmax(0,1fr)] items-center gap-2.5 sm:gap-3">
+        {/* Stacked Excel workbooks */}
+        <div className={`relative ${heightClass} flex items-center`}>
+          <div className="absolute top-0 left-0 w-[82%] h-[86%] rounded-md bg-[#EBF5EE] border border-[#2E7D4F]/75 overflow-hidden shadow-sm">
+            <div className="h-4 bg-[#21643D]" />
+          </div>
+          <div className="relative z-10 mt-auto ml-auto w-[86%] h-[88%] rounded-md bg-[#F8FCF9] border border-[#2E7D4F] overflow-hidden flex flex-col shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)]">
+            <div className="bg-[#29814F] px-2 py-1.5 flex items-center justify-between border-b border-black/10">
+              <span className="font-display text-[11px] font-bold tracking-[0.04em] text-white leading-none">
+                EXCEL
+              </span>
+            </div>
+            <div className="flex-1 grid grid-cols-3 grid-rows-4 divide-x divide-y divide-[#BBDAC7] bg-white">
+              {Array.from({ length: 12 }).map((_, i) => (
+                <div key={i} className={i % 3 === 0 ? 'bg-[#F2F9F4]' : ''} />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Connector arrow */}
+        <ArrowRight
+          className="w-4 h-4 sm:w-5 sm:h-5 text-[#6EC6C1] shrink-0"
+          strokeWidth={2.5}
+          aria-hidden="true"
+        />
+
+        {/* Crisp Power BI Dashboard preview */}
+        <div
+          className={`${heightClass} rounded-lg bg-white overflow-hidden flex flex-col shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] ring-1 ring-white/25`}
+        >
+          <div className="bg-[#EDF2F8] px-2.5 py-1.5 border-b border-slate-200/80 flex items-center justify-between gap-1.5">
+            <span className="font-display text-[11px] font-bold text-[#09124f] tracking-[0.01em] leading-none truncate">
+              Performance Overview
+            </span>
+          </div>
+          <div className="flex-1 p-2 sm:p-2.5 flex flex-col justify-between gap-2">
+            {/* 3 mini KPI strips */}
+            <div className="grid grid-cols-3 gap-1.5">
+              {['border-[#1F8A82]', 'border-[#09124f]', 'border-[#E0A100]'].map(
+                (accent, idx) => (
+                  <div
+                    key={idx}
+                    className={`bg-[#F4F7FC] rounded-[3px] border-t-2 ${accent} px-1.5 py-1 space-y-1`}
+                  >
+                    <div className="h-[3px] w-3/5 rounded-full bg-[#47668F]/70" />
+                    <div className="h-[2.5px] w-4/5 rounded-full bg-[#CBD5E1]" />
+                  </div>
+                )
+              )}
+            </div>
+
+            {/* Bars + donut */}
+            <div className="flex-1 flex items-end justify-between gap-2 min-h-0">
+              <div className="flex items-end gap-[3px] h-full flex-1 pt-0.5 border-b border-slate-200 pb-[1px]">
+                {[42, 74, 56, 88, 66, 98, 78].map((pct, i) => (
+                  <div
+                    key={i}
+                    className={`flex-1 rounded-t-[2px] ${
+                      i % 2 === 0 ? 'bg-[#E0A100]' : 'bg-[#09124f]'
+                    }`}
+                    style={{ height: `${pct}%` }}
+                  />
+                ))}
+              </div>
+              <svg
+                viewBox="0 0 40 40"
+                className={`${
+                  compact ? 'w-10 h-10' : 'w-12 h-12'
+                } shrink-0 self-center`}
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="20"
+                  cy="20"
+                  r="13.5"
+                  stroke="#E0A100"
+                  strokeWidth="6.5"
+                />
+                <circle
+                  cx="20"
+                  cy="20"
+                  r="13.5"
+                  stroke="#09124f"
+                  strokeWidth="6.5"
+                  strokeDasharray="28 85"
+                  strokeDashoffset="6"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Crisp HTML captions */}
+      <div
+        className={`grid grid-cols-[92px_auto_minmax(0,1fr)] sm:grid-cols-[108px_auto_minmax(0,1fr)] gap-2.5 sm:gap-3 font-display text-[11.5px] font-semibold text-white tracking-[0.01em] leading-none ${
+          compact ? 'h-[52px] pt-[18px] items-start' : 'mt-2'
+        }`}
       >
-        <rect
-          x="10"
-          y="14"
-          width="96"
-          height="112"
-          rx="6"
-          fill="#EBF5EE"
-          stroke="#2E7D4F"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M10 20C10 16.6863 12.6863 14 16 14H100C103.314 14 106 16.6863 106 20V31H10V20Z"
-          fill="#226840"
-        />
-        <text
-          x="18"
-          y="25.5"
-          fill="#FFFFFF"
-          fontSize="8.5"
-          fontWeight="700"
-          fontFamily="sans-serif"
-          letterSpacing="0.06em"
-        >
-          EXCEL
-        </text>
-
-        <rect
-          x="22"
-          y="24"
-          width="96"
-          height="112"
-          rx="6"
-          fill="#F2F9F4"
-          stroke="#2E7D4F"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M22 30C22 26.6863 24.6863 24 28 24H112C115.314 24 118 26.6863 118 30V41H22V30Z"
-          fill="#257347"
-        />
-        <text
-          x="30"
-          y="35.5"
-          fill="#FFFFFF"
-          fontSize="8.5"
-          fontWeight="700"
-          fontFamily="sans-serif"
-          letterSpacing="0.06em"
-        >
-          EXCEL
-        </text>
-
-        <rect
-          x="34"
-          y="34"
-          width="98"
-          height="112"
-          rx="6"
-          fill="#F8FCF9"
-          stroke="#2E7D4F"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M34 40C34 36.6863 36.6863 34 40 34H126C129.314 34 132 36.6863 132 40V52H34V40Z"
-          fill="#29814F"
-        />
-        <text
-          x="42"
-          y="46"
-          fill="#FFFFFF"
-          fontSize="8.5"
-          fontWeight="700"
-          fontFamily="sans-serif"
-          letterSpacing="0.06em"
-        >
-          EXCEL
-        </text>
-        <g stroke="#BBDAC7" strokeWidth="1">
-          <line x1="34" y1="68" x2="132" y2="68" />
-          <line x1="34" y1="84" x2="132" y2="84" />
-          <line x1="34" y1="100" x2="132" y2="100" />
-          <line x1="34" y1="116" x2="132" y2="116" />
-          <line x1="34" y1="132" x2="132" y2="132" />
-          <line x1="66" y1="52" x2="66" y2="146" />
-          <line x1="99" y1="52" x2="99" y2="146" />
-        </g>
-
-        <line
-          x1="150"
-          y1="86"
-          x2="206"
-          y2="86"
-          stroke="#6ED0C1"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-        <path
-          d="M200 79L209 86L200 93"
-          stroke="#6ED0C1"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        <rect x="224" y="16" width="226" height="130" rx="8" fill="#FFFFFF" />
-        <path
-          d="M224 24C224 19.5817 227.582 16 232 16H442C446.418 16 450 19.5817 450 24V37H224V24Z"
-          fill="#E5ECF4"
-        />
-        <text
-          x="236"
-          y="29.5"
-          fill="#1B2A4A"
-          fontSize="8.5"
-          fontWeight="700"
-          fontFamily="sans-serif"
-          letterSpacing="0.04em"
-        >
-          PERFORMANCE OVERVIEW
-        </text>
-
-        <rect x="234" y="45" width="62" height="22" rx="4" fill="#F1F5F9" />
-        <rect x="240" y="51" width="26" height="4" rx="2" fill="#47668F" />
-        <rect x="240" y="59" width="38" height="3" rx="1.5" fill="#CBD5E1" />
-
-        <rect x="304" y="45" width="62" height="22" rx="4" fill="#F1F5F9" />
-        <rect x="310" y="51" width="30" height="4" rx="2" fill="#47668F" />
-        <rect x="310" y="59" width="36" height="3" rx="1.5" fill="#CBD5E1" />
-
-        <rect x="374" y="45" width="66" height="22" rx="4" fill="#F1F5F9" />
-        <rect x="380" y="51" width="28" height="4" rx="2" fill="#47668F" />
-        <rect x="380" y="59" width="40" height="3" rx="1.5" fill="#CBD5E1" />
-
-        <rect x="238" y="110" width="9" height="24" rx="2" fill="#E0A100" />
-        <rect x="252" y="92" width="9" height="42" rx="2" fill="#1C3D7A" />
-        <rect x="266" y="102" width="9" height="32" rx="2" fill="#E0A100" />
-        <rect x="280" y="84" width="9" height="50" rx="2" fill="#1C3D7A" />
-        <rect x="294" y="95" width="9" height="39" rx="2" fill="#E0A100" />
-        <rect x="308" y="76" width="9" height="58" rx="2" fill="#1C3D7A" />
-        <rect x="322" y="86" width="9" height="48" rx="2" fill="#E0A100" />
-
-        <circle
-          cx="396"
-          cy="104"
-          r="24"
-          stroke="#E0A100"
-          strokeWidth="10"
-          fill="none"
-        />
-        <circle
-          cx="396"
-          cy="104"
-          r="24"
-          stroke="#1C3D7A"
-          strokeWidth="10"
-          strokeDasharray="48 152"
-          strokeDashoffset="14"
-          fill="none"
-        />
-
-        <text
-          x="74"
-          y="164"
-          textAnchor="middle"
-          fill="#E2E8F0"
-          fontSize="11"
-          fontWeight="600"
-          fontFamily="sans-serif"
-        >
-          Manual spreadsheets
-        </text>
-        <text
-          x="337"
-          y="164"
-          textAnchor="middle"
-          fill="#FFFFFF"
-          fontSize="11"
-          fontWeight="600"
-          fontFamily="sans-serif"
-        >
+        <p className="h-[16px] flex items-center justify-center whitespace-nowrap">
+          Manual files
+        </p>
+        <span className="w-4 sm:w-5" aria-hidden="true" />
+        <p className="h-[16px] flex items-center justify-center whitespace-nowrap">
           Interactive dashboards
-        </text>
-      </svg>
+        </p>
+      </div>
     </div>
   );
 }
-
-const PLACEHOLDER_CASE_STUDIES = [
-  {
-    id: 'placeholder-2',
-    label: 'Case Study 03',
-    title: 'Coming soon',
-    description:
-      'Another Power BI delivery story will be added here shortly.',
-  },
-];
 
 export default function CaseStudiesSection({
   onDiscussProject,
@@ -806,7 +736,7 @@ export default function CaseStudiesSection({
               className="group bg-white border border-[#C7CFF0] hover:border-[#6EC6C1] rounded-2xl overflow-hidden shadow-[0_6px_22px_-12px_rgba(9,18,79,0.16)] hover:shadow-[0_18px_36px_-16px_rgba(9,18,79,0.22)] transition-all duration-200 flex flex-col justify-between"
             >
               {/* Navy card banner */}
-              <div className="bg-[#09124f] p-5 sm:p-6 text-white md:min-h-[348px] flex flex-col">
+              <div className="bg-[#09124f] p-5 sm:p-6 text-white md:min-h-[390px] flex flex-col">
                 <div className="flex-1 flex flex-col justify-between gap-5">
                   <div>
                     <h3 className="font-display text-lg sm:text-[19px] font-bold text-white leading-snug [text-wrap:balance]">
@@ -836,6 +766,9 @@ export default function CaseStudiesSection({
                     )}
                     {study.hasMedallionIllustration && (
                       <EnterpriseWarehouseIllustration compact />
+                    )}
+                    {study.hasHierarchyIllustration && (
+                      <PowerBIAdoptionIllustration compact />
                     )}
                   </div>
                 </div>
@@ -897,48 +830,9 @@ export default function CaseStudiesSection({
                       aria-hidden="true"
                     />
                   </button>
-
-                  <div className="flex items-center gap-3 justify-end">
-                    {study.pdfPath && (
-                      <a
-                        href={study.pdfPath}
-                        download={
-                          study.pdfDownloadName ?? 'Datics_Case_Study.pdf'
-                        }
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#09124f] hover:text-[#1F8A82] transition-colors whitespace-nowrap"
-                      >
-                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>Download PDF</span>
-                      </a>
-                    )}
-                  </div>
                 </div>
               </div>
             </article>
-          ))}
-
-          {PLACEHOLDER_CASE_STUDIES.map((slot) => (
-            <div
-              key={slot.id}
-              className="bg-white/65 border border-dashed border-[#B2BEEB] rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center text-center min-h-[340px]"
-            >
-              <div className="w-12 h-12 rounded-xl bg-[#E8F6F4] flex items-center justify-center mb-4">
-                <FileText
-                  className="w-5 h-5 text-[#1F8A82]"
-                  strokeWidth={1.8}
-                  aria-hidden="true"
-                />
-              </div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#1F8A82] mb-1.5">
-                {slot.label}
-              </p>
-              <h3 className="font-display text-lg sm:text-xl font-bold text-[#09124f]">
-                {slot.title}
-              </h3>
-              <p className="text-sm text-slate-600 mt-2 max-w-[26ch] leading-relaxed">
-                {slot.description}
-              </p>
-            </div>
           ))}
         </div>
       </div>
@@ -1006,11 +900,16 @@ export default function CaseStudiesSection({
                 {activeStudy.hasMedallionIllustration && (
                   <EnterpriseWarehouseIllustration />
                 )}
+                {activeStudy.hasHierarchyIllustration && (
+                  <PowerBIAdoptionIllustration />
+                )}
               </div>
             </div>
 
             {activeStudy.useCustomContent === 'enterprise-warehouse' ? (
               <EnterpriseWarehouseCaseStudyContent />
+            ) : activeStudy.useCustomContent === 'power-bi-adoption' ? (
+              <PowerBIAdoptionCaseStudyContent />
             ) : (
               <>
             {/* Client Overview */}
@@ -1287,18 +1186,6 @@ export default function CaseStudiesSection({
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 shrink-0">
-                  {activeStudy.pdfPath && (
-                    <a
-                      href={activeStudy.pdfPath}
-                      download={
-                        activeStudy.pdfDownloadName ?? 'Datics_Case_Study.pdf'
-                      }
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 min-h-[44px] py-2.5 text-sm font-semibold text-white border border-[#6EC6C1]/65 hover:bg-[#6EC6C1]/12 rounded-lg transition-colors whitespace-nowrap"
-                    >
-                      <Download className="w-4 h-4" aria-hidden="true" />
-                      <span>Download PDF</span>
-                    </a>
-                  )}
                   <button
                     type="button"
                     onClick={() => {
