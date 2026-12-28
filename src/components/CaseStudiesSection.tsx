@@ -15,6 +15,9 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import EnterpriseWarehouseCaseStudyContent, {
+  EnterpriseWarehouseIllustration,
+} from './EnterpriseWarehouseCaseStudyContent';
 
 interface CaseStudiesSectionProps {
   onDiscussProject: () => void;
@@ -75,10 +78,17 @@ interface CaseStudy {
   id: string;
   isCustom?: boolean;
   title: string;
+  subtitle?: string;
   tags: string[];
   pdfPath?: string;
   pdfDownloadName?: string;
   hasExcelIllustration?: boolean;
+  hasMedallionIllustration?: boolean;
+  useCustomContent?: 'enterprise-warehouse';
+  cardOverviewLabel?: string;
+  cardSummary?: string;
+  bottomHeading?: string;
+  bottomDescription?: string;
   clientOverview: string;
   businessChallengesIntro?: string;
   businessChallenges: ChallengeItem[];
@@ -350,6 +360,27 @@ const DEFAULT_CASE_STUDIES: CaseStudy[] = [
         logoKey: 'dax',
       },
     ],
+  },
+  {
+    id: 'enterprise-data-warehouse-power-bi',
+    title: 'Enterprise Data Warehouse and Executive Power BI Reporting',
+    subtitle:
+      'Transforming complex enterprise data into trusted executive insights through Databricks, automated data engineering and Power BI.',
+    tags: ['End-to-End Analytics', 'Databricks', 'Microsoft Power BI'],
+    hasMedallionIllustration: true,
+    useCustomContent: 'enterprise-warehouse',
+    cardOverviewLabel: 'Project Overview',
+    cardSummary: '7 business challenges · Medallion architecture · 6 key outcomes',
+    bottomHeading:
+      'Transform your data. Automate your reporting. Empower your business.',
+    bottomDescription:
+      'Datics Analytics delivers end-to-end Databricks and Power BI solutions that turn complex enterprise data into trusted executive insights.',
+    clientOverview:
+      'An enterprise organisation required a scalable and reliable business intelligence solution to monitor executive-level KPIs and provide senior leadership with a consolidated view of business performance.',
+    businessChallenges: [],
+    solutionPhases: [],
+    expectedImpact: [],
+    techStack: [],
   },
 ];
 
@@ -720,13 +751,6 @@ function ExcelToPowerBIIllustration({ compact = false }: { compact?: boolean }) 
 
 const PLACEHOLDER_CASE_STUDIES = [
   {
-    id: 'placeholder-1',
-    label: 'Case Study 02',
-    title: 'Coming soon',
-    description:
-      'Another Power BI delivery story will be added here shortly.',
-  },
-  {
     id: 'placeholder-2',
     label: 'Case Study 03',
     title: 'Coming soon',
@@ -782,8 +806,8 @@ export default function CaseStudiesSection({
               className="group bg-white border border-[#C7CFF0] hover:border-[#6EC6C1] rounded-2xl overflow-hidden shadow-[0_6px_22px_-12px_rgba(9,18,79,0.16)] hover:shadow-[0_18px_36px_-16px_rgba(9,18,79,0.22)] transition-all duration-200 flex flex-col justify-between"
             >
               {/* Navy card banner */}
-              <div className="bg-[#09124f] p-5 sm:p-6 text-white">
-                <div className="flex flex-col gap-5">
+              <div className="bg-[#09124f] p-5 sm:p-6 text-white md:min-h-[348px] flex flex-col">
+                <div className="flex-1 flex flex-col justify-between gap-5">
                   <div>
                     <h3 className="font-display text-lg sm:text-[19px] font-bold text-white leading-snug [text-wrap:balance]">
                       <button
@@ -806,9 +830,14 @@ export default function CaseStudiesSection({
                     </p>
                   </div>
 
-                  {study.hasExcelIllustration && (
-                    <ExcelToPowerBIIllustration compact />
-                  )}
+                  <div className="mt-auto">
+                    {study.hasExcelIllustration && (
+                      <ExcelToPowerBIIllustration compact />
+                    )}
+                    {study.hasMedallionIllustration && (
+                      <EnterpriseWarehouseIllustration compact />
+                    )}
+                  </div>
                 </div>
               </div>
 
@@ -816,7 +845,7 @@ export default function CaseStudiesSection({
               <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#1F8A82] mb-1.5">
-                    Client Overview
+                    {study.cardOverviewLabel ?? 'Client Overview'}
                   </p>
                   <p className="text-sm text-slate-600 leading-relaxed text-justify line-clamp-3">
                     {study.clientOverview}
@@ -824,25 +853,33 @@ export default function CaseStudiesSection({
 
                   {/* Quiet unboxed metadata summary */}
                   <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
-                    {study.businessChallenges.length > 0 && (
-                      <span>
-                        {study.businessChallenges.length} business challenges
-                      </span>
-                    )}
-                    {study.businessChallenges.length > 0 &&
-                      study.solutionPhases.length > 0 && (
-                        <span aria-hidden="true">·</span>
-                      )}
-                    {study.solutionPhases.length > 0 && (
-                      <span>{study.solutionPhases.length}-phase roadmap</span>
-                    )}
-                    {(study.businessChallenges.length > 0 ||
-                      study.solutionPhases.length > 0) &&
-                      study.expectedImpact.length > 0 && (
-                        <span aria-hidden="true">·</span>
-                      )}
-                    {study.expectedImpact.length > 0 && (
-                      <span>{study.expectedImpact.length} key outcomes</span>
+                    {study.cardSummary ? (
+                      <span>{study.cardSummary}</span>
+                    ) : (
+                      <>
+                        {study.businessChallenges.length > 0 && (
+                          <span>
+                            {study.businessChallenges.length} business challenges
+                          </span>
+                        )}
+                        {study.businessChallenges.length > 0 &&
+                          study.solutionPhases.length > 0 && (
+                            <span aria-hidden="true">·</span>
+                          )}
+                        {study.solutionPhases.length > 0 && (
+                          <span>
+                            {study.solutionPhases.length}-phase roadmap
+                          </span>
+                        )}
+                        {(study.businessChallenges.length > 0 ||
+                          study.solutionPhases.length > 0) &&
+                          study.expectedImpact.length > 0 && (
+                            <span aria-hidden="true">·</span>
+                          )}
+                        {study.expectedImpact.length > 0 && (
+                          <span>{study.expectedImpact.length} key outcomes</span>
+                        )}
+                      </>
                     )}
                   </div>
                 </div>
@@ -946,6 +983,11 @@ export default function CaseStudiesSection({
                   >
                     {activeStudy.title}
                   </h3>
+                  {activeStudy.subtitle && (
+                    <p className="text-sm text-slate-200 mt-2 leading-relaxed">
+                      {activeStudy.subtitle}
+                    </p>
+                  )}
                   <p className="text-xs sm:text-[13px] font-medium text-[#6EC6C1] mt-2.5 tracking-[0.01em]">
                     {activeStudy.tags.map((tag, idx) => (
                       <span key={tag}>
@@ -961,9 +1003,16 @@ export default function CaseStudiesSection({
                 {activeStudy.hasExcelIllustration && (
                   <ExcelToPowerBIIllustration />
                 )}
+                {activeStudy.hasMedallionIllustration && (
+                  <EnterpriseWarehouseIllustration />
+                )}
               </div>
             </div>
 
+            {activeStudy.useCustomContent === 'enterprise-warehouse' ? (
+              <EnterpriseWarehouseCaseStudyContent />
+            ) : (
+              <>
             {/* Client Overview */}
             <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-10 lg:py-8 bg-[#FAFBFD] border-b border-slate-200">
               <h4 className="font-display text-xl sm:text-2xl font-bold text-[#14253B] tracking-tight mb-2">
@@ -1221,18 +1270,19 @@ export default function CaseStudiesSection({
                 </div>
               </div>
             )}
+              </>
+            )}
 
             {/* Bottom CTA Banner */}
             <div className="px-4 py-5 sm:px-6 sm:py-6 lg:px-10 bg-[#F8F9FE] border-t border-slate-200">
               <div className="rounded-xl bg-[#09124f] text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                 <div className="max-w-2xl">
                   <h4 className="font-display text-lg sm:text-xl font-bold text-white">
-                    Transform. Automate. Simplify.
+                    {activeStudy.bottomHeading ?? 'Transform. Automate. Simplify.'}
                   </h4>
                   <p className="text-sm text-slate-200 mt-1 leading-relaxed">
-                    Datics Analytics helps organisations move beyond complex
-                    spreadsheets and unlock the value of their data through
-                    intelligent reporting solutions.
+                    {activeStudy.bottomDescription ??
+                      'Datics Analytics helps organisations move beyond complex spreadsheets and unlock the value of their data through intelligent reporting solutions.'}
                   </p>
                 </div>
 
