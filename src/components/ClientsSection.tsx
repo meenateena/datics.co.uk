@@ -86,15 +86,15 @@ const CLIENTS: ClientItem[] = [
     name: 'Momentum ABM',
     fullName: 'Momentum ABM',
     sector: 'B2B Marketing & Growth',
-    isBadge: true,
-    badgeText: 'MOMENTUM',
+    logoSrc: '/assets/logos/momentum-abm.svg',
+    logoClassName: 'h-auto w-full max-w-[215px]',
   },
   {
     name: 'Liz Thomas Associates',
     fullName: 'Liz Thomas Associates',
     sector: 'Business Consultancy',
-    isBadge: true,
-    badgeText: 'LTA',
+    logoSrc: '/assets/logos/liz-thomas.png',
+    logoClassName: 'h-auto max-h-[58px] w-auto max-w-[195px] mix-blend-multiply',
   },
 ];
 

@@ -59,7 +59,8 @@ const WHY_DATICS_ITEMS = [
   { title: 'UK-Based', subtitle: 'Specialist Analytics Consultancy', icon: MapPin },
   {
     title: 'Industry Expertise',
-    subtitle: 'Healthcare, Energy, Infrastructure, Specialist Banking, Biopharmaceuticals, Gaming & Consulting',
+    subtitle:
+      'Higher Education & Research, Railways, Construction & Building Materials Distribution, Healthcare, Energy & Utilities, Banking, Pharmaceuticals & Biotechnology, Engineering, Infrastructure & Construction, Gaming & Consulting, Marketing & Advertising',
     icon: Briefcase,
   },
 ] as const;
