@@ -188,6 +188,7 @@ export default function App() {
             course: pending.courseTitle,
             cohortDate: pending.cohortDate,
             deliveryFormat: pending.format,
+            teamsLink: pending.teamsLink || 'To be confirmed',
             delegates: pending.delegates,
             additionalDelegates:
               pending.delegates > 1

@@ -65,6 +65,7 @@ export interface BookingReceipt {
   paymentMethodLabel: string;
   paymentBadgeTone: 'paid' | 'pending' | 'invoice';
   notifiedViaFormspree: boolean;
+  teamsLink?: string;
 }
 
 interface BookingCheckoutModalProps {
@@ -137,6 +138,11 @@ function buildReceiptText(receipt: BookingReceipt, course: Course): string {
     `Delivery Format   : ${receipt.format}`,
     `Session Hours     : ${receipt.sessionHours}`,
     `Delegates         : ${receipt.delegates}`,
+    ...(receipt.teamsLink ? [`Microsoft Teams   : ${receipt.teamsLink}`] : []),
+    '',
+    'JOINING DETAILS',
+    '---------------',
+    `A separate email will be sent from ${RECIPIENT_EMAIL} with your training joining details and Microsoft Teams link.`,
     '',
     'PAYMENT BREAKDOWN',
     '-----------------',
@@ -193,6 +199,7 @@ function buildBookingMailtoUrl(receipt: BookingReceipt): string {
     `Course: ${receipt.courseTitle} (${receipt.duration})`,
     `Cohort Date: ${receipt.cohortDate}`,
     `Delivery Format: ${receipt.format}`,
+    receipt.teamsLink ? `Microsoft Teams Link: ${receipt.teamsLink}` : '',
     `Delegates: ${receipt.delegates}`,
     receipt.delegates > 1
       ? receipt.delegatesConfirmedLater
@@ -453,6 +460,7 @@ export default function BookingCheckoutModal({
       paymentMethodLabel,
       paymentBadgeTone: 'invoice',
       notifiedViaFormspree: false,
+      teamsLink: selectedCohort?.teamsLink?.trim() || '',
     };
 
     try {
@@ -540,6 +548,7 @@ export default function BookingCheckoutModal({
       paymentMethodLabel,
       paymentBadgeTone,
       notifiedViaFormspree: false,
+      teamsLink: selectedCohort?.teamsLink?.trim() || '',
     };
 
     // Brief realistic processing delay for clear feedback
@@ -568,6 +577,7 @@ export default function BookingCheckoutModal({
             course: newReceipt.courseTitle,
             cohortDate: newReceipt.cohortDate,
             deliveryFormat: newReceipt.format,
+            teamsLink: newReceipt.teamsLink || 'To be confirmed',
             delegates: newReceipt.delegates,
             additionalDelegates:
               newReceipt.delegates > 1
@@ -1483,6 +1493,12 @@ export default function BookingCheckoutModal({
                         Saved on this device. Use <strong>Print / Save PDF</strong>, <strong>Download Receipt</strong>, or email a copy to {RECIPIENT_EMAIL} below.
                       </p>
                     )}
+                    <p className="text-xs text-[#09124f] bg-[#F4F6FE] border border-[#C8D0F0] rounded-lg px-3 py-2 mt-2.5 inline-flex items-center gap-2">
+                      <Mail className="w-3.5 h-3.5 text-[#24389c] shrink-0" aria-hidden="true" />
+                      <span>
+                        A separate email will be sent from <strong>{RECIPIENT_EMAIL}</strong> to <strong>{receipt.email}</strong> with your training joining details.
+                      </span>
+                    </p>
                   </div>
                 </div>
 
@@ -1533,6 +1549,22 @@ export default function BookingCheckoutModal({
                       <dt className="text-slate-600">Session hours</dt>
                       <dd className="font-medium text-slate-900 text-right">{receipt.sessionHours}</dd>
                     </div>
+                    {receipt.teamsLink && (
+                      <div className="flex justify-between gap-4 pt-2 border-t border-slate-200">
+                        <dt className="text-slate-600">Teams link</dt>
+                        <dd className="text-right">
+                          <a
+                            href={receipt.teamsLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-semibold text-[#24389c] hover:text-[#09124f] underline underline-offset-2"
+                          >
+                            <span>Join Microsoft Teams</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        </dd>
+                      </div>
+                    )}
                   </dl>
                 </div>
 

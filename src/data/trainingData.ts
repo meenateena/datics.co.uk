@@ -89,6 +89,7 @@ export interface CohortDate {
   format: 'Live Online (Teams)' | 'Live Online (Zoom)';
   seatsLeft: number;
   priceGbp: number;
+  teamsLink?: string;
 }
 
 export interface ClientOutcome {
@@ -353,6 +354,7 @@ export const COHORT_DATES: CohortDate[] = [
     format: 'Live Online (Teams)',
     seatsLeft: 10,
     priceGbp: 750,
+    teamsLink: '',
   },
   {
     id: 'c-jan28-pbi-beg',
@@ -365,6 +367,7 @@ export const COHORT_DATES: CohortDate[] = [
     format: 'Live Online (Teams)',
     seatsLeft: 10,
     priceGbp: 750,
+    teamsLink: '',
   },
   {
     id: 'c-feb04-pbi-int',
@@ -377,6 +380,7 @@ export const COHORT_DATES: CohortDate[] = [
     format: 'Live Online (Teams)',
     seatsLeft: 10,
     priceGbp: 995,
+    teamsLink: '',
   },
   {
     id: 'c-feb11-pbi-beg',
@@ -389,6 +393,7 @@ export const COHORT_DATES: CohortDate[] = [
     format: 'Live Online (Teams)',
     seatsLeft: 10,
     priceGbp: 750,
+    teamsLink: '',
   },
   {
     id: 'c-feb18-pbi-int',
@@ -401,6 +406,7 @@ export const COHORT_DATES: CohortDate[] = [
     format: 'Live Online (Teams)',
     seatsLeft: 10,
     priceGbp: 995,
+    teamsLink: '',
   },
   {
     id: 'c-feb18-pbi-adv',
@@ -413,6 +419,7 @@ export const COHORT_DATES: CohortDate[] = [
     format: 'Live Online (Teams)',
     seatsLeft: 10,
     priceGbp: 1195,
+    teamsLink: '',
   },
   {
     id: 'c-feb25-pbi-beg',
@@ -425,6 +432,7 @@ export const COHORT_DATES: CohortDate[] = [
     format: 'Live Online (Teams)',
     seatsLeft: 10,
     priceGbp: 750,
+    teamsLink: '',
   },
   {
     id: 'c-mar04-pbi-adv',
@@ -437,6 +445,7 @@ export const COHORT_DATES: CohortDate[] = [
     format: 'Live Online (Teams)',
     seatsLeft: 10,
     priceGbp: 1195,
+    teamsLink: '',
   },
 ];
 
