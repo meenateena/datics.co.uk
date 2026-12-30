@@ -583,11 +583,16 @@ export default function BlogSection() {
 
   useEffect(() => {
     if (!activeArticle) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setActiveArticle(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [activeArticle]);
 
   return (
@@ -597,43 +602,43 @@ export default function BlogSection() {
     >
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
         {/* Clean editorial section header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9 sm:mb-10">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1F8A82] mb-2">
-              Articles &amp; guides
-            </p>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.25rem)] [text-wrap:balance]">
-              Practical guides on Power BI, DAX, and SQL
-            </h2>
-            <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-slate-600">
+        <div className="w-full mb-9 sm:mb-10 pb-5 sm:pb-6 border-b border-slate-200/80">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1F8A82] mb-2">
+            Articles &amp; guides
+          </p>
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.6rem,3vw,3.15rem)] w-full lg:whitespace-nowrap">
+            Practical guides on Power BI, DAX, and SQL
+          </h2>
+          <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <p className="text-[15px] sm:text-base leading-relaxed text-slate-600">
               Step-by-step tutorials on dashboards, DAX measures, and SQL joins.
             </p>
-          </div>
 
-          <div
-            role="tablist"
-            aria-label="Filter articles by topic"
-            className="flex flex-nowrap sm:flex-wrap items-center gap-1 p-1 bg-[#F1F5F9] rounded-lg w-full sm:w-fit overflow-x-auto [&::-webkit-scrollbar]:hidden shrink-0"
-          >
-            {BLOG_CATEGORIES.map((item) => {
-              const active = category === item;
-              return (
-                <button
-                  key={item}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setCategory(item)}
-                  className={`px-3.5 min-h-[38px] py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    active
-                      ? 'bg-[#09124f] text-white font-semibold shadow-xs'
-                      : 'text-slate-600 hover:text-[#09124f]'
-                  }`}
-                >
-                  {item}
-                </button>
-              );
-            })}
+            <div
+              role="tablist"
+              aria-label="Filter articles by topic"
+              className="flex flex-nowrap sm:flex-wrap items-center gap-1 p-1 bg-[#F1F5F9] rounded-lg w-full sm:w-fit overflow-x-auto [&::-webkit-scrollbar]:hidden shrink-0"
+            >
+              {BLOG_CATEGORIES.map((item) => {
+                const active = category === item;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setCategory(item)}
+                    className={`px-3.5 min-h-[38px] py-1.5 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      active
+                        ? 'bg-[#09124f] text-white font-semibold shadow-xs'
+                        : 'text-slate-600 hover:text-[#09124f]'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
@@ -694,52 +699,59 @@ export default function BlogSection() {
         </div>
       </div>
 
-      {/* Article Reader Slide-Over Drawer */}
+      {/* Centered Blog Reader Modal (matching Case Studies) */}
       {activeArticle && (
         <div
-          className="fixed inset-0 z-50 flex justify-end"
+          className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="blog-drawer-title"
+          aria-labelledby="blog-modal-title"
         >
           <div
-            className="fixed inset-0 bg-[#071336]/55 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-[#071336]/65 backdrop-blur-[2px]"
             onClick={() => setActiveArticle(null)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 w-full max-w-2xl bg-white h-full overflow-y-auto shadow-2xl flex flex-col">
-            <div className="sticky top-0 z-10 bg-[#071336] px-6 sm:px-8 py-5 flex items-start justify-between gap-4">
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-[#8FD6D2] flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{activeArticle.category}</span>
-                  {activeArticle.published && (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">{activeArticle.published}</span>
-                    </>
-                  )}
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{activeArticle.readTime}</span>
-                </p>
-                <h3
-                  id="blog-drawer-title"
-                  className="font-display text-xl sm:text-2xl font-bold text-white leading-snug mt-2"
-                >
-                  {activeArticle.title}
-                </h3>
-              </div>
+          <article className="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-[#C7CFF0] flex flex-col">
+            {/* Sticky top bar inside modal */}
+            <div className="sticky top-0 z-20 bg-[#09124f]/95 backdrop-blur-sm px-4 sm:px-6 lg:px-10 py-3 border-b border-white/10 flex items-center justify-between gap-4">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6EC6C1] flex items-center gap-2 truncate">
+                <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>{activeArticle.category}</span>
+                {activeArticle.published && (
+                  <>
+                    <span className="text-white/40" aria-hidden="true">·</span>
+                    <span className="tabular-nums font-medium text-[#8FD6D2]">
+                      {activeArticle.published}
+                    </span>
+                  </>
+                )}
+                <span className="text-white/40" aria-hidden="true">·</span>
+                <span className="tabular-nums font-medium text-[#8FD6D2]">
+                  {activeArticle.readTime}
+                </span>
+              </p>
               <button
                 type="button"
                 onClick={() => setActiveArticle(null)}
                 aria-label="Close article"
-                className="w-10 h-10 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-lg text-slate-200 hover:bg-white/10 hover:text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-6 flex-1">
+            {/* Navy Hero Title Banner */}
+            <div className="bg-[#09124f] px-4 py-6 sm:px-6 sm:py-7 lg:px-10 lg:py-8 text-white">
+              <h3
+                id="blog-modal-title"
+                className="font-display text-xl sm:text-2xl lg:text-[28px] font-bold text-white leading-snug [text-wrap:balance] max-w-3xl"
+              >
+                {activeArticle.title}
+              </h3>
+            </div>
+
+            <div className="px-4 py-6 sm:px-6 sm:py-7 lg:px-10 lg:py-8 space-y-6 flex-1">
               {!activeArticle.hideDrawerCover && (
                 <div className="rounded-xl overflow-hidden border border-slate-200">
                   <FramedBlogImage
@@ -1045,16 +1057,16 @@ export default function BlogSection() {
               )}
             </div>
 
-            <div className="px-6 sm:px-8 py-4 bg-[#F8FAFC] border-t border-slate-200 flex items-center justify-end">
+            <div className="px-4 py-4 sm:px-6 lg:px-10 bg-[#F8F9FE] border-t border-slate-200 flex items-center justify-end">
               <button
                 type="button"
                 onClick={() => setActiveArticle(null)}
-                className="px-4 py-2 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors cursor-pointer"
+                className="px-5 py-2 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors cursor-pointer"
               >
                 Close Post
               </button>
             </div>
-          </aside>
+          </article>
         </div>
       )}
     </section>

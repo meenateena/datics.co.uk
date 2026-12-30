@@ -218,11 +218,11 @@ export default function CustomerFeedback() {
     >
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
         {/* Centered section header */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center mb-10 sm:mb-12">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1F8A82] mb-2">
             Testimonials
           </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.25rem)]">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.25rem)] lg:whitespace-nowrap">
             What Our Clients Say
           </h2>
         </div>

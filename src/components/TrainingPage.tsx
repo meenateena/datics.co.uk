@@ -264,7 +264,7 @@ export default function TrainingPage({
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">
               Training catalogue
             </p>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,2.9vw,3.45rem)] w-full">
+            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.35rem,2.1vw,2.1rem)] w-full lg:whitespace-nowrap">
               Focused courses for analysts, finance/operations teams, and BI leads
             </h2>
             <div className="mt-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -412,7 +412,7 @@ export default function TrainingPage({
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">
               Private team delivery
             </p>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.55rem,2.7vw,3.2rem)] w-full">
+            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.4rem,2.2vw,2.25rem)] w-full lg:whitespace-nowrap">
               Training tailored to your schema, KPIs, and month-end workflow
             </h2>
           </div>
@@ -486,7 +486,7 @@ export default function TrainingPage({
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">
               Public schedule
             </p>
-            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.6rem,3.2vw,3.75rem)] w-full">
+            <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.6rem,3.2vw,3.75rem)] w-full lg:whitespace-nowrap">
               Upcoming cohort dates
             </h2>
             <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">

@@ -21,7 +21,7 @@ export default function MeetOurTeam({ onBookConsultation }: MeetOurTeamProps) {
     <section id="consultant" className="py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
         <div className="w-full mb-8 sm:mb-10 pb-5 sm:pb-6 border-b border-[#BAC4EB]">
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,3vw,3.5rem)] w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,3vw,3.3rem)] w-full lg:whitespace-nowrap">
             Meet our Senior Power BI Consultant
           </h2>
           <p className="mt-3 text-[15px] sm:text-[16.5px] leading-relaxed text-slate-700 w-full xl:whitespace-nowrap">

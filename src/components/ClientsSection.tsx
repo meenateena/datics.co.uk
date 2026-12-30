@@ -210,7 +210,7 @@ export default function ClientsSection() {
     >
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 mb-7 sm:mb-8">
         <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#D1D8F2]">
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.4rem,2.8vw,3.15rem)]">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.4rem,2.8vw,3.15rem)] min-w-0 lg:whitespace-nowrap">
             Clients we have worked with
           </h2>
 

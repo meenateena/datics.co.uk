@@ -424,7 +424,7 @@ export default function App() {
             <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 py-12 sm:py-16">
               <div className="w-full">
                 <div className="w-full mb-8 sm:mb-10 pb-5 sm:pb-6 border-b border-slate-200">
-                  <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.5rem)] w-full">
+                  <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.5rem)] w-full lg:whitespace-nowrap">
                     Why Datics Analytics Ltd?
                   </h2>
                 </div>
@@ -464,7 +464,7 @@ export default function App() {
         <section id="services" className="py-14 sm:py-20 lg:py-24 bg-gradient-to-b from-[#EDEFFD] to-[#F5F7FE] border-b border-[#D1D8F2]">
           <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
             <div className="w-full mb-12 pb-6 border-b border-[#BAC4EB]">
-              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.5rem)] w-full">
+              <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.7rem,3vw,3.5rem)] w-full lg:whitespace-nowrap">
                 Our Data &amp; Analytics Services
               </h2>
               <p className="mt-4 text-[15px] xl:text-[16.5px] leading-relaxed text-slate-700 w-full xl:whitespace-nowrap">

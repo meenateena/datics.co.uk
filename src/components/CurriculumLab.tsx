@@ -46,7 +46,7 @@ export default function CurriculumLab() {
       <div className="w-full px-6 md:px-10 lg:px-14 xl:px-16">
         <div className="w-full mb-10 pb-6 border-b border-[#BAC4EB]">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Inside the workshop</p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.65rem,3.3vw,3.9rem)] w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.45rem,2.6vw,2.85rem)] w-full lg:whitespace-nowrap">
             Every concept is taught on real reporting problems
           </h2>
           <p className="mt-4 text-[16px] leading-relaxed text-slate-700 w-full">

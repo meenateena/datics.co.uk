@@ -798,18 +798,31 @@ export default function CaseStudiesSection({
     >
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="max-w-3xl mb-7 sm:mb-9">
+        <div className="mb-7 sm:mb-9">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#24389c] mb-2">
             Case Studies
           </p>
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900">
+          <h2 className="font-display text-2xl sm:text-3xl xl:text-4xl font-bold tracking-tight text-slate-900 lg:whitespace-nowrap">
             Real-world Power BI &amp; analytics transformations
           </h2>
-          <p className="text-sm sm:text-base text-slate-700 mt-2 leading-relaxed">
-            Anonymised case studies reflecting our delivery approach across
-            Power BI, Databricks and Microsoft Fabric. Select any card below to
-            explore the full case study.
-          </p>
+          <div className="max-w-3xl">
+            <p className="text-sm sm:text-base text-slate-700 mt-2 leading-relaxed">
+              Discover how Datics delivers real-world data and analytics solutions.
+              Our case studies use public or anonymised data to protect client
+              confidentiality.
+            </p>
+            <p className="text-sm sm:text-base text-slate-700 mt-2.5 leading-relaxed">
+              Need support with Power BI report development?{' '}
+              <button
+                type="button"
+                onClick={onDiscussProject}
+                className="font-semibold text-[#24389c] hover:text-[#09124f] underline underline-offset-2 transition-colors cursor-pointer"
+              >
+                Contact us
+              </button>
+              .
+            </p>
+          </div>
         </div>
 
         {/* Clickable Case Studies Card Grid (3 per row on desktop) */}

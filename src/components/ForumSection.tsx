@@ -192,7 +192,7 @@ export default function ForumSection() {
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2">
             Q&amp;A &amp; discussions
           </p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,2.9vw,3.45rem)] w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.08] text-[clamp(1.5rem,2.9vw,3.45rem)] w-full lg:whitespace-nowrap">
             Community forum
           </h2>
           <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

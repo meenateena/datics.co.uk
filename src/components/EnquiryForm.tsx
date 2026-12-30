@@ -595,7 +595,7 @@ export default function EnquiryForm({
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
         <div className="w-full mb-8 sm:mb-10 pb-5 sm:pb-6 border-b border-[#BAC4EB]">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#24389c] mb-2.5">Business enquiry</p>
-          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.6rem,3.3vw,3.8rem)] w-full">
+          <h2 className="font-display font-extrabold tracking-[-0.03em] text-[#09124f] leading-[1.06] text-[clamp(1.6rem,3.3vw,3.8rem)] w-full lg:whitespace-nowrap">
             Get in touch
           </h2>
         </div>
