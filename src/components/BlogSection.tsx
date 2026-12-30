@@ -1,5 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, Download, ExternalLink, RotateCcw, X } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Download,
+  ExternalLink,
+  RotateCcw,
+  X,
+} from 'lucide-react';
 
 type BlogCategory = 'All' | 'Power BI' | 'DAX' | 'SQL Server';
 
@@ -42,6 +51,17 @@ interface BlogArticle {
     ariaLabel: string;
     aspectClass?: string;
     downloadName?: string;
+  };
+  slides?: {
+    heading?: string;
+    items: {
+      src: string;
+      alt: string;
+      label: string;
+      downloadName: string;
+    }[];
+    zipSrc?: string;
+    zipDownloadName?: string;
   };
   codeLabel?: string;
   codeSnippet?: string;
@@ -139,14 +159,53 @@ const BLOG_ARTICLES: BlogArticle[] = [
     hideDrawerCover: true,
     excerpt:
       'Power BI lets you configure multi-level sorting directly within a table visual using Action buttons. Follow four quick steps to sort by order date, status and sales value.',
-    video: {
-      src: '/assets/blog/multi-column-sort-linkedin.mp4',
-      poster: '/assets/blog/multi-column-sort-poster.jpg',
-      caption: '32-second square (1080×1080) walkthrough formatted for LinkedIn.',
-      ariaLabel:
-        '32-second Power BI tutorial video: how to sort tables by multiple columns and sort orders',
-      aspectClass: 'aspect-square max-w-lg mx-auto',
-      downloadName: 'datics-power-bi-multi-column-sort-linkedin.mp4',
+    slides: {
+      items: [
+        {
+          src: '/assets/blog/slides/multi-column-sort-slide-01.png',
+          alt: 'Intro slide: How to Sort Power BI Tables by Multiple Columns and Sort Orders',
+          label: 'Intro',
+          downloadName: 'datics-power-bi-sort-slide-01-intro.png',
+        },
+        {
+          src: '/assets/blog/slides/multi-column-sort-slide-02.png',
+          alt: 'Step 1: Enable Action buttons in Format visual General tab',
+          label: 'Step 1 — Enable Action buttons',
+          downloadName: 'datics-power-bi-sort-slide-02-step-1.png',
+        },
+        {
+          src: '/assets/blog/slides/multi-column-sort-slide-03.png',
+          alt: 'Step 2: Find and click the Sort button at the top right of the table visual',
+          label: 'Step 2 — Find the Sort button',
+          downloadName: 'datics-power-bi-sort-slide-03-step-2.png',
+        },
+        {
+          src: '/assets/blog/slides/multi-column-sort-slide-04.png',
+          alt: 'Step 3: Click + Add sort field in the Sort window to add multiple columns',
+          label: 'Step 3 — Add multiple sort fields',
+          downloadName: 'datics-power-bi-sort-slide-04-step-3.png',
+        },
+        {
+          src: '/assets/blog/slides/multi-column-sort-slide-05.png',
+          alt: 'Step 4: Set sort orders for Order Date, Status, and Sales, then click Apply',
+          label: 'Step 4 — Set sort orders & Apply',
+          downloadName: 'datics-power-bi-sort-slide-05-step-4.png',
+        },
+        {
+          src: '/assets/blog/slides/multi-column-sort-slide-06.png',
+          alt: 'Result slide showing the sales table sorted by Order Date, Status, and Sales',
+          label: 'Result — Multi-level sorted table',
+          downloadName: 'datics-power-bi-sort-slide-06-result.png',
+        },
+        {
+          src: '/assets/blog/slides/multi-column-sort-slide-07.png',
+          alt: 'Outro slide: Save this Power BI tip and follow Datics',
+          label: 'Save this tip',
+          downloadName: 'datics-power-bi-sort-slide-07-outro.png',
+        },
+      ],
+      zipSrc: '/assets/blog/multi-column-sort-slides.zip',
+      zipDownloadName: 'datics-power-bi-multi-column-sort-slides.zip',
     },
     sections: [
       {
@@ -583,6 +642,222 @@ function ReorderPagesExercise() {
   );
 }
 
+function SlideCarousel({
+  slides,
+}: {
+  slides: NonNullable<BlogArticle['slides']>;
+}) {
+  const [index, setIndex] = useState(0);
+  const [downloading, setDownloading] = useState<'slide' | 'zip' | null>(null);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
+  const total = slides.items.length;
+  const current = slides.items[index];
+
+  const goPrev = () => {
+    setDownloadError(null);
+    setIndex((prev) => (prev - 1 + total) % total);
+  };
+  const goNext = () => {
+    setDownloadError(null);
+    setIndex((prev) => (prev + 1) % total);
+  };
+
+  const handleDownload = async (
+    src: string,
+    filename: string,
+    kind: 'slide' | 'zip',
+  ) => {
+    setDownloadError(null);
+    setDownloading(kind);
+    try {
+      const response = await fetch(src, { cache: 'no-store' });
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = filename;
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+    } catch {
+      setDownloadError(
+        'Download failed in preview. Try again in a moment, or right-click the slide image and choose "Save image as…".',
+      );
+    } finally {
+      setDownloading(null);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goPrev();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goNext();
+    }
+  };
+
+  if (!current) return null;
+
+  return (
+    <section
+      className="pt-6 border-t border-slate-200/80 space-y-4 focus:outline-none"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      aria-roledescription="carousel"
+      aria-label={slides.heading ?? 'Downloadable tutorial slides'}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          {slides.heading && (
+            <h4 className="font-display text-lg font-bold tracking-[-0.015em] text-[#09124f]">
+              {slides.heading}
+            </h4>
+          )}
+          <p
+            className={`${slides.heading ? 'mt-0.5 ' : ''}text-xs sm:text-sm text-slate-600`}
+          >
+            <span className="font-semibold text-[#1F8A82] tabular-nums">
+              {index + 1} / {total}
+            </span>
+            <span className="mx-1.5 text-slate-300" aria-hidden="true">
+              ·
+            </span>
+            <span>{current.label}</span>
+          </p>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={goPrev}
+            aria-label="Previous slide"
+            className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-[#09124f] hover:border-[#1F8A82] hover:bg-[#F0F9F8] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={goNext}
+            aria-label="Next slide"
+            className="w-9 h-9 rounded-lg border border-slate-200 bg-white text-[#09124f] hover:border-[#1F8A82] hover:bg-[#F0F9F8] flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div className="relative max-w-lg mx-auto">
+        <div className="aspect-square rounded-xl border border-slate-200 bg-[#071336] overflow-hidden shadow-xs">
+          <img
+            src={current.src}
+            alt={current.alt}
+            className="w-full h-full object-contain block"
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={goPrev}
+          aria-label="Previous slide"
+          className="absolute left-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#09124f]/80 hover:bg-[#09124f] text-white shadow-md backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          onClick={goNext}
+          aria-label="Next slide"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#09124f]/80 hover:bg-[#09124f] text-white shadow-md backdrop-blur-xs flex items-center justify-center transition-colors cursor-pointer"
+        >
+          <ChevronRight className="w-5 h-5" aria-hidden="true" />
+        </button>
+      </div>
+
+      <div
+        className="flex items-center justify-center gap-2"
+        role="tablist"
+        aria-label="Choose slide"
+      >
+        {slides.items.map((slide, i) => {
+          const isActive = i === index;
+          return (
+            <button
+              key={slide.src}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-label={`Slide ${i + 1}: ${slide.label}`}
+              onClick={() => setIndex(i)}
+              className={`h-2.5 rounded-full transition-all cursor-pointer ${
+                isActive
+                  ? 'w-7 bg-[#09124f]'
+                  : 'w-2.5 bg-slate-300 hover:bg-[#6EC6C1]'
+              }`}
+            />
+          );
+        })}
+      </div>
+
+      <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+        <button
+          type="button"
+          disabled={downloading !== null}
+          onClick={() =>
+            void handleDownload(current.src, current.downloadName, 'slide')
+          }
+          className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-[#09124f] hover:bg-[#142282] disabled:opacity-60 disabled:cursor-wait rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+        >
+          <Download className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>
+            {downloading === 'slide'
+              ? 'Downloading…'
+              : `Download Slide ${index + 1} (PNG)`}
+          </span>
+        </button>
+
+        {slides.zipSrc && (
+          <button
+            type="button"
+            disabled={downloading !== null}
+            onClick={() =>
+              void handleDownload(
+                slides.zipSrc!,
+                slides.zipDownloadName ?? 'slides.zip',
+                'zip',
+              )
+            }
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs sm:text-sm font-semibold text-[#09124f] bg-white border border-slate-300 hover:border-[#1F8A82] hover:bg-[#F0F9F8] disabled:opacity-60 disabled:cursor-wait rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>
+              {downloading === 'zip'
+                ? 'Preparing ZIP…'
+                : `Download All ${total} Slides (ZIP)`}
+            </span>
+          </button>
+        )}
+      </div>
+
+      {downloadError && (
+        <p
+          role="alert"
+          className="text-center text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 max-w-lg mx-auto"
+        >
+          {downloadError}
+        </p>
+      )}
+    </section>
+  );
+}
+
 export default function BlogSection() {
   const [category, setCategory] = useState<BlogCategory>('All');
   const [activeArticle, setActiveArticle] = useState<BlogArticle | null>(null);
@@ -826,6 +1101,10 @@ export default function BlogSection() {
                     )}
                   </div>
                 </figure>
+              )}
+
+              {activeArticle.slides && (
+                <SlideCarousel key={activeArticle.id} slides={activeArticle.slides} />
               )}
 
               {activeArticle.codeSnippet && (
