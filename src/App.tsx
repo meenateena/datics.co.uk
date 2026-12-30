@@ -27,7 +27,7 @@ import ClientsSection from './components/ClientsSection';
 import CustomerFeedback from './components/CustomerFeedback';
 import BlogSection from './components/BlogSection';
 import ForumSection from './components/ForumSection';
-import EnquiryForm from './components/EnquiryForm';
+import EnquiryForm, { EnquiryModal } from './components/EnquiryForm';
 import MeetOurTeam from './components/MeetOurTeam';
 import ConsultationModal from './components/ConsultationModal';
 import BookingCheckoutModal, {
@@ -128,6 +128,9 @@ export default function App() {
   const [enquiryCohortLabel, setEnquiryCohortLabel] = useState<string>('');
   const [trainingMode, setTrainingMode] = useState<'live-online' | 'on-site'>('live-online');
   const [consultationModalOpen, setConsultationModalOpen] = useState(false);
+  const [trainingEnquiryKind, setTrainingEnquiryKind] = useState<
+    'bespoke' | 'team-proposal' | 'onsite' | null
+  >(null);
 
   // Sync page state with browser hash (supports Back/Forward & direct #/training links)
   useEffect(() => {
@@ -258,12 +261,17 @@ export default function App() {
   const scrollToEnquiry = (
     courseId: string,
     mode: 'individual' | 'team',
-    cohortLabel = ''
+    cohortLabel = '',
+    kind?: 'bespoke' | 'team-proposal' | 'onsite'
   ) => {
     setActiveCourse(null);
     setEnquiryCourseId(courseId);
     setEnquiryMode(mode);
     setEnquiryCohortLabel(cohortLabel);
+    if (kind || currentPage === 'training') {
+      setTrainingEnquiryKind(kind ?? 'bespoke');
+      return;
+    }
     navigateToHome('enquire');
   };
 
@@ -304,8 +312,8 @@ export default function App() {
             onViewSyllabus={(course) => setActiveCourse(course)}
             onOpenBooking={(course, cohort) => openBooking(course, cohort ?? null)}
             onReserveCohort={handleReserveCohort}
-            onEnquire={(courseId, mode, cohortLabel) =>
-              scrollToEnquiry(courseId, mode, cohortLabel)
+            onEnquire={(courseId, mode, cohortLabel, kind) =>
+              scrollToEnquiry(courseId, mode, cohortLabel, kind)
             }
             onBackHome={() => navigateToHome()}
           />
@@ -620,6 +628,50 @@ export default function App() {
       <ConsultationModal
         isOpen={consultationModalOpen}
         onClose={() => setConsultationModalOpen(false)}
+      />
+
+      {/* In-place bespoke course / team proposal / on-site training enquiry modal */}
+      <EnquiryModal
+        isOpen={trainingEnquiryKind !== null}
+        onClose={() => setTrainingEnquiryKind(null)}
+        preselectedMode="team"
+        defaultService="Training, Consultancy & Support"
+        modalEyebrow={
+          trainingEnquiryKind === 'team-proposal'
+            ? 'Private team delivery'
+            : trainingEnquiryKind === 'onsite'
+            ? 'On-site training'
+            : 'Bespoke Power BI Training'
+        }
+        modalTitle={
+          trainingEnquiryKind === 'team-proposal'
+            ? 'Request Team Proposal'
+            : trainingEnquiryKind === 'onsite'
+            ? 'Enquire for On-Site Training'
+            : 'Get a Bespoke Quote'
+        }
+        enquiryType={
+          trainingEnquiryKind === 'team-proposal'
+            ? 'Team Training Proposal'
+            : trainingEnquiryKind === 'onsite'
+            ? 'On-Site Training Enquiry'
+            : 'Bespoke Course Quote'
+        }
+        messageLabel="Tell us about your team and goals"
+        messagePlaceholder={
+          trainingEnquiryKind === 'team-proposal'
+            ? 'Share your team size (3+ delegates), preferred delivery format (Teams, Zoom, or on-site), target dates, and topics you would like tailored...'
+            : trainingEnquiryKind === 'onsite'
+            ? 'Share your office location, number of delegates, course level, and preferred training dates...'
+            : 'Tell us about your team size, current Power BI skill level, preferred dates, and the datasets or reporting goals you would like covered...'
+        }
+        submitLabel={
+          trainingEnquiryKind === 'team-proposal'
+            ? 'Request Team Proposal'
+            : trainingEnquiryKind === 'onsite'
+            ? 'Send On-Site Enquiry'
+            : 'Request Bespoke Quote'
+        }
       />
     </div>
   );

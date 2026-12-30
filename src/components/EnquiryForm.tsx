@@ -24,6 +24,11 @@ interface EnquiryFormProps {
 interface EnquiryFormCardProps extends EnquiryFormProps {
   idPrefix?: string;
   embedded?: boolean;
+  defaultService?: string;
+  enquiryType?: string;
+  messageLabel?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
   onSaved?: (updatedList: EnquiryPayload[]) => void;
   onClose?: () => void;
 }
@@ -31,6 +36,13 @@ interface EnquiryFormCardProps extends EnquiryFormProps {
 interface EnquiryModalProps extends EnquiryFormProps {
   isOpen: boolean;
   onClose: () => void;
+  modalEyebrow?: string;
+  modalTitle?: string;
+  defaultService?: string;
+  enquiryType?: string;
+  messageLabel?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
 }
 
 const STORAGE_KEY = 'datics_business_enquiries_v1';
@@ -85,6 +97,11 @@ export function EnquiryFormCard({
   preselectedMode,
   idPrefix = 'enq',
   embedded = false,
+  defaultService,
+  enquiryType = 'Business Enquiry',
+  messageLabel = 'How can we help?',
+  messagePlaceholder = 'Tell us about your project, data sources, goals, or current reporting challenges...',
+  submitLabel,
   onSaved,
   onClose,
 }: EnquiryFormCardProps) {
@@ -93,7 +110,7 @@ export function EnquiryFormCard({
   const [phone, setPhone] = useState('');
   const [company, setCompany] = useState('');
   const [service, setService] = useState<string>(
-    preselectedMode === 'team' ? 'Training, Consultancy & Support' : BUSINESS_SERVICES[0]
+    defaultService || (preselectedMode === 'team' ? 'Training, Consultancy & Support' : BUSINESS_SERVICES[0])
   );
   const [timeline, setTimeline] = useState<string>(TIMELINE_OPTIONS[0]);
   const [message, setMessage] = useState('');
@@ -107,10 +124,12 @@ export function EnquiryFormCard({
   const formspreeEndpoint = getFormspreeEndpoint();
 
   useEffect(() => {
-    if (preselectedMode === 'team') {
+    if (defaultService) {
+      setService(defaultService);
+    } else if (preselectedMode === 'team') {
       setService('Training, Consultancy & Support');
     }
-  }, [preselectedMode]);
+  }, [defaultService, preselectedMode]);
 
   const validate = () => {
     const next: Record<string, string> = {};
@@ -180,10 +199,10 @@ export function EnquiryFormCard({
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `[${record.reference}] Business Enquiry — ${record.service}`,
+          _subject: `[${record.reference}] ${enquiryType} — ${record.service}`,
           _replyto: record.email,
           reference: record.reference,
-          enquiryType: 'Business Enquiry',
+          enquiryType,
           service: record.service,
           fullName: record.fullName,
           email: record.email,
@@ -451,7 +470,7 @@ export function EnquiryFormCard({
 
           <div>
             <label htmlFor={`${idPrefix}-message`} className="block text-sm font-medium text-slate-700 mb-1.5">
-              How can we help? <span className="text-rose-600">*</span>
+              {messageLabel} <span className="text-rose-600">*</span>
             </label>
             <textarea
               id={`${idPrefix}-message`}
@@ -462,7 +481,7 @@ export function EnquiryFormCard({
                 setMessage(e.target.value);
                 if (errors.message) setErrors((prev) => ({ ...prev, message: '' }));
               }}
-              placeholder="Tell us about your project, data sources, goals, or current reporting challenges..."
+              placeholder={messagePlaceholder}
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? `${idPrefix}-message-error` : undefined}
               className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg text-slate-900 placeholder:text-slate-500 resize-y ${
@@ -508,7 +527,7 @@ export function EnquiryFormCard({
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[46px] py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] disabled:opacity-70 disabled:cursor-not-allowed transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
             >
               {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />}
-              <span>{isSubmitting ? 'Submitting…' : 'Submit'}</span>
+              <span>{isSubmitting ? 'Submitting…' : submitLabel || 'Submit'}</span>
             </button>
           </div>
         </form>
@@ -521,14 +540,26 @@ export function EnquiryModal({
   isOpen,
   onClose,
   preselectedMode,
+  modalEyebrow = 'Business enquiry',
+  modalTitle = 'Get in touch',
+  defaultService,
+  enquiryType,
+  messageLabel,
+  messagePlaceholder,
+  submitLabel,
 }: EnquiryModalProps) {
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -552,20 +583,20 @@ export function EnquiryModal({
         <div className="bg-[#09124f] text-white px-5 sm:px-8 py-5 flex items-start justify-between gap-4 shrink-0">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-200">
-              Business enquiry
+              {modalEyebrow}
             </p>
             <h2
               id="enquiry-modal-title"
               className="font-display text-xl sm:text-2xl font-bold text-white tracking-tight mt-1"
             >
-              Get in touch
+              {modalTitle}
             </h2>
           </div>
 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close business enquiry form"
+            aria-label="Close enquiry form"
             className="inline-flex items-center justify-center w-9 h-9 rounded-lg text-indigo-100 hover:text-white hover:bg-white/10 transition-colors shrink-0 cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -577,6 +608,11 @@ export function EnquiryModal({
             idPrefix="enq-modal"
             embedded
             preselectedMode={preselectedMode}
+            defaultService={defaultService}
+            enquiryType={enquiryType}
+            messageLabel={messageLabel}
+            messagePlaceholder={messagePlaceholder}
+            submitLabel={submitLabel}
             onClose={onClose}
           />
         </div>

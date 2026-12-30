@@ -726,116 +726,130 @@ export default function BookingCheckoutModal({
             <form onSubmit={handleContinueToPayment} noValidate className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div className="lg:col-span-7 space-y-5">
                 <div className="space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <p className="text-sm font-medium text-slate-800">Training date</p>
-                    <div
-                      className="inline-flex p-1 bg-slate-100 border border-slate-200 rounded-lg w-fit"
-                      role="radiogroup"
-                      aria-label="Choose how to select your training date"
-                    >
-                      <button
-                        type="button"
-                        role="radio"
-                        aria-checked={dateMode === 'cohort'}
-                        onClick={() => {
-                          setDateMode('cohort');
-                          if (errors.customDate) setErrors((prev) => ({ ...prev, customDate: '' }));
-                        }}
-                        className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                          dateMode === 'cohort'
-                            ? 'bg-[#09124f] text-white font-semibold shadow-xs'
-                            : 'text-slate-700 hover:text-[#09124f]'
-                        }`}
-                      >
-                        Cohort date
-                      </button>
-                      <button
-                        type="button"
-                        role="radio"
-                        aria-checked={dateMode === 'calendar'}
-                        onClick={() => {
-                          setDateMode('calendar');
-                        }}
-                        className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
-                          dateMode === 'calendar'
-                            ? 'bg-[#09124f] text-white font-semibold shadow-xs'
-                            : 'text-slate-700 hover:text-[#09124f]'
-                        }`}
-                      >
-                        Pick from calendar
-                      </button>
-                    </div>
-                  </div>
-
-                  {dateMode === 'cohort' ? (
+                  {initialCohort && initialCohort.courseId === course.id ? (
                     <div>
-                      <label htmlFor="bk-cohort" className="sr-only">
-                        Select cohort date
-                      </label>
-                      <select
-                        id="bk-cohort"
-                        value={selectedCohortId}
-                        onChange={(e) => {
-                          const nextId = e.target.value;
-                          setSelectedCohortId(nextId);
-                          const found = courseCohorts.find((c) => c.id === nextId);
-                          if (found) {
-                            setDeliveryFormat(
-                              found.format === 'Live Online (Zoom)'
-                                ? 'Live Online Training (Zoom)'
-                                : 'Live Online Training (Microsoft Teams)'
-                            );
-                            setDelegates((d) => Math.min(d, Math.max(1, found.seatsLeft)));
-                          }
-                        }}
-                        className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900"
-                      >
-                        {courseCohorts.map((c) => (
-                          <option key={c.id} value={c.id}>
-                            {c.dateRange} · {c.format} ({c.seatsLeft} seats left)
-                          </option>
-                        ))}
-                        <option value="flexible">Flexible / Next available date (we will confirm)</option>
-                      </select>
+                      <p className="text-sm font-medium text-slate-800 mb-1.5">Training date</p>
+                      <div className="w-full px-3.5 py-2.5 text-sm bg-[#F4F6FE] border border-[#C8D0F0] rounded-lg text-[#09124f] flex items-center gap-2.5">
+                        <CalendarDays className="w-4 h-4 text-[#24389c] shrink-0" aria-hidden="true" />
+                        <span className="font-semibold">{initialCohort.dateRange}</span>
+                        <span aria-hidden="true" className="text-slate-400">·</span>
+                        <span className="text-slate-700">{initialCohort.format}</span>
+                      </div>
                     </div>
                   ) : (
-                    <div>
-                      <label htmlFor="bk-custom-date" className="sr-only">
-                        Pick a preferred start date from calendar
-                      </label>
-                      <input
-                        id="bk-custom-date"
-                        type="date"
-                        required
-                        min={todayIso}
-                        value={customDate}
-                        onChange={(e) => {
-                          setCustomDate(e.target.value);
-                          if (errors.customDate) setErrors((prev) => ({ ...prev, customDate: '' }));
-                        }}
-                        aria-invalid={Boolean(errors.customDate)}
-                        aria-describedby={errors.customDate ? 'bk-custom-date-error' : 'bk-custom-date-hint'}
-                        className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg text-slate-900 ${
-                          errors.customDate ? 'border-rose-600' : 'border-slate-300'
-                        }`}
-                      />
-                      {errors.customDate ? (
-                        <p
-                          id="bk-custom-date-error"
-                          role="alert"
-                          className="flex items-center gap-1.5 text-xs font-medium text-rose-700 mt-1.5"
+                    <>
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <p className="text-sm font-medium text-slate-800">Training date</p>
+                        <div
+                          className="inline-flex p-1 bg-slate-100 border border-slate-200 rounded-lg w-fit"
+                          role="radiogroup"
+                          aria-label="Choose how to select your training date"
                         >
-                          <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          <span>{errors.customDate}</span>
-                        </p>
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={dateMode === 'cohort'}
+                            onClick={() => {
+                              setDateMode('cohort');
+                              if (errors.customDate) setErrors((prev) => ({ ...prev, customDate: '' }));
+                            }}
+                            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                              dateMode === 'cohort'
+                                ? 'bg-[#09124f] text-white font-semibold shadow-xs'
+                                : 'text-slate-700 hover:text-[#09124f]'
+                            }`}
+                          >
+                            Cohort date
+                          </button>
+                          <button
+                            type="button"
+                            role="radio"
+                            aria-checked={dateMode === 'calendar'}
+                            onClick={() => {
+                              setDateMode('calendar');
+                            }}
+                            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                              dateMode === 'calendar'
+                                ? 'bg-[#09124f] text-white font-semibold shadow-xs'
+                                : 'text-slate-700 hover:text-[#09124f]'
+                            }`}
+                          >
+                            Pick from calendar
+                          </button>
+                        </div>
+                      </div>
+
+                      {dateMode === 'cohort' ? (
+                        <div>
+                          <label htmlFor="bk-cohort" className="sr-only">
+                            Select cohort date
+                          </label>
+                          <select
+                            id="bk-cohort"
+                            value={selectedCohortId}
+                            onChange={(e) => {
+                              const nextId = e.target.value;
+                              setSelectedCohortId(nextId);
+                              const found = courseCohorts.find((c) => c.id === nextId);
+                              if (found) {
+                                setDeliveryFormat(
+                                  found.format === 'Live Online (Zoom)'
+                                    ? 'Live Online Training (Zoom)'
+                                    : 'Live Online Training (Microsoft Teams)'
+                                );
+                                setDelegates((d) => Math.min(d, Math.max(1, found.seatsLeft)));
+                              }
+                            }}
+                            className="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900"
+                          >
+                            {courseCohorts.map((c) => (
+                              <option key={c.id} value={c.id}>
+                                {c.dateRange} · {c.format} ({c.seatsLeft} seats left)
+                              </option>
+                            ))}
+                            <option value="flexible">Flexible / Next available date (we will confirm)</option>
+                          </select>
+                        </div>
                       ) : (
-                        <p id="bk-custom-date-hint" className="text-xs text-slate-600 mt-1.5">
-                          {formattedCustomDate
-                            ? `Requested start date: ${formattedCustomDate} (${course.duration} · subject to trainer availability confirmation).`
-                            : `Choose your preferred start date for this ${course.duration.toLowerCase()} course. We will confirm trainer availability within 1 business day.`}
-                        </p>
+                        <div>
+                          <label htmlFor="bk-custom-date" className="sr-only">
+                            Pick a preferred start date from calendar
+                          </label>
+                          <input
+                            id="bk-custom-date"
+                            type="date"
+                            required
+                            min={todayIso}
+                            value={customDate}
+                            onChange={(e) => {
+                              setCustomDate(e.target.value);
+                              if (errors.customDate) setErrors((prev) => ({ ...prev, customDate: '' }));
+                            }}
+                            aria-invalid={Boolean(errors.customDate)}
+                            aria-describedby={errors.customDate ? 'bk-custom-date-error' : 'bk-custom-date-hint'}
+                            className={`w-full px-3.5 py-2.5 text-sm bg-white border rounded-lg text-slate-900 ${
+                              errors.customDate ? 'border-rose-600' : 'border-slate-300'
+                            }`}
+                          />
+                          {errors.customDate ? (
+                            <p
+                              id="bk-custom-date-error"
+                              role="alert"
+                              className="flex items-center gap-1.5 text-xs font-medium text-rose-700 mt-1.5"
+                            >
+                              <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              <span>{errors.customDate}</span>
+                            </p>
+                          ) : (
+                            <p id="bk-custom-date-hint" className="text-xs text-slate-600 mt-1.5">
+                              {formattedCustomDate
+                                ? `Requested start date: ${formattedCustomDate} (${course.duration} · subject to trainer availability confirmation).`
+                                : `Choose your preferred start date for this ${course.duration.toLowerCase()} course. We will confirm trainer availability within 1 business day.`}
+                            </p>
+                          )}
+                        </div>
                       )}
-                    </div>
+                    </>
                   )}
                 </div>
 

@@ -34,7 +34,12 @@ interface TrainingPageProps {
   onViewSyllabus: (course: Course) => void;
   onOpenBooking: (course: Course, cohort?: CohortDate | null) => void;
   onReserveCohort: (cohort: CohortDate) => void;
-  onEnquire: (courseId: string, mode: 'individual' | 'team', cohortLabel?: string) => void;
+  onEnquire: (
+    courseId: string,
+    mode: 'individual' | 'team',
+    cohortLabel?: string,
+    kind?: 'bespoke' | 'team-proposal' | 'onsite'
+  ) => void;
   onBackHome: () => void;
 }
 
@@ -153,20 +158,16 @@ export default function TrainingPage({
               </div>
 
               <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 sm:gap-6">
-                <button
-                  type="button"
-                  onClick={() =>
-                    onEnquire(COURSES[0].id, trainingMode === 'on-site' ? 'team' : 'individual')
-                  }
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[46px] py-3 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
-                >
-                  <span>
-                    {trainingMode === 'on-site'
-                      ? 'Enquire for On-Site'
-                      : 'Enquire for Live Online'}
-                  </span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
+                {trainingMode === 'on-site' && (
+                  <button
+                    type="button"
+                    onClick={() => onEnquire(COURSES[0].id, 'team', undefined, 'onsite')}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[46px] py-3 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+                  >
+                    <span>Enquire for On-Site</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() =>
@@ -388,7 +389,7 @@ export default function TrainingPage({
                           if (course.priceGbp > 0 && course.track !== 'team') {
                             onOpenBooking(course, null);
                           } else {
-                            onEnquire(course.id, 'team');
+                            onEnquire(course.id, 'team', undefined, 'bespoke');
                           }
                         }}
                         className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
@@ -464,7 +465,7 @@ export default function TrainingPage({
               <div className="mt-8">
                 <button
                   type="button"
-                  onClick={() => onEnquire('pbi-bespoke', 'team')}
+                  onClick={() => onEnquire('pbi-bespoke', 'team', undefined, 'team-proposal')}
                   className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
                 >
                   <span>Request Team Proposal</span>
@@ -548,7 +549,7 @@ export default function TrainingPage({
                   <div className="flex items-center justify-between text-xs text-slate-600 pt-2 border-t border-slate-100">
                     <span>{cohort.format}</span>
                     <span className="font-mono tabular-nums font-medium">
-                      {cohort.seatsLeft} / 10 seats left
+                      {cohort.seatsLeft} seats left
                     </span>
                   </div>
                   <button
@@ -596,7 +597,7 @@ export default function TrainingPage({
                         </td>
                         <td className="py-4 px-4 text-slate-600 whitespace-nowrap">{cohort.format}</td>
                         <td className="py-4 px-4 font-mono text-right tabular-nums text-slate-600 whitespace-nowrap">
-                          {cohort.seatsLeft} / 10
+                          {cohort.seatsLeft}
                         </td>
                         <td className="py-4 px-4 font-mono font-semibold text-right tabular-nums text-[#09124f] whitespace-nowrap">
                           £{cohort.priceGbp.toLocaleString('en-GB')}
