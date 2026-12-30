@@ -8,6 +8,44 @@ export function getFormspreeEndpoint(): string {
   return DEFAULT_FORMSPREE_ENDPOINT;
 }
 
+export const DEFAULT_STRIPE_TEST_LINK = 'https://buy.stripe.com/test_cNi3cv5vW6DqcFb71W0VO01';
+
+const STRIPE_ENV_BY_COURSE_ID: Record<string, string | undefined> = {
+  'pbi-beginner': import.meta.env.VITE_STRIPE_CHECKOUT_URL_BEGINNER as string | undefined,
+  'pbi-intermediate': import.meta.env.VITE_STRIPE_CHECKOUT_URL_INTERMEDIATE as string | undefined,
+  'pbi-advanced': import.meta.env.VITE_STRIPE_CHECKOUT_URL_ADVANCED as string | undefined,
+};
+
+function isValidStripeUrl(url: string | undefined): url is string {
+  if (!url) return false;
+  const trimmed = url.trim();
+  return (
+    trimmed.startsWith('https://buy.stripe.com/') ||
+    trimmed.startsWith('https://checkout.stripe.com/')
+  );
+}
+
+/**
+ * Resolves the Stripe Payment Link for a specific course.
+ * Priority: course-specific env var -> course.stripeCheckoutUrl -> global VITE_STRIPE_CHECKOUT_URL -> default test link.
+ */
+export function getStripeCheckoutUrl(course?: Course | null): string {
+  if (course) {
+    const courseEnv = STRIPE_ENV_BY_COURSE_ID[course.id];
+    if (isValidStripeUrl(courseEnv)) {
+      return courseEnv.trim();
+    }
+    if (isValidStripeUrl(course.stripeCheckoutUrl)) {
+      return course.stripeCheckoutUrl.trim();
+    }
+  }
+  const globalEnv = import.meta.env.VITE_STRIPE_CHECKOUT_URL as string | undefined;
+  if (isValidStripeUrl(globalEnv)) {
+    return globalEnv.trim();
+  }
+  return DEFAULT_STRIPE_TEST_LINK;
+}
+
 export type TrackCategory = 'all' | 'power-bi' | 'sql' | 'team';
 
 export interface SyllabusDay {
@@ -36,6 +74,7 @@ export interface Course {
   featured?: boolean;
   image?: string;
   imageAlt?: string;
+  stripeCheckoutUrl?: string;
   syllabus: SyllabusDay[];
 }
 
@@ -105,6 +144,7 @@ export const COURSES: Course[] = [
     deliverySummary: 'On-Site & Live Online',
     priceGbp: 750,
     priceUnit: 'per delegate ex. VAT',
+    stripeCheckoutUrl: 'https://buy.stripe.com/test_cNi3cv5vW6DqcFb71W0VO01',
     summary:
       'Start from scratch in Power BI Desktop. Learn how to connect spreadsheets, clean messy columns in Power Query, build clear interactive charts, and publish your first dashboard with confidence.',
     outcomes: [
@@ -147,6 +187,7 @@ export const COURSES: Course[] = [
     deliverySummary: 'On-Site & Live Online',
     priceGbp: 995,
     priceUnit: 'per delegate ex. VAT',
+    stripeCheckoutUrl: 'https://buy.stripe.com/test_8x2bJ1aQg6Dqax39a40VO02',
     summary:
       'Move beyond basic reports into robust star-schema data modelling, reusable Power Query logic, time-intelligence DAX measures, and executive drill-through dashboards.',
     outcomes: [
@@ -199,6 +240,7 @@ export const COURSES: Course[] = [
     deliverySummary: 'On-Site & Live Online',
     priceGbp: 1195,
     priceUnit: 'per delegate ex. VAT',
+    stripeCheckoutUrl: 'https://buy.stripe.com/test_aFafZh3nO7Hu48F2LG0VO00',
     summary:
       'Tackle enterprise semantic models with deep evaluation-context DAX, calculation groups, Performance Analyzer and DAX Studio tuning, dynamic security, and deployment governance.',
     outcomes: [
