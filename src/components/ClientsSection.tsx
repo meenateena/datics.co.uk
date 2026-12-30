@@ -76,13 +76,6 @@ const CLIENTS: ClientItem[] = [
     logoClassName: 'h-auto max-h-[40px] w-full max-w-[220px]',
   },
   {
-    name: 'Sopra Steria',
-    fullName: 'Sopra Steria',
-    sector: 'Consulting & Digital Services',
-    logoSrc: '/assets/logos/sopra-steria.svg',
-    logoClassName: 'h-auto max-h-[36px] w-full max-w-[210px]',
-  },
-  {
     name: 'The Rank Group',
     fullName: 'The Rank Group Plc',
     sector: 'Gaming & Entertainment',

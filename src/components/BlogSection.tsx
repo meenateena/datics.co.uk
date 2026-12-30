@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ArrowRight, BookOpen, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, BookOpen, ExternalLink, RotateCcw, X } from 'lucide-react';
 
 type BlogCategory = 'All' | 'Power BI' | 'DAX' | 'SQL Server';
 
@@ -8,33 +8,196 @@ interface BlogSectionBlock {
   body: string;
 }
 
+interface TutorialStep {
+  number: number;
+  title?: string;
+  body: string;
+  path?: string[];
+  note?: string;
+  image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
+  imageNarrow?: boolean;
+  table?: {
+    headers: string[];
+    rows: string[][];
+  };
+}
+
 interface BlogArticle {
   id: string;
   title: string;
   category: Exclude<BlogCategory, 'All'>;
   readTime: string;
-  published: string;
-  author: string;
+  published?: string;
   coverImage: string;
   coverAlt: string;
   coverBg?: 'white' | 'dark';
+  hideDrawerCover?: boolean;
   excerpt: string;
+  video?: {
+    src: string;
+    poster: string;
+    caption: string;
+    ariaLabel: string;
+  };
   codeLabel?: string;
   codeSnippet?: string;
   sections: BlogSectionBlock[];
   steps?: string[];
+  tutorialHeading?: string;
+  tutorialIntro?: string;
+  tutorialSteps?: TutorialStep[];
+  actionCards?: {
+    title: string;
+    body: string;
+  }[];
+  interactiveDemo?: 'reorder-pages';
+  afterSections?: BlogSectionBlock[];
+  exampleBox?: {
+    title: string;
+    items: {
+      label: string;
+      text: string;
+    }[];
+  };
+  closingNote?: string;
+  tip?: {
+    label: string;
+    body: string;
+  };
+  source?: {
+    label: string;
+    url: string;
+    note: string;
+  };
+  callout?: {
+    title: string;
+    body: string;
+  };
 }
 
 const BLOG_CATEGORIES: BlogCategory[] = ['All', 'Power BI', 'DAX', 'SQL Server'];
 
 const BLOG_ARTICLES: BlogArticle[] = [
   {
+    id: 'reorder-report-pages-power-bi',
+    title: 'Reorder report pages without dragging',
+    category: 'Power BI',
+    readTime: '1 min read',
+    published: 'Dec 2026',
+    coverImage: '/assets/blog/reorder-pages-poster.jpg',
+    coverAlt: 'Power BI Desktop report showing Summary, Sales Report, and Orders Report page tabs',
+    coverBg: 'white',
+    hideDrawerCover: true,
+    excerpt:
+      'Use the new Move to menu in Power BI to reorder report page tabs in a few clicks.',
+    sections: [
+      {
+        body: 'The December 2026 Power BI update adds a Move to menu so you can reorder report pages without dragging tabs across the bar.',
+      },
+    ],
+    video: {
+      src: '/assets/blog/reorder-pages-demo.mp4',
+      poster: '/assets/blog/reorder-pages-poster.jpg',
+      caption: '28-second Power BI Desktop demo of the Move to menu.',
+      ariaLabel:
+        '28-second Power BI Desktop recording: use the Move to menu to reorder the Orders Report tab',
+    },
+    tutorialHeading: 'How to reorder pages',
+    tutorialSteps: [
+      {
+        number: 1,
+        body: 'Right-click the report page tab you want to move.',
+      },
+      {
+        number: 2,
+        body: 'Open the Move to submenu.',
+      },
+      {
+        number: 3,
+        body: 'Select Move left, Move right, Move to front, or Move to end, then save.',
+      },
+    ],
+    interactiveDemo: 'reorder-pages',
+    source: {
+      label: 'Microsoft Power BI December 2026 Feature Summary',
+      url: 'https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-december-2026-feature-summary/5452242',
+      note: 'Independent tutorial with a Power BI Desktop screen recording.',
+    },
+  },
+  {
+    id: 'multi-column-sorting-power-bi',
+    title: 'How to Sort Power BI Tables by Multiple Columns and Sort Orders',
+    category: 'Power BI',
+    readTime: '2 min read',
+    coverImage: '/assets/blog/multi-column-sort-4.webp',
+    coverAlt: 'Power BI Sort window configured with Order Date descending, Status ascending, and Sales descending',
+    coverBg: 'white',
+    hideDrawerCover: true,
+    excerpt:
+      'Power BI lets you configure multi-level sorting directly within a table visual using Action buttons. Follow four quick steps to sort by order date, status and sales value.',
+    sections: [
+      {
+        body: 'Power BI lets you configure multi-level sorting directly within a table visual using Action buttons. In this tutorial, we sort a sample sales table by order date, status and sales value.',
+      },
+    ],
+    tutorialSteps: [
+      {
+        number: 1,
+        title: 'Enable Action buttons',
+        body: 'Select the table visual in your Power BI report, then open the Format visual pane.',
+        path: ['Format visual', 'General', 'Action buttons', 'On'],
+        note: 'Under the General tab, locate Action buttons and switch the setting to On.',
+        image: '/assets/blog/multi-column-sort-1.webp',
+        imageAlt: 'Power BI Format visual General tab, with Action buttons switched On',
+        imageCaption: 'Open General and enable Action buttons.',
+        imageNarrow: true,
+      },
+      {
+        number: 2,
+        title: 'Find the Sort button',
+        body: 'Once Action buttons are enabled, Sort and Filter appear in the top-right corner of the table visual. Select Sort to open its configuration window.',
+        image: '/assets/blog/multi-column-sort-2.webp',
+        imageAlt: 'Sample sales table with Sort and Filter buttons in its top-right corner',
+        imageCaption: 'The Sort and Filter buttons appear at the top right of the table.',
+      },
+      {
+        number: 3,
+        title: 'Add multiple sort fields',
+        body: 'In the Sort window, select + Add sort field. Choose a column and set its sort order using the ascending or descending arrow. Repeat for each additional column.',
+        image: '/assets/blog/multi-column-sort-3.webp',
+        imageAlt: 'Power BI Sort window with Add sort field at the top right and no configured sort fields',
+        imageCaption: 'Choose + Add sort field to start configuring your sort levels.',
+      },
+      {
+        number: 4,
+        title: 'Set the sort order and apply',
+        body: 'For this example, configure the following three fields in order:',
+        table: {
+          headers: ['Level', 'Column', 'Sort order'],
+          rows: [
+            ['1', 'Order Date', '↓ Descending'],
+            ['2', 'Status', '↑ Ascending'],
+            ['3', 'Sales (£)', '↓ Descending'],
+          ],
+        },
+        image: '/assets/blog/multi-column-sort-4.webp',
+        imageAlt: 'Sort window configured with Order Date descending, Status ascending and Sales descending, with the Apply button visible',
+        imageCaption: 'All three sorting fields configured. Select Apply to update the table.',
+      },
+    ],
+    callout: {
+      title: 'What happens when you click Apply?',
+      body: 'The most recent order dates appear first. Within each date, records are sorted by status in alphabetical order. Where both the date and status match, the highest sales values appear first.',
+    },
+  },
+  {
     id: 'spc-chart',
     title: 'Build Statistical Process Control Chart (SPC) in Power BI',
     category: 'DAX',
     readTime: '2 min read',
     published: 'Jan 15, 2022',
-    author: 'Teena Meena',
     coverImage: '/assets/blog/spc-chart.png',
     coverAlt: 'Statistical Process Control chart showing Upper Control Limit, Average Output, and Lower Control Limit',
     coverBg: 'white',
@@ -94,7 +257,6 @@ UCL = [Average] + ( 'Control Limit'[Control Limit Value] * [RollAvg] )`,
     category: 'SQL Server',
     readTime: '1 min read',
     published: 'Oct 21, 2021',
-    author: 'Teena Meena',
     coverImage: '/assets/blog/joins-in-sql.png',
     coverAlt: 'SQL joins diagram illustrating Left, Right, Inner, and Full Outer joins',
     coverBg: 'white',
@@ -137,7 +299,6 @@ UCL = [Average] + ( 'Control Limit'[Control Limit Value] * [RollAvg] )`,
     category: 'Power BI',
     readTime: '2 min read',
     published: 'Jun 22, 2021',
-    author: 'Teena Meena',
     coverImage: '/assets/blog/period-comparison-kpi.png',
     coverAlt: 'Power BI Period slicer driving a dynamic Current vs Previous Period KPI card',
     coverBg: 'white',
@@ -163,40 +324,11 @@ UCL = [Average] + ( 'Control Limit'[Control Limit Value] * [RollAvg] )`,
     ],
   },
   {
-    id: 'intro-to-power-bi',
-    title: 'Introduction to Power BI',
-    category: 'Power BI',
-    readTime: '1 min read',
-    published: 'Mar 17, 2021',
-    author: 'Teena Meena',
-    coverImage: '/assets/blog/intro-to-power-bi.png',
-    coverAlt: 'Example Power BI dashboard showing KPI cards, pie chart, bar charts, map, and treemap',
-    coverBg: 'white',
-    excerpt:
-      'Power BI is a cloud-based business analytics service that gives you a complete view of your most critical business data—from importing CSV files to sharing dashboards.',
-    sections: [
-      {
-        heading: 'What Power BI can be used for',
-        body: 'Power BI is a cloud-based business analytics service that gives you a complete view of your most critical business data across desktop, web, and mobile devices.',
-      },
-    ],
-    steps: [
-      'Quickly create reports using Power BI Desktop or the web portal.',
-      'Import data from local files, on-premises databases, and SaaS providers.',
-      'Combine multiple data sources into a single interactive report.',
-      'Create dashboards on the portal from report items and share them with colleagues.',
-      'View reports and dashboards with the Power BI mobile app on iOS and Android.',
-      'Gain insights directly using Power BI Q&A.',
-      'Starter workflow: Get Data → Import a text/CSV file → Load Data → Build a quick visualisation.',
-    ],
-  },
-  {
     id: 'day-hour-heatmap',
     title: 'Power BI Day/Hour Heatmap – Table Heatmap Visual',
     category: 'Power BI',
     readTime: '3 min read',
     published: 'Feb 17, 2021',
-    author: 'Teena Meena',
     coverImage: '/assets/blog/day-hour-heatmap.png',
     coverAlt: 'Power BI Day/Hour Heatmap visual showing customer volume by weekday and hour',
     coverBg: 'dark',
@@ -236,28 +368,18 @@ function FramedBlogImage({
   src: string;
   alt: string;
   bg?: 'white' | 'dark';
-  size?: 'lead' | 'card' | 'drawer';
+  size?: 'card' | 'drawer';
 }) {
-  const outerPadding =
-    size === 'lead'
-      ? 'p-5 sm:p-7 lg:p-8'
-      : size === 'drawer'
-        ? 'p-4 sm:p-5'
-        : 'p-4 sm:p-5';
-  const heightClass =
-    size === 'lead'
-      ? 'aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[320px]'
-      : size === 'drawer'
-        ? 'min-h-[200px]'
-        : 'aspect-[16/10]';
+  const outerPadding = size === 'drawer' ? 'p-4 sm:p-5' : 'p-2.5 sm:p-3';
+  const heightClass = size === 'drawer' ? 'min-h-[200px]' : 'aspect-[16/9]';
 
   return (
     <div
       className={`bg-[#F8FAFC] flex items-center justify-center ${outerPadding} ${heightClass}`}
     >
       <div
-        className={`w-full h-full flex items-center justify-center rounded-xl overflow-hidden border border-slate-200/80 shadow-[0_6px_18px_-10px_rgba(9,18,79,0.16)] ${
-          bg === 'dark' ? 'bg-black p-2' : 'bg-white p-2.5 sm:p-3'
+        className={`w-full h-full flex items-center justify-center rounded-lg overflow-hidden border border-slate-200/80 shadow-[0_4px_14px_-8px_rgba(9,18,79,0.14)] ${
+          bg === 'dark' ? 'bg-black p-1.5' : 'bg-white p-2'
         }`}
       >
         <img
@@ -270,6 +392,183 @@ function FramedBlogImage({
         />
       </div>
     </div>
+  );
+}
+
+const INITIAL_DEMO_PAGES = ['Summary', 'Sales Report', 'Orders Report'];
+
+function ReorderPagesExercise() {
+  const [pages, setPages] = useState<string[]>(INITIAL_DEMO_PAGES);
+  const [active, setActive] = useState<string>('Orders Report');
+  const [feedback, setFeedback] = useState<string>(
+    'Select a page to start. Orders Report is selected for you.',
+  );
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  const activeIndex = pages.indexOf(active);
+  const isChallengeDone =
+    pages[0] === 'Orders Report' && pages[pages.length - 1] === 'Sales Report';
+
+  const handleSelect = (name: string) => {
+    setActive(name);
+    setFeedback(`${name} selected. Choose a movement action.`);
+    tabRefs.current[name]?.focus();
+  };
+
+  const handleMove = (
+    action: 'left' | 'right' | 'front' | 'end',
+    buttonEl: HTMLButtonElement,
+  ) => {
+    const start = pages.indexOf(active);
+    let destination = start;
+    if (action === 'left') destination = Math.max(0, start - 1);
+    if (action === 'right') destination = Math.min(pages.length - 1, start + 1);
+    if (action === 'front') destination = 0;
+    if (action === 'end') destination = pages.length - 1;
+    if (start === destination) return;
+
+    const nextPages = [...pages];
+    nextPages.splice(start, 1);
+    nextPages.splice(destination, 0, active);
+    setPages(nextPages);
+
+    const done =
+      nextPages[0] === 'Orders Report' &&
+      nextPages[nextPages.length - 1] === 'Sales Report';
+    setFeedback(
+      `${active} moved to position ${destination + 1}.${
+        done
+          ? ' Challenge complete! Orders Report is first and Sales Report is last.'
+          : ''
+      }`,
+    );
+
+    requestAnimationFrame(() => {
+      if (buttonEl.disabled) {
+        tabRefs.current[active]?.focus();
+      }
+    });
+  };
+
+  const handleReset = () => {
+    setPages(INITIAL_DEMO_PAGES);
+    setActive('Orders Report');
+    setFeedback('Pages reset. Orders Report is selected.');
+  };
+
+  return (
+    <section className="pt-6 border-t border-slate-200/80 space-y-3">
+      <div>
+        <h4 className="font-display text-lg font-bold tracking-[-0.015em] text-[#09124f]">
+          Try it yourself
+        </h4>
+        <p className="mt-1.5 text-[15px] leading-[1.65] text-slate-700">
+          Practise with a sample report. Select any page, then choose a movement
+          action. Your challenge: put{' '}
+          <strong className="font-semibold text-[#09124f]">Orders Report</strong>{' '}
+          first and{' '}
+          <strong className="font-semibold text-[#09124f]">Sales Report</strong>{' '}
+          last.
+        </p>
+      </div>
+
+      <div className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 sm:p-5 space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-xs font-bold uppercase tracking-[0.12em] text-[#1F8A82]">
+            Interactive training exercise
+          </span>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:border-slate-300 hover:text-[#09124f] transition-colors cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Reset pages</span>
+          </button>
+        </div>
+
+        <div className="rounded-lg border border-slate-200 bg-white p-2 overflow-x-auto">
+          <div className="flex items-center gap-1.5 min-w-max" aria-label="Report pages">
+            {pages.map((name) => {
+              const isSelected = name === active;
+              return (
+                <button
+                  key={name}
+                  ref={(el) => {
+                    tabRefs.current[name] = el;
+                  }}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => handleSelect(name)}
+                  className={`px-4 py-2 text-sm font-semibold rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+                    isSelected
+                      ? 'bg-[#09124f] text-white border-[#09124f] shadow-xs'
+                      : 'bg-[#F8FAFC] text-slate-700 border-slate-200 hover:border-[#6EC6C1] hover:text-[#09124f]'
+                  }`}
+                >
+                  {name}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <p className="text-xs sm:text-sm font-medium text-slate-600 tabular-nums">
+          Selected page:{' '}
+          <span className="font-semibold text-[#09124f]">{active}</span> ·
+          Position {activeIndex + 1} of {pages.length}
+        </p>
+
+        <div
+          className="grid grid-cols-2 sm:grid-cols-4 gap-2"
+          aria-label="Move selected report page"
+        >
+          {(
+            [
+              { action: 'left', label: 'Move left', disabled: activeIndex === 0 },
+              {
+                action: 'right',
+                label: 'Move right',
+                disabled: activeIndex === pages.length - 1,
+              },
+              { action: 'front', label: 'Move to front', disabled: activeIndex === 0 },
+              {
+                action: 'end',
+                label: 'Move to end',
+                disabled: activeIndex === pages.length - 1,
+              },
+            ] as const
+          ).map(({ action, label, disabled }) => (
+            <button
+              key={action}
+              type="button"
+              disabled={disabled}
+              onClick={(e) => handleMove(action, e.currentTarget)}
+              className="px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg border border-slate-200 bg-white text-[#09124f] hover:border-[#1F8A82] hover:bg-[#F0F9F8] disabled:opacity-45 disabled:hover:border-slate-200 disabled:hover:bg-white disabled:cursor-not-allowed transition-colors cursor-pointer"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <p
+          role="status"
+          aria-live="polite"
+          className={`rounded-lg px-3.5 py-2.5 text-sm leading-relaxed border ${
+            isChallengeDone
+              ? 'bg-[#F0F9F8] border-[#6EC6C1]/70 text-[#09124f] font-medium'
+              : 'bg-white border-slate-200/80 text-slate-700'
+          }`}
+        >
+          {feedback}
+        </p>
+
+        <p className="text-xs text-slate-500">
+          This is a browser-based simulation. In Power BI, use the page tab&apos;s
+          right-click menu.
+        </p>
+      </div>
+    </section>
   );
 }
 
@@ -291,9 +590,6 @@ export default function BlogSection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activeArticle]);
 
-  const leadArticle = category === 'All' ? filtered[0] : null;
-  const secondaryArticles = category === 'All' ? filtered.slice(1) : filtered;
-
   return (
     <section
       id="blogs"
@@ -301,7 +597,7 @@ export default function BlogSection() {
     >
       <div className="max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12">
         {/* Clean editorial section header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-9 sm:mb-10">
           <div className="max-w-2xl">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1F8A82] mb-2">
               Articles &amp; guides
@@ -310,7 +606,7 @@ export default function BlogSection() {
               Practical guides on Power BI, DAX, and SQL
             </h2>
             <p className="mt-3 text-[15px] sm:text-base leading-relaxed text-slate-600">
-              Step-by-step tutorials published by Teena Meena on dashboards, DAX measures, and SQL joins.
+              Step-by-step tutorials on dashboards, DAX measures, and SQL joins.
             </p>
           </div>
 
@@ -341,64 +637,12 @@ export default function BlogSection() {
           </div>
         </div>
 
-        {/* Featured lead article showcasing its original diagram cleanly matted */}
-        {leadArticle && (
-          <article className="group relative mb-6 sm:mb-8 bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-[#6EC6C1]/80 hover:shadow-[0_18px_38px_-18px_rgba(9,18,79,0.16)] transition-all duration-200 grid grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-6 border-b lg:border-b-0 lg:border-r border-slate-100">
-              <FramedBlogImage
-                src={leadArticle.coverImage}
-                alt={leadArticle.coverAlt}
-                bg={leadArticle.coverBg}
-                size="lead"
-              />
-            </div>
-
-            <div className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
-              <div>
-                <p className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                  <span className="font-semibold text-[#1F8A82]">{leadArticle.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{leadArticle.published}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{leadArticle.readTime}</span>
-                </p>
-
-                <h3 className="font-display text-2xl sm:text-[26px] font-bold tracking-[-0.025em] text-[#09124f] leading-[1.22] mt-3 [text-wrap:balance]">
-                  <button
-                    type="button"
-                    onClick={() => setActiveArticle(leadArticle)}
-                    className="text-left focus:outline-none after:absolute after:inset-0 cursor-pointer"
-                  >
-                    {leadArticle.title}
-                  </button>
-                </h3>
-
-                <p className="mt-3.5 text-[15px] leading-[1.65] text-slate-600 line-clamp-3">
-                  {leadArticle.excerpt}
-                </p>
-              </div>
-
-              <div className="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-                <span className="text-xs font-medium text-slate-500">{leadArticle.author}</span>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#09124f] group-hover:text-[#1F8A82] transition-colors whitespace-nowrap shrink-0">
-                  <span>Read post</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </span>
-              </div>
-            </div>
-          </article>
-        )}
-
-        {/* Clean balanced grid of original tutorial diagrams & screenshots */}
-        <div
-          className={`grid grid-cols-1 md:grid-cols-2 ${
-            !leadArticle && secondaryArticles.length >= 3 ? 'lg:grid-cols-3' : ''
-          } gap-6 items-stretch`}
-        >
-          {secondaryArticles.map((article) => (
+        {/* Compact 3-column grid of tutorial cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          {filtered.map((article) => (
             <article
               key={article.id}
-              className="group relative bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-[#6EC6C1]/80 hover:shadow-[0_16px_34px_-16px_rgba(9,18,79,0.14)] transition-all duration-200 flex flex-col justify-between"
+              className="group relative bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(15,23,42,0.03)] hover:border-[#6EC6C1]/80 hover:shadow-[0_14px_30px_-16px_rgba(9,18,79,0.14)] transition-all duration-200 flex flex-col justify-between"
             >
               <div>
                 <div className="border-b border-slate-100">
@@ -410,16 +654,20 @@ export default function BlogSection() {
                   />
                 </div>
 
-                <div className="p-6">
-                  <p className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                <div className="p-4 sm:p-5">
+                  <p className="text-[11px] sm:text-xs font-medium text-slate-500 flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
                     <span className="font-semibold text-[#1F8A82]">{article.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="tabular-nums">{article.published}</span>
+                    {article.published && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span className="tabular-nums">{article.published}</span>
+                      </>
+                    )}
                     <span aria-hidden="true">·</span>
                     <span className="tabular-nums">{article.readTime}</span>
                   </p>
 
-                  <h3 className="font-display text-lg sm:text-[19px] font-bold tracking-[-0.02em] text-[#09124f] leading-[1.3] mt-2.5 [text-wrap:balance]">
+                  <h3 className="font-display text-base sm:text-[17px] font-bold tracking-[-0.02em] text-[#09124f] leading-[1.3] mt-2 [text-wrap:balance] line-clamp-2">
                     <button
                       type="button"
                       onClick={() => setActiveArticle(article)}
@@ -429,17 +677,16 @@ export default function BlogSection() {
                     </button>
                   </h3>
 
-                  <p className="mt-2.5 text-sm leading-[1.6] text-slate-600 line-clamp-2">
+                  <p className="mt-2 text-[13px] sm:text-sm leading-[1.55] text-slate-600 line-clamp-2">
                     {article.excerpt}
                   </p>
                 </div>
               </div>
 
-              <div className="mx-6 mb-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
-                <span className="text-xs font-medium text-slate-500">{article.author}</span>
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#09124f] group-hover:text-[#1F8A82] transition-colors whitespace-nowrap shrink-0">
+              <div className="mx-4 sm:mx-5 mb-4 pt-3 border-t border-slate-100 flex items-center justify-end">
+                <span className="inline-flex items-center gap-1 text-xs sm:text-sm font-semibold text-[#09124f] group-hover:text-[#1F8A82] transition-colors whitespace-nowrap shrink-0">
                   <span>Read post</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                 </span>
               </div>
             </article>
@@ -466,8 +713,12 @@ export default function BlogSection() {
                 <p className="text-xs font-medium text-[#8FD6D2] flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <BookOpen className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{activeArticle.category}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{activeArticle.published}</span>
+                  {activeArticle.published && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="tabular-nums">{activeArticle.published}</span>
+                    </>
+                  )}
                   <span aria-hidden="true">·</span>
                   <span className="tabular-nums">{activeArticle.readTime}</span>
                 </p>
@@ -489,14 +740,16 @@ export default function BlogSection() {
             </div>
 
             <div className="p-6 sm:p-8 space-y-6 flex-1">
-              <div className="rounded-xl overflow-hidden border border-slate-200">
-                <FramedBlogImage
-                  src={activeArticle.coverImage}
-                  alt={activeArticle.coverAlt}
-                  bg={activeArticle.coverBg}
-                  size="drawer"
-                />
-              </div>
+              {!activeArticle.hideDrawerCover && (
+                <div className="rounded-xl overflow-hidden border border-slate-200">
+                  <FramedBlogImage
+                    src={activeArticle.coverImage}
+                    alt={activeArticle.coverAlt}
+                    bg={activeArticle.coverBg}
+                    size="drawer"
+                  />
+                </div>
+              )}
 
               <div className="space-y-4">
                 {activeArticle.sections.map((section, idx) => (
@@ -512,6 +765,27 @@ export default function BlogSection() {
                   </div>
                 ))}
               </div>
+
+              {activeArticle.video && (
+                <figure className="space-y-2.5">
+                  <div className="rounded-xl overflow-hidden border border-slate-200 bg-[#071336] shadow-xs">
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={activeArticle.video.poster}
+                      src={activeArticle.video.src}
+                      aria-label={activeArticle.video.ariaLabel}
+                      className="w-full aspect-[1912/972] block bg-[#071336]"
+                    >
+                      Your browser does not support embedded video.
+                    </video>
+                  </div>
+                  <figcaption className="text-xs leading-relaxed text-slate-500">
+                    {activeArticle.video.caption}
+                  </figcaption>
+                </figure>
+              )}
 
               {activeArticle.codeSnippet && (
                 <div className="rounded-xl overflow-hidden bg-[#071336] border border-[#1a2778]">
@@ -538,12 +812,240 @@ export default function BlogSection() {
                   </ol>
                 </div>
               )}
+
+              {activeArticle.tutorialSteps && activeArticle.tutorialSteps.length > 0 && (
+                <div className="space-y-5 pt-2">
+                  {(activeArticle.tutorialHeading || activeArticle.tutorialIntro) && (
+                    <div className="space-y-1.5 pt-4 border-t border-slate-200/80">
+                      {activeArticle.tutorialHeading && (
+                        <h4 className="font-display text-lg font-bold tracking-[-0.015em] text-[#09124f]">
+                          {activeArticle.tutorialHeading}
+                        </h4>
+                      )}
+                      {activeArticle.tutorialIntro && (
+                        <p className="text-[15px] leading-[1.65] text-slate-700">
+                          {activeArticle.tutorialIntro}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {activeArticle.tutorialSteps.map((step) => (
+                    <section
+                      key={step.number}
+                      className={
+                        step.title
+                          ? 'pt-6 first:pt-2 border-t first:border-t-0 border-slate-200/80'
+                          : ''
+                      }
+                    >
+                      <div className="flex items-start gap-3">
+                        <span className="inline-flex items-center justify-center w-7 h-7 rounded-md bg-[#09124f] text-white font-display text-xs font-bold shrink-0 mt-0.5">
+                          {step.number}
+                        </span>
+                        <div className="min-w-0 flex-1 space-y-3">
+                          {step.title && (
+                            <h4 className="font-display text-lg font-bold tracking-[-0.015em] text-[#09124f]">
+                              {step.title}
+                            </h4>
+                          )}
+                          <p
+                            className={`text-[15px] leading-[1.65] text-slate-700 ${
+                              step.title ? '' : 'pt-0.5'
+                            }`}
+                          >
+                            {step.body}
+                          </p>
+
+                          {step.path && step.path.length > 0 && (
+                            <p className="inline-flex flex-wrap items-center gap-1.5 px-3 py-2 rounded-lg bg-[#F4F6FD] border border-slate-200/80 text-xs font-semibold text-[#09124f]">
+                              {step.path.map((segment, i) => (
+                                <span key={segment} className="inline-flex items-center gap-1.5">
+                                  {i > 0 && <span className="text-slate-400 font-normal">›</span>}
+                                  <span>{segment}</span>
+                                </span>
+                              ))}
+                            </p>
+                          )}
+
+                          {step.note && (
+                            <p className="text-sm leading-relaxed text-slate-600">
+                              {step.note}
+                            </p>
+                          )}
+
+                          {step.table && (
+                            <div className="overflow-x-auto rounded-lg border border-slate-200">
+                              <table className="w-full text-left border-collapse text-sm">
+                                <thead>
+                                  <tr className="bg-[#F8FAFC] border-b border-slate-200">
+                                    {step.table.headers.map((header) => (
+                                      <th
+                                        key={header}
+                                        className="px-3.5 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-600"
+                                      >
+                                        {header}
+                                      </th>
+                                    ))}
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  {step.table.rows.map((row, rowIdx) => (
+                                    <tr
+                                      key={rowIdx}
+                                      className="border-b last:border-b-0 border-slate-100"
+                                    >
+                                      {row.map((cell, cellIdx) => (
+                                        <td
+                                          key={cellIdx}
+                                          className={`px-3.5 py-2.5 ${
+                                            cellIdx === 0
+                                              ? 'font-semibold text-[#09124f] tabular-nums w-16'
+                                              : cellIdx === 1
+                                                ? 'font-medium text-slate-800'
+                                                : 'text-[#1F8A82] font-medium'
+                                          }`}
+                                        >
+                                          {cell}
+                                        </td>
+                                      ))}
+                                    </tr>
+                                  ))}
+                                </tbody>
+                              </table>
+                            </div>
+                          )}
+
+                          {step.image && (
+                            <figure className="pt-1">
+                              <div
+                                className={`rounded-xl overflow-hidden border border-slate-200 bg-[#F8FAFC] p-3 ${
+                                  step.imageNarrow ? 'max-w-[260px]' : ''
+                                }`}
+                              >
+                                <img
+                                  src={step.image}
+                                  alt={step.imageAlt ?? step.title ?? 'Tutorial screenshot'}
+                                  className="w-full h-auto rounded-lg border border-slate-200/70 bg-white block"
+                                />
+                              </div>
+                              {step.imageCaption && (
+                                <figcaption className="mt-2 text-xs text-slate-500">
+                                  {step.imageCaption}
+                                </figcaption>
+                              )}
+                            </figure>
+                          )}
+                        </div>
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              )}
+
+              {activeArticle.actionCards && activeArticle.actionCards.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  {activeArticle.actionCards.map((card) => (
+                    <div
+                      key={card.title}
+                      className="rounded-xl border border-slate-200 bg-[#F8FAFC] p-4"
+                    >
+                      <h5 className="font-display text-sm font-bold text-[#09124f]">
+                        {card.title}
+                      </h5>
+                      <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                        {card.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {activeArticle.interactiveDemo === 'reorder-pages' && (
+                <ReorderPagesExercise key={activeArticle.id} />
+              )}
+
+              {activeArticle.afterSections && activeArticle.afterSections.length > 0 && (
+                <div className="pt-6 border-t border-slate-200/80 space-y-4">
+                  {activeArticle.afterSections.map((section, idx) => (
+                    <div key={idx}>
+                      {section.heading && (
+                        <h4 className="font-display text-lg font-bold tracking-[-0.015em] text-[#09124f] mb-1.5">
+                          {section.heading}
+                        </h4>
+                      )}
+                      <p className="text-[15px] leading-[1.7] text-slate-700">
+                        {section.body}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {activeArticle.exampleBox && (
+                <div className="rounded-xl bg-[#F4F6FD] border border-slate-200/90 p-5 space-y-2">
+                  <h4 className="font-display text-sm font-bold text-[#09124f]">
+                    {activeArticle.exampleBox.title}
+                  </h4>
+                  <ul className="space-y-1.5 text-sm leading-relaxed text-slate-700">
+                    {activeArticle.exampleBox.items.map((item) => (
+                      <li key={item.label}>
+                        <strong className="font-semibold text-[#09124f]">
+                          {item.label}
+                        </strong>{' '}
+                        — {item.text}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {activeArticle.closingNote && (
+                <p className="text-[15px] leading-[1.7] text-slate-700">
+                  {activeArticle.closingNote}
+                </p>
+              )}
+
+              {activeArticle.tip && (
+                <div className="rounded-xl bg-[#F0F9F8] border border-[#6EC6C1]/50 p-4 sm:p-5">
+                  <p className="text-sm leading-[1.65] text-slate-700">
+                    <strong className="font-semibold text-[#09124f]">
+                      {activeArticle.tip.label}
+                    </strong>{' '}
+                    {activeArticle.tip.body}
+                  </p>
+                </div>
+              )}
+
+              {activeArticle.callout && (
+                <div className="rounded-xl bg-[#F0F9F8] border border-[#6EC6C1]/50 p-5">
+                  <h4 className="font-display text-sm font-bold text-[#09124f] mb-1.5">
+                    {activeArticle.callout.title}
+                  </h4>
+                  <p className="text-sm leading-[1.65] text-slate-700">
+                    {activeArticle.callout.body}
+                  </p>
+                </div>
+              )}
+
+              {activeArticle.source && (
+                <p className="pt-4 border-t border-slate-200/80 text-xs leading-relaxed text-slate-500">
+                  Source:{' '}
+                  <a
+                    href={activeArticle.source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-[#1F8A82] hover:underline"
+                  >
+                    <span>{activeArticle.source.label}</span>
+                    <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  </a>
+                  . {activeArticle.source.note}
+                </p>
+              )}
             </div>
 
-            <div className="px-6 sm:px-8 py-4 bg-[#F8FAFC] border-t border-slate-200 flex items-center justify-between gap-4">
-              <span className="text-xs font-medium text-slate-600">
-                Written by {activeArticle.author}
-              </span>
+            <div className="px-6 sm:px-8 py-4 bg-[#F8FAFC] border-t border-slate-200 flex items-center justify-end">
               <button
                 type="button"
                 onClick={() => setActiveArticle(null)}
