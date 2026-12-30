@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, BookOpen, ExternalLink, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Download, ExternalLink, RotateCcw, X } from 'lucide-react';
 
 type BlogCategory = 'All' | 'Power BI' | 'DAX' | 'SQL Server';
 
@@ -40,6 +40,8 @@ interface BlogArticle {
     poster: string;
     caption: string;
     ariaLabel: string;
+    aspectClass?: string;
+    downloadName?: string;
   };
   codeLabel?: string;
   codeSnippet?: string;
@@ -137,6 +139,15 @@ const BLOG_ARTICLES: BlogArticle[] = [
     hideDrawerCover: true,
     excerpt:
       'Power BI lets you configure multi-level sorting directly within a table visual using Action buttons. Follow four quick steps to sort by order date, status and sales value.',
+    video: {
+      src: '/assets/blog/multi-column-sort-linkedin.mp4',
+      poster: '/assets/blog/multi-column-sort-poster.jpg',
+      caption: '32-second square (1080×1080) walkthrough formatted for LinkedIn.',
+      ariaLabel:
+        '32-second Power BI tutorial video: how to sort tables by multiple columns and sort orders',
+      aspectClass: 'aspect-square max-w-lg mx-auto',
+      downloadName: 'datics-power-bi-multi-column-sort-linkedin.mp4',
+    },
     sections: [
       {
         body: 'Power BI lets you configure multi-level sorting directly within a table visual using Action buttons. In this tutorial, we sort a sample sales table by order date, status and sales value.',
@@ -779,8 +790,12 @@ export default function BlogSection() {
               </div>
 
               {activeArticle.video && (
-                <figure className="space-y-2.5">
-                  <div className="rounded-xl overflow-hidden border border-slate-200 bg-[#071336] shadow-xs">
+                <figure className="space-y-3">
+                  <div
+                    className={`rounded-xl overflow-hidden border border-slate-200 bg-[#071336] shadow-xs ${
+                      activeArticle.video.aspectClass ?? ''
+                    }`}
+                  >
                     <video
                       controls
                       playsInline
@@ -788,14 +803,28 @@ export default function BlogSection() {
                       poster={activeArticle.video.poster}
                       src={activeArticle.video.src}
                       aria-label={activeArticle.video.ariaLabel}
-                      className="w-full aspect-[1912/972] block bg-[#071336]"
+                      className={`w-full block bg-[#071336] ${
+                        activeArticle.video.aspectClass ? 'aspect-square' : 'aspect-[1912/972]'
+                      }`}
                     >
                       Your browser does not support embedded video.
                     </video>
                   </div>
-                  <figcaption className="text-xs leading-relaxed text-slate-500">
-                    {activeArticle.video.caption}
-                  </figcaption>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <figcaption className="text-xs leading-relaxed text-slate-500">
+                      {activeArticle.video.caption}
+                    </figcaption>
+                    {activeArticle.video.downloadName && (
+                      <a
+                        href={activeArticle.video.src}
+                        download={activeArticle.video.downloadName}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-[#09124f] hover:bg-[#142282] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Download MP4 for LinkedIn</span>
+                      </a>
+                    )}
+                  </div>
                 </figure>
               )}
 
