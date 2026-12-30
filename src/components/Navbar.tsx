@@ -32,7 +32,7 @@ const TRAINING_NAV_LINKS: NavItem[] = [
   { label: 'Contact', page: 'home', sectionId: 'enquire' },
 ];
 
-const SHOW_TRAINING_BUTTON = true;
+export const SHOW_TRAINING_BUTTON = false;
 
 export default function Navbar({
   currentPage,
