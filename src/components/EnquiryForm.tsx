@@ -55,7 +55,7 @@ const BUSINESS_SERVICES = [
   'Intelligent Reporting Automation',
   'Data Engineering & Integration',
   'Microsoft Fabric Consultancy',
-  'AI, Copilot & Machine Learning',
+  'AI & Copilot',
   'Training, Consultancy & Support',
   'General Business Enquiry',
 ] as const;

@@ -103,9 +103,9 @@ const ANALYTICS_SERVICES = [
     icon: Layers,
   },
   {
-    title: 'AI, Copilot & Machine Learning',
+    title: 'AI & Copilot',
     description:
-      'Unlock intelligent analytics, predictive insights, Copilot capabilities and AI-powered business process automation.',
+      'Unlock intelligent analytics, Copilot capabilities and AI-powered business process automation.',
     icon: Bot,
   },
   {
