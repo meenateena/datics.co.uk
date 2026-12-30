@@ -22,7 +22,7 @@ import {
 
 const COURSE_FILTERS: { id: TrackCategory; label: string }[] = [
   { id: 'all', label: 'All Power BI' },
-  { id: 'power-bi', label: 'Courses & DAX' },
+  { id: 'power-bi', label: 'Power BI Courses' },
   { id: 'team', label: 'Bespoke & Teams' },
 ];
 
@@ -269,7 +269,7 @@ export default function TrainingPage({
             </h2>
             <div className="mt-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <p className="text-[15px] sm:text-[16px] leading-relaxed text-slate-700">
-                Practical, instructor-led Power BI, DAX, certification, and bespoke team programmes.
+                Practical, instructor-led Power BI and bespoke team programmes.
               </p>
               <div
                 role="tablist"
@@ -491,7 +491,7 @@ export default function TrainingPage({
             </h2>
             <div className="mt-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <p className="text-[15px] sm:text-[16px] text-slate-700">
-                Upcoming Power BI &amp; DAX cohorts run 09:30–16:30 GMT/BST with regular lab breaks. Seats are capped at 10 delegates.
+                Upcoming Power BI cohorts run 09:30–16:30 GMT/BST with regular lab breaks. Seats are capped at 10 delegates.
               </p>
 
               <div className="flex flex-wrap items-center gap-3">

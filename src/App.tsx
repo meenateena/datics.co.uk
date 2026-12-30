@@ -556,7 +556,6 @@ export default function App() {
               <p className="text-xs font-semibold text-white mb-3">Programmes</p>
               <ul className="space-y-2 text-sm text-slate-300">
                 <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Power BI Courses</button></li>
-                <li><button type="button" onClick={() => navigateToTraining('courses')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">DAX Courses</button></li>
                 <li><button type="button" onClick={() => navigateToTraining('teams')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Bespoke Power BI Training</button></li>
                 <li><button type="button" onClick={() => navigateToTraining('schedule')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Public Cohort Dates</button></li>
                 <li><button type="button" onClick={() => navigateToHome('case-studies')} className="hover:text-[#6EC6C1] transition-colors cursor-pointer">Case Studies</button></li>
