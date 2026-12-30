@@ -1,5 +1,5 @@
-import { FormEvent, useCallback, useEffect, useRef, useState } from 'react';
-import { AlertCircle, ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface FeedbackItem {
   id: string;
@@ -14,10 +14,21 @@ interface FeedbackItem {
   course: string;
 }
 
-const STORAGE_KEY = 'datics_customer_feedback_v1';
 const LONG_QUOTE_THRESHOLD = 380;
 
 const DEFAULT_FEEDBACK: FeedbackItem[] = [
+  {
+    id: 'fb-sse-alan-west',
+    company: 'SSE plc',
+    logoType: 'sse',
+    quote:
+      'I have worked with Teena for a couple of years at SSE. Teena came in to help us with BI needs as we were progressing our digital transformation journey and needed someone to help with getting some Power BI reporting up and running. Teena was very quick to understand our needs and the detail behind the KPIs we were looking to expose to a wider audience. She was excellent with the visual interpretation of our needs too. One of the areas that Teena particularly excelled at was the after support - she had endless patience to fix issues driven by human error and helped me understand where these were happening so they could be limited. I found Teena a pleasure to work with - clear, honest and highly responsive.',
+    author: 'Alan West',
+    role: 'Supply Chain Planning Manager',
+    location: 'SSE plc',
+    date: 'September 2024',
+    course: 'Power BI Reporting & Support',
+  },
   {
     id: 'fb-ekram-jafri',
     company: 'SSE',
@@ -108,20 +119,7 @@ function getAttributionSubtitle(item: FeedbackItem) {
 }
 
 export default function CustomerFeedback() {
-  const [items, setItems] = useState<FeedbackItem[]>(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as FeedbackItem[];
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          return [...parsed, ...DEFAULT_FEEDBACK];
-        }
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-    return DEFAULT_FEEDBACK;
-  });
+  const items = DEFAULT_FEEDBACK;
 
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -152,63 +150,8 @@ export default function CustomerFeedback() {
     });
   };
 
-  const [formOpen, setFormOpen] = useState(false);
-  const [author, setAuthor] = useState('');
-  const [role, setRole] = useState('');
-  const [company, setCompany] = useState('');
-  const [location, setLocation] = useState('');
-  const [course, setCourse] = useState('Power BI & DAX Training');
-  const [quote, setQuote] = useState('');
-  const [customLogoUrl, setCustomLogoUrl] = useState('');
-  const [error, setError] = useState('');
-
   const toggleExpand = (id: string) => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
-  };
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!author.trim() || !company.trim() || !quote.trim()) {
-      setError('Please enter your name, company name, and feedback message.');
-      return;
-    }
-
-    const nowLabel = new Date().toLocaleDateString('en-GB', {
-      month: 'long',
-      year: 'numeric',
-    });
-
-    const newItem: FeedbackItem = {
-      id: `fb-${Date.now()}`,
-      company: company.trim(),
-      logoType: 'custom',
-      customLogoUrl: customLogoUrl.trim() || undefined,
-      quote: quote.trim(),
-      author: author.trim(),
-      role: role.trim() || 'Analytics Team',
-      location: location.trim() || company.trim(),
-      date: nowLabel,
-      course,
-    };
-
-    const next = [newItem, ...items];
-    setItems(next);
-
-    try {
-      const userAdded = next.filter((entry) => entry.logoType === 'custom');
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(userAdded));
-    } catch {
-      // Ignore storage quota errors
-    }
-
-    setAuthor('');
-    setRole('');
-    setCompany('');
-    setLocation('');
-    setQuote('');
-    setCustomLogoUrl('');
-    setError('');
-    setFormOpen(false);
   };
 
   return (
@@ -276,199 +219,27 @@ export default function CustomerFeedback() {
           })}
         </div>
 
-        {/* Scroll arrows & subtle add-feedback trigger */}
-        <div className="mt-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 order-2 sm:order-1">
-            <button
-              type="button"
-              onClick={() => scrollByCard('prev')}
-              disabled={!canScrollLeft}
-              aria-label="Scroll testimonials left"
-              className="w-10 h-10 rounded-full bg-white border border-slate-200/90 text-[#09124f] flex items-center justify-center shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-[#6EC6C1] hover:bg-[#E8F6F4]/50 disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollByCard('next')}
-              disabled={!canScrollRight}
-              aria-label="Scroll testimonials right"
-              className="w-10 h-10 rounded-full bg-white border border-slate-200/90 text-[#09124f] flex items-center justify-center shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-[#6EC6C1] hover:bg-[#E8F6F4]/50 disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-
+        {/* Scroll arrows */}
+        <div className="mt-7 flex items-center justify-center sm:justify-start gap-2.5">
           <button
             type="button"
-            onClick={() => setFormOpen((prev) => !prev)}
-            className="order-1 sm:order-2 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[44px] py-2.5 text-sm font-semibold text-[#09124f] bg-white border border-slate-200/90 rounded-lg shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-[#6EC6C1] hover:bg-[#E8F6F4]/50 transition-all duration-150 whitespace-nowrap cursor-pointer"
+            onClick={() => scrollByCard('prev')}
+            disabled={!canScrollLeft}
+            aria-label="Scroll testimonials left"
+            className="w-10 h-10 rounded-full bg-white border border-slate-200/90 text-[#09124f] flex items-center justify-center shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-[#6EC6C1] hover:bg-[#E8F6F4]/50 disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
           >
-            {formOpen ? (
-              <>
-                <X className="w-4 h-4" />
-                <span>Close Form</span>
-              </>
-            ) : (
-              <>
-                <Plus className="w-4 h-4 text-[#1F8A82]" />
-                <span>Add Feedback</span>
-              </>
-            )}
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCard('next')}
+            disabled={!canScrollRight}
+            aria-label="Scroll testimonials right"
+            className="w-10 h-10 rounded-full bg-white border border-slate-200/90 text-[#09124f] flex items-center justify-center shadow-[0_1px_3px_rgba(15,23,42,0.04)] hover:border-[#6EC6C1] hover:bg-[#E8F6F4]/50 disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
           </button>
         </div>
-
-        {/* Optional collapsible add-feedback form */}
-        {formOpen && (
-          <form
-            onSubmit={handleSubmit}
-            className="mt-6 max-w-4xl mx-auto bg-white border border-slate-200/90 rounded-2xl overflow-hidden shadow-[0_20px_48px_-16px_rgba(9,18,79,0.16)]"
-          >
-            <div className="bg-[#09124f] px-6 sm:px-8 py-4">
-              <h3 className="font-display text-lg font-bold text-white">
-                Share your feedback
-              </h3>
-              <p className="text-xs text-indigo-200/90 mt-0.5">
-                Preview a testimonial card in this browser.
-              </p>
-            </div>
-
-            <div className="p-6 sm:p-8 space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div>
-                  <label htmlFor="fb-author" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Your name *
-                  </label>
-                  <input
-                    id="fb-author"
-                    type="text"
-                    value={author}
-                    onChange={(e) => setAuthor(e.target.value)}
-                    placeholder="Alex Morgan"
-                    aria-invalid={Boolean(error && !author.trim())}
-                    aria-describedby={error ? 'fb-form-error' : undefined}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-[#1F8A82] transition-colors"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="fb-role" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Role / Job title
-                  </label>
-                  <input
-                    id="fb-role"
-                    type="text"
-                    value={role}
-                    onChange={(e) => setRole(e.target.value)}
-                    placeholder="BI Manager"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-[#1F8A82] transition-colors"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="fb-company" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Company name *
-                  </label>
-                  <input
-                    id="fb-company"
-                    type="text"
-                    value={company}
-                    onChange={(e) => setCompany(e.target.value)}
-                    placeholder="Acme Logistics Ltd"
-                    aria-invalid={Boolean(error && !company.trim())}
-                    aria-describedby={error ? 'fb-form-error' : undefined}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-[#1F8A82] transition-colors"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="fb-location" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Location (optional)
-                  </label>
-                  <input
-                    id="fb-location"
-                    type="text"
-                    value={location}
-                    onChange={(e) => setLocation(e.target.value)}
-                    placeholder="Birmingham"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-[#1F8A82] transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label htmlFor="fb-course" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Programme completed
-                  </label>
-                  <select
-                    id="fb-course"
-                    value={course}
-                    onChange={(e) => setCourse(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 focus:bg-white focus:border-[#1F8A82] transition-colors"
-                  >
-                    <option>Power BI &amp; DAX Training</option>
-                    <option>Microsoft Power BI</option>
-                    <option>SQL Training</option>
-                    <option>Microsoft Fabric &amp; Team Track</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="fb-logo" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Company logo URL (optional)
-                  </label>
-                  <input
-                    id="fb-logo"
-                    type="url"
-                    value={customLogoUrl}
-                    onChange={(e) => setCustomLogoUrl(e.target.value)}
-                    placeholder="https://example.co.uk/logo.png"
-                    className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 focus:bg-white focus:border-[#1F8A82] transition-colors"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="fb-quote" className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  Feedback *
-                </label>
-                <textarea
-                  id="fb-quote"
-                  rows={3}
-                  value={quote}
-                  onChange={(e) => setQuote(e.target.value)}
-                  placeholder="Share what improved for your team after the workshop..."
-                  aria-invalid={Boolean(error && !quote.trim())}
-                  aria-describedby={error ? 'fb-form-error' : undefined}
-                  className="w-full px-3.5 py-2.5 text-sm bg-[#F8FAFC] border border-slate-200 rounded-lg text-slate-900 placeholder:text-slate-500 resize-y focus:bg-white focus:border-[#1F8A82] transition-colors"
-                />
-              </div>
-
-              {error && (
-                <p id="fb-form-error" role="alert" className="flex items-center gap-1.5 text-xs font-semibold text-rose-700">
-                  <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{error}</span>
-                </p>
-              )}
-
-              <div className="flex justify-end gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setFormOpen(false);
-                    setError('');
-                  }}
-                  className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-[#09124f] transition-colors cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 text-sm font-semibold text-white bg-[#09124f] rounded-lg hover:bg-[#142282] transition-colors cursor-pointer shadow-sm"
-                >
-                  Post Feedback
-                </button>
-              </div>
-            </div>
-          </form>
-        )}
       </div>
     </section>
   );
